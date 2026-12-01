@@ -2,6 +2,7 @@
 # ==============================================================================
 # LibreDroid Phase 9 Automated Verification Test Suite
 # Deep Sleep, S0ix States & Mobile Wake-Lock Governor
+# TEST_CLASS: MOCK
 # ==============================================================================
 
 set -euo pipefail

@@ -1,0 +1,6 @@
+=== P5.9 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: CI matrix has no ARM64 QEMU job and no real-device HIL runner.
+PLAN TEST: All three jobs run; QEMU boots; HIL runner reports. `[CI/HW]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

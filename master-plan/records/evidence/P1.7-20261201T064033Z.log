@@ -1,0 +1,5 @@
+=== P1.7 completion test — 2026-12-01T06:40:33Z ===
+STATUS: BLOCKED
+BLOCKER: No board-approved 24-month budget, committed funding/grant pipeline, or signed prohibited-source declaration exists.
+OWNER: operator
+Automated gates re-checked separately (make check rc=0; plan-audit rc=0).

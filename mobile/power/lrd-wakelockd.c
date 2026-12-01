@@ -19,9 +19,9 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <sys/stat.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/power.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/power.sock"
+#define SOCK_NAME "power.sock"
 #define SYSFS_WAKE_LOCK "/sys/power/wake_lock"
 #define SYSFS_WAKE_UNLOCK "/sys/power/wake_unlock"
 #define SYSFS_POWER_STATE "/sys/power/state"
@@ -196,37 +196,11 @@ int main(int argc, char **argv) {
     signal(SIGTERM, sig_handler);
     signal(SIGPIPE, SIG_IGN);
 
-    mkdir("/run/libredroid", 0775);
-    mkdir("/tmp/libredroid", 0775);
-
-    snprintf(active_sock_path, sizeof(active_sock_path), "%s", SOCK_PATH);
-
-    int sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+    int sfd = lrd_bind_unix_socket(SOCK_NAME, 0775, 0660, active_sock_path, sizeof(active_sock_path), NULL, 0);
     if (sfd < 0) {
-        perror("socket");
+        perror("bind power.sock");
         return 1;
     }
-
-    struct sockaddr_un saddr;
-    memset(&saddr, 0, sizeof(saddr));
-    saddr.sun_family = AF_UNIX;
-    snprintf(saddr.sun_path, sizeof(saddr.sun_path), "%s", active_sock_path);
-    unlink(active_sock_path);
-
-    if (bind(sfd, (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
-        snprintf(active_sock_path, sizeof(active_sock_path), "%s", FALLBACK_SOCK);
-        unlink(active_sock_path);
-        memset(&saddr, 0, sizeof(saddr));
-        saddr.sun_family = AF_UNIX;
-        snprintf(saddr.sun_path, sizeof(saddr.sun_path), "%s", active_sock_path);
-        if (bind(sfd, (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
-            perror("bind power.sock");
-            close(sfd);
-            return 1;
-        }
-    }
-
-    chmod(active_sock_path, 0660);
 
     if (listen(sfd, 16) < 0) {
         perror("listen power");
@@ -264,7 +238,7 @@ int main(int argc, char **argv) {
     }
 
     close(sfd);
-    unlink(active_sock_path);
+    lrd_unlink_unix_socket(active_sock_path);
     printf("[lrd-wakelockd] Stopped cleanly\n");
     return 0;
 }

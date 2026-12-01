@@ -1,0 +1,6 @@
+=== P12.9 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Store scoring tests pass but there is no tracker-blocklist update or false-positive test suite.
+PLAN TEST: Blocklists; scoring; update; false-positive test. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

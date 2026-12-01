@@ -1,0 +1,6 @@
+=== P6.6 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires a physical reference device, serial console and lab measurements; no device or lab is available in this environment.
+PLAN TEST: Binder, hwbinder, gralloc, and camera HAL work; Waydroid boots. `[HW]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

@@ -1,0 +1,6 @@
+=== P20.7 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: clang-tidy/Coverity are not installed; no zero-critical static-analysis report exists.
+PLAN TEST: clang-tidy and Coverity; zero critical findings. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

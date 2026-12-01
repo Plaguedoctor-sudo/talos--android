@@ -1,0 +1,2292 @@
+/dts-v1/;
+/ {
+  __symbols__ {
+  };
+  aliases {
+  };
+  atf_logger {
+  };
+  backlight-cooler {
+  };
+  bootprof {
+  };
+  bp_thl {
+  };
+  cache-parity {
+  };
+  cam1_inner_legacy@1a038000 {
+  };
+  cam1_legacy@1a030000 {
+  };
+  cam2_inner_legacy@1a058000 {
+  };
+  cam2_legacy@1a050000 {
+  };
+  cam3_inner_legacy@1a078000 {
+  };
+  cam3_legacy@1a070000 {
+  };
+  cam_mem {
+  };
+  cam_qos_legacy {
+  };
+  camera_af_hw_node {
+  };
+  camisp_legacy@1a000000 {
+  };
+  camsv2_legacy@1a092000 {
+  };
+  camsv3_legacy@1a093000 {
+  };
+  camsv4_legacy@1a094000 {
+  };
+  camsv5_legacy@1a095000 {
+  };
+  camsv6_legacy@1a096000 {
+  };
+  camsv7_legacy@1a097000 {
+  };
+  camsys_rawa_legacy@1a04f000 {
+  };
+  camsys_rawb_legacy@1a06f000 {
+  };
+  camsys_rawc_legacy@1a08f000 {
+  };
+  charger {
+  };
+  charger-cooler {
+  };
+  chosen {
+    atag,devinfo = <0xdc000000 0x0 0x0 0x0 0x400040 0x0 0x0 0x2010000 0x1000000 0x8120000 0x8120000 0x400ab56 0x40840000 0xaeec6c14 0x58280ccd 0x9d49e2ff 0xd6479d87 0x0 0xca0000 0x8120000 0x8120000 0x8120000 0x0 0x0 0x0 0x0 0x0 0x8000000 0x46000000 0x8120000 0x0 0x1000000 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x0 0x1f000000 0x8120000 0x0 0x0 0x0 0x0 0x8120000 0x8120000 0xeeeeeeee 0x2000310 0x72480a5 0x8400d487 0x488d4b3 0x6288865 0x508d047 0x478cd077 0x4718c4e5 0xc528d0e6 0x4680e8e7 0x0 0x0 0x0> /* … */;
+  };
+  clk_ao {
+  };
+  clkitg {
+    bring-up {
+    };
+  };
+  clocks {
+    clk13m {
+    };
+    clk26m {
+    };
+    clk32k {
+    };
+    ulposc {
+    };
+  };
+  cm_mgr@0c530000 {
+  };
+  cpu_power_throttling {
+  };
+  cpuhvfs@00114400 {
+  };
+  cpus {
+    cpu-map {
+      cluster0 {
+        core0 {
+        };
+        core1 {
+        };
+        core2 {
+        };
+        core3 {
+        };
+        core4 {
+        };
+        core5 {
+        };
+      };
+      cluster1 {
+        core0 {
+        };
+        core1 {
+        };
+      };
+    };
+    cpu@000 {
+    };
+    cpu@001 {
+    };
+    cpu@002 {
+    };
+    cpu@003 {
+    };
+    cpu@004 {
+    };
+    cpu@005 {
+    };
+    cpu@100 {
+    };
+    cpu@101 {
+    };
+    idle-states {
+      clusteroff_b {
+      };
+      clusteroff_l {
+      };
+      cpuoff_b {
+      };
+      cpuoff_l {
+      };
+      mcusysoff {
+      };
+      s2idle {
+      };
+      system_bus {
+      };
+      system_mem {
+      };
+      system_pll {
+      };
+    };
+  };
+  dcm@10001000 {
+  };
+  debug-kinfo {
+  };
+  disable_unused {
+    disable-unused-clk-afe {
+    };
+    disable-unused-clk-apmixedsys {
+    };
+    disable-unused-clk-camsys_main {
+    };
+    disable-unused-clk-camsys_rawa {
+    };
+    disable-unused-clk-camsys_rawb {
+    };
+    disable-unused-clk-imgsys1 {
+    };
+    disable-unused-clk-imp_iic_wrap_c {
+    };
+    disable-unused-clk-imp_iic_wrap_en {
+    };
+    disable-unused-clk-imp_iic_wrap_n {
+    };
+    disable-unused-clk-imp_iic_wrap_w {
+    };
+    disable-unused-clk-infracfg_ao {
+    };
+    disable-unused-clk-ipesys {
+    };
+    disable-unused-clk-mdpsys {
+    };
+    disable-unused-clk-mmsys {
+    };
+    disable-unused-clk-topckgen {
+    };
+    disable-unused-clk-vdecsys {
+    };
+    disable-unused-clk-vencsys {
+    };
+    disable-unused-pd-audio {
+    };
+    disable-unused-pd-cam {
+    };
+    disable-unused-pd-cam_rawa {
+    };
+    disable-unused-pd-cam_rawb {
+    };
+    disable-unused-pd-disp {
+    };
+    disable-unused-pd-ipe {
+    };
+    disable-unused-pd-isp {
+    };
+    disable-unused-pd-vdec {
+    };
+    disable-unused-pd-venc {
+    };
+  };
+  fhctl@1000ce00 {
+    map0 {
+      armpll_bl0 {
+      };
+      armpll_bl1 {
+      };
+      armpll_bl2 {
+      };
+      armpll_ll {
+      };
+      ccipll {
+      };
+      mainpll {
+      };
+      mfgpll {
+      };
+      mmpll {
+      };
+      mpll {
+      };
+      msdcpll {
+      };
+      npupll {
+      };
+      tvdpll {
+      };
+    };
+  };
+  firmware {
+    android {
+    };
+    scmi {
+      protocol@80 {
+      };
+    };
+  };
+  flashlight_core {
+  };
+  fpsgo {
+  };
+  gps@18c00000 {
+  };
+  hwrng {
+  };
+  interrupt-controller {
+  };
+  lastbus {
+    monitors {
+      monitor1 {
+      };
+      monitor2 {
+      };
+      monitor3 {
+      };
+      monitor4 {
+      };
+      monitor5 {
+      };
+    };
+  };
+  lk_charger {
+  };
+  low_battery_throttling {
+  };
+  mcupm@0c540000 {
+  };
+  md-cooler {
+    pa1 {
+      mutt-pa1 {
+      };
+    };
+  };
+  md_attr_node {
+  };
+  md_power_throttling {
+  };
+  mdpm {
+  };
+  memory {
+  };
+  memory-ssmr-features {
+  };
+  met {
+    mcupm-rts-header {
+    };
+    met_emi {
+    };
+    met_res_ram {
+      met_res_ram_mcupm {
+      };
+      met_res_ram_sspm {
+      };
+    };
+    sspm-rts-header {
+    };
+  };
+  mmdvfs {
+  };
+  mmdvfs-debug {
+  };
+  mrdump_ext_rst {
+  };
+  mt6366_temp {
+  };
+  mtk_composite_v4l2_1 {
+    port@0 {
+      endpoint {
+      };
+    };
+  };
+  mtk_ctd {
+  };
+  mtk_lpm {
+    constraint-list {
+      rc_bus26m {
+      };
+      rc_cpu_buck_ldo {
+      };
+      rc_dram {
+      };
+      rc_syspll {
+      };
+    };
+    cpupm-sysram@0011b000 {
+    };
+    irq-remain-list {
+      edge_keypad {
+      };
+      edge_mdwdt {
+      };
+      level_btif_rx {
+      };
+      level_btif_tx {
+      };
+      level_usb {
+      };
+    };
+    lpm_sysram@0011b500 {
+    };
+    mcusys-ctrl@0c53a000 {
+    };
+    power-gs-list {
+    };
+    resource-ctrl-list {
+      bus26m {
+      };
+      dram_s0 {
+      };
+      dram_s1 {
+      };
+      infra {
+      };
+      syspll {
+      };
+    };
+    spm-cond-list {
+      spm_cond_cg {
+      };
+      spm_cond_pll {
+      };
+    };
+  };
+  mtk_ssc {
+  };
+  nebula {
+    nebula-gz-log {
+    };
+    nebula-irq {
+    };
+    nebula-virtio {
+    };
+  };
+  odm {
+    kpd_volume_down {
+    };
+    led@0 {
+    };
+    led@1 {
+    };
+    led@2 {
+    };
+    led@3 {
+    };
+    led@4 {
+    };
+    led@5 {
+    };
+    led@6 {
+    };
+    mha100kn_hall1 {
+    };
+    nfc_chipset {
+    };
+    oplus,track-charge {
+    };
+    oplus_boardid {
+    };
+    oplus_devinfo {
+      main-sub {
+      };
+    };
+    oplus_project {
+    };
+    oplus_sensor {
+      cct_1 {
+      };
+      gsensor_1 {
+      };
+      light_1 {
+      };
+      msensor_1 {
+      };
+      sar_1 {
+      };
+    };
+    oplus_sim_detect {
+    };
+    optiga {
+    };
+    pmic_history0 {
+    };
+    pmic_history1 {
+    };
+    pmic_history2 {
+    };
+    pmic_history3 {
+    };
+    pmic_history_count {
+    };
+    rt5133-gpio1 {
+    };
+    rt5133-gpio2 {
+    };
+    rt5133-gpio3 {
+    };
+    rt5133_eint {
+    };
+    sensor_fb {
+    };
+    thermal-ntc10 {
+    };
+    usb_c_pinctrl {
+    };
+    vibrator@0 {
+    };
+  };
+  oplus_secure_common {
+  };
+  opp-table-cam {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  opp-table-disp0 {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  opp-table-img {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  opp-table-ipe {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  opp-table-mdp0 {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  opp-table-vdec {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  opp-table-venc {
+    opp-0 {
+    };
+    opp-1 {
+    };
+    opp-2 {
+    };
+    opp-3 {
+    };
+  };
+  pbm {
+  };
+  pd_adapter {
+  };
+  pdc {
+  };
+  pe {
+  };
+  pe2 {
+  };
+  pe4 {
+  };
+  pe5 {
+  };
+  power-controller@10006000 {
+  };
+  psci {
+  };
+  qos@0011bb00 {
+  };
+  reserved-memory {
+    mblock-1-dramc-rk0 {
+    };
+    mblock-10-pstore {
+    };
+    mblock-11-minirdump {
+    };
+    mblock-12-aee_lk {
+    };
+    mblock-13-framebuffer {
+    };
+    mblock-14-BL31-reserved {
+    };
+    mblock-15-SSPM-reserved {
+    };
+    mblock-16-MCUPM-reserved {
+    };
+    mblock-17-tee-secmem {
+    };
+    mblock-18-tee-reserved {
+    };
+    mblock-19-crypto_hw {
+    };
+    mblock-2-dramc-rk1 {
+    };
+    mblock-20-platform-debug_dfdmcu_dump {
+    };
+    mblock-21-reserve-memory-scp_share {
+    };
+    mblock-22-SCP-reserved {
+    };
+    mblock-23-ccci_tag_mem {
+    };
+    mblock-24-md_mem_usage {
+    };
+    mblock-25-md_mem_usage {
+    };
+    mblock-26-md_mem_usage {
+    };
+    mblock-27-md_mem_usage {
+    };
+    mblock-28-ap_md_nc_smem {
+    };
+    mblock-29-ap_md_c_smem {
+    };
+    mblock-3-emi_mbist_buf {
+    };
+    mblock-30-debug_met_res-ram {
+    };
+    mblock-31-sspm_ap-shared {
+    };
+    mblock-32-consys_emi_reserved {
+    };
+    mblock-33-shared-dma-pool_wifi-reserve-memory_dma {
+    };
+    mblock-4-gz {
+    };
+    mblock-5-unmap2 {
+    };
+    mblock-6-gz-log {
+    };
+    mblock-7-log_store {
+    };
+    mblock-8-atf-log-reserved {
+    };
+    mblock-9-aee_debug_kinfo {
+    };
+    ssmr-reserved-cma_memory {
+    };
+  };
+  rt-pd-manager {
+  };
+  soc {
+    MD1_SIM1_HOT_PLUG_EINT {
+    };
+    MD1_SIM2_HOT_PLUG_EINT {
+    };
+    aes_top0@10016000 {
+    };
+    aie@1b001000 {
+    };
+    ap_ccif0@10209000 {
+    };
+    ap_ccif1@1020b000 {
+    };
+    ap_ccif2@1023c000 {
+    };
+    ap_ccif3@1023e000 {
+    };
+    ap_ccif4@1024c000 {
+    };
+    ap_ccif5@1025c000 {
+    };
+    apdma@10217000 {
+    };
+    apirq@1000b000 {
+    };
+    apmixed@1000c000 {
+    };
+    audio_extend {
+    };
+    audio_sram@11212000 {
+    };
+    auxadc@11001000 {
+    };
+    btif@1100c000 {
+    };
+    bus_dbg@10208000 {
+    };
+    bus_parity {
+    };
+    cam_smi_3x1_sub_comm1@1a00c000 {
+    };
+    cam_smi_4x1_sub_comm0@1a00d000 {
+    };
+    ccci_scp {
+    };
+    ccifdriver@10209000 {
+    };
+    clock_buffer_ctrl {
+    };
+    cmdq-test {
+    };
+    consys@18002000 {
+    };
+    cq_dma@10212000 {
+    };
+    dbg_tracker2@10218000 {
+    };
+    depth@1b100000 {
+    };
+    devapc@10207000 {
+    };
+    devapc_ao_infra_peri@10022000 {
+    };
+    devapc_ao_infra_peri@10023000 {
+    };
+    devapc_ao_mm@1001c000 {
+    };
+    device_mpu_low@1021a000 {
+    };
+    dfd@13e00000 {
+    };
+    dfd_mcu@0c530000 {
+      dfd_cache {
+      };
+    };
+    dip_a0@15021000 {
+    };
+    dip_a10@1502b000 {
+    };
+    dip_a11@1502c000 {
+    };
+    dip_a1@15022000 {
+    };
+    dip_a2@15023000 {
+    };
+    dip_a3@15024000 {
+    };
+    dip_a4@15025000 {
+    };
+    dip_a5@15026000 {
+    };
+    dip_a6@15027000 {
+    };
+    dip_a7@15028000 {
+    };
+    dip_a8@15029000 {
+    };
+    dip_a9@1502a000 {
+    };
+    dip_b0@15821000 {
+    };
+    dip_b10@1582b000 {
+    };
+    dip_b11@1582c000 {
+    };
+    dip_b1@15822000 {
+    };
+    dip_b2@15823000 {
+    };
+    dip_b3@15824000 {
+    };
+    dip_b4@15825000 {
+    };
+    dip_b5@15826000 {
+    };
+    dip_b6@15827000 {
+    };
+    dip_b7@15828000 {
+    };
+    dip_b8@15829000 {
+    };
+    dip_b9@1582a000 {
+    };
+    disp_aal0@1400c000 {
+    };
+    disp_ccorr0@1400b000 {
+    };
+    disp_color0@14009000 {
+    };
+    disp_dither0@1400f000 {
+    };
+    disp_dsc_wrap0@14012000 {
+    };
+    disp_gamma0@1400d000 {
+    };
+    disp_mtee_sec {
+    };
+    disp_mutex@14001000 {
+    };
+    disp_ovl0@14005000 {
+    };
+    disp_ovl0_2l@14006000 {
+    };
+    disp_postmask0@1400e000 {
+    };
+    disp_pwm0@1100e000 {
+    };
+    disp_rdma0@14007000 {
+    };
+    disp_rsz0@14008000 {
+    };
+    disp_smi_2x1_sub_comm0@1401b000 {
+    };
+    disp_smi_2x1_sub_comm1@1401c000 {
+    };
+    disp_wdma0@14014000 {
+    };
+    dispsys_config@14000000 {
+    };
+    dma-controller@10217800 {
+    };
+    dpmaif@10014000 {
+    };
+    dramc@10230000 {
+    };
+    dramc_ch1_rsv@10900000 {
+    };
+    dramc_ch1_rsv@10940000 {
+    };
+    drm@1000d000 {
+    };
+    drm_wv {
+    };
+    dsi@14013000 {
+      panel5@0 {
+        port {
+          endpoint {
+          };
+        };
+      };
+      ports {
+        port {
+          endpoint {
+          };
+        };
+      };
+    };
+    dsi_te {
+    };
+    dsu-pmu-0 {
+    };
+    dvfsrc@10012000 {
+      dvfsrc-helper {
+      };
+      dvfsrc-met {
+      };
+      dvfsrc-vcore {
+      };
+      dvfsrc-vscp {
+      };
+      opp0 {
+      };
+      opp1 {
+      };
+      opp2 {
+      };
+      opp3 {
+      };
+      opp4 {
+      };
+      opp5 {
+      };
+      opp6 {
+      };
+    };
+    dxcc_sec@10210000 {
+    };
+    eas_info {
+    };
+    efuse@11c10000 {
+      data1 {
+      };
+      data2 {
+      };
+      lkg {
+      };
+      segment@78 {
+      };
+      u2_phy_data {
+      };
+    };
+    emi@10219000 {
+    };
+    emi_mpu@10226000 {
+    };
+    emicen@10219000 {
+    };
+    emichn@10245000 {
+    };
+    emiisu {
+    };
+    emimpu@10226000 {
+    };
+    extcon_usb {
+      port {
+        endpoint@0 {
+        };
+      };
+    };
+    fe@1b002000 {
+    };
+    g3d_config@13fbc000 {
+    };
+    g3d_config@13fbd000 {
+    };
+    g3d_config@13fbf000 {
+    };
+    g3d_dvfs@13fbb000 {
+    };
+    gce@10228000 {
+    };
+    gce_mbox_sec@10228000 {
+    };
+    ged {
+    };
+    goodix_fp {
+    };
+    gpio@10005000 {
+    };
+    gpio_usage_mapping {
+    };
+    gpufreq {
+    };
+    gpufreq_wrapper {
+    };
+    i2c@11015000 {
+      i2c_wl2868c@2f {
+      };
+      nfc_nxp@28 {
+      };
+    };
+    i2c@11017000 {
+      aw36518_22282@63 {
+        flash@0 {
+          port@0 {
+            endpoint {
+            };
+          };
+        };
+      };
+      mt6375@34 {
+        adc {
+        };
+        chg {
+          otg {
+          };
+        };
+        dbg {
+        };
+        tcpc {
+          displayport {
+            dfp_d {
+            };
+            ufp_d {
+            };
+          };
+          dpm_caps {
+          };
+          pd-data {
+            bat-info0 {
+            };
+          };
+        };
+      };
+      rt5133@18 {
+        regulators {
+          BASE {
+          };
+          LDO1 {
+          };
+          LDO2 {
+          };
+          LDO3 {
+          };
+          LDO4 {
+          };
+          LDO5 {
+          };
+          LDO6 {
+          };
+          LDO7 {
+          };
+          LDO8 {
+          };
+        };
+      };
+      usb_type_c_sgm7220@47 {
+      };
+      usb_type_c_wusb3801x@60 {
+      };
+    };
+    i2c@1101a000 {
+      aw210xx_led@20 {
+        aw210xx,blue {
+        };
+        aw210xx,green {
+        };
+        aw210xx,red {
+        };
+      };
+      fsa4480@42 {
+      };
+      gate_ic@11 {
+      };
+      speaker_amp@5c {
+      };
+    };
+    i2c@11e00000 {
+      ktz8866@0x11 {
+      };
+    };
+    i2c@11e01000 {
+    };
+    i2c@11eb0000 {
+      camera_eeprom0@11 {
+      };
+      camera_main@5a {
+      };
+      camera_main_af@0c {
+      };
+    };
+    i2c@11eb1000 {
+      camera_eeprom1@54 {
+      };
+      camera_sub@20 {
+      };
+    };
+    i2c@11eb2000 {
+    };
+    i2c@11eb3000 {
+      aw883xx_smartpa@34 {
+      };
+      aw883xx_smartpa@35 {
+      };
+      aw883xx_smartpa@36 {
+      };
+      aw883xx_smartpa@37 {
+      };
+      fs16xx@38 {
+      };
+      fs16xx@39 {
+      };
+      fs16xx@40 {
+      };
+      fs16xx@41 {
+      };
+    };
+    i2c@11f00000 {
+      sc8547-charger@6F {
+        svooc_charge_strategy {
+          strategy_soc_0_to_50 {
+          };
+          strategy_soc_50_to_75 {
+          };
+          strategy_soc_75_to_85 {
+          };
+          strategy_soc_85_to_90 {
+          };
+        };
+        vooc_charge_strategy {
+          strategy_soc_0_to_50 {
+          };
+          strategy_soc_50_to_75 {
+          };
+          strategy_soc_75_to_85 {
+          };
+          strategy_soc_85_to_90 {
+          };
+        };
+      };
+    };
+    img0_smi_2x1_sub_comm@1502f000 {
+    };
+    img1_smi_2x1_sub_comm@1401e000 {
+    };
+    imgsys2_config@15820000 {
+    };
+    imgsys_config@15020000 {
+    };
+    infra_bcrm@10215000 {
+    };
+    infra_device_mpu@1021b000 {
+    };
+    infra_dpmaif@1022c000 {
+    };
+    infra_dpmaif@1022d000 {
+    };
+    infra_dpmaif@1022e000 {
+    };
+    infra_dpmaif@1022f000 {
+    };
+    infra_mbist@1020d000 {
+    };
+    infracfg@1020e000 {
+    };
+    infracfg_ao@10001000 {
+    };
+    infracfg_ao_mem@10002000 {
+    };
+    infracfg_mem@1021c000 {
+    };
+    interconnect {
+    };
+    iommu@14016000 {
+    };
+    iommu@14017000 {
+    };
+    iommu@14018000 {
+    };
+    iommu@14019000 {
+    };
+    iommu@1401a000 {
+    };
+    iommu_test {
+    };
+    ipe_smi_2x1_sub_comm@1b00e000 {
+    };
+    ipesys_config@1b000000 {
+    };
+    irtx_pwm {
+    };
+    jpgenc@17030000 {
+    };
+    kd_camera_hw1@1a004000 {
+    };
+    kp@10010000 {
+    };
+    lkg@00114400 {
+    };
+    lvts@1100B000 {
+    };
+    m4u@10220000 {
+    };
+    mali@13000000 {
+    };
+    masp@1000a000 {
+    };
+    mbist@17060000 {
+    };
+    mbist_ao@10013000 {
+    };
+    mcusys_ao_cfg@0c530000 {
+    };
+    mcusys_pll1u_top@1000c000 {
+    };
+    md_auxadc {
+    };
+    md_ccif0@1020a000 {
+    };
+    md_ccif1@1020c000 {
+    };
+    md_ccif2@1023d000 {
+    };
+    md_ccif3@1023f000 {
+    };
+    md_ccif4@1024d000 {
+    };
+    md_ccif5@1025d000 {
+    };
+    md_power_o1 {
+    };
+    mddriver {
+    };
+    mdp@1f000000 {
+    };
+    mdp_aal0@1f005000 {
+    };
+    mdp_hdr0@1f007000 {
+    };
+    mdp_mutex@1f001000 {
+    };
+    mdp_rdma0@1f003000 {
+    };
+    mdp_rsz0@1f008000 {
+    };
+    mdp_rsz1@1f009000 {
+    };
+    mdp_tdshp0@1f00c000 {
+    };
+    mdp_wrot0@1f00a000 {
+    };
+    mdp_wrot1@1f00b000 {
+    };
+    mdpsys_config@1f000000 {
+    };
+    mfb@15010000 {
+    };
+    mfb@15012000 {
+    };
+    mfb_b@15810000 {
+    };
+    mipi_tx_config@11f60000 {
+    };
+    mm_vpu_m1_sub_common@1030c000 {
+    };
+    mmc@11230000 {
+    };
+    mmc@11240000 {
+    };
+    mmqos_wrapper {
+    };
+    mobicore {
+    };
+    modem_temp_share@10018000 {
+    };
+    mss_b@15812000 {
+    };
+    mt6789-afe-pcm@11210000 {
+    };
+    mtee_svp {
+      MTEE {
+      };
+      SecureVideoPath {
+      };
+    };
+    mtk-btcvsd-snd@18050000 {
+    };
+    mtk_iommu_debug {
+    };
+    mtk_iommu_fake_aie@0 {
+    };
+    mtk_iommu_pseudo {
+    };
+    mtk_iommu_test0 {
+    };
+    mtk_iommu_test1 {
+    };
+    mtk_iommu_test2 {
+    };
+    mtk_iommu_test_dmaheap_normal {
+    };
+    mtk_leds {
+      backlight {
+      };
+    };
+    mtk_sec_dmaheap {
+    };
+    mtkfb@0 {
+    };
+    oplus_fp_common {
+    };
+    opp-table0 {
+      opp00 {
+      };
+      opp01 {
+      };
+      opp02 {
+      };
+      opp03 {
+      };
+      opp04 {
+      };
+      opp05 {
+      };
+      opp06 {
+      };
+      opp07 {
+      };
+      opp08 {
+      };
+      opp09 {
+      };
+      opp10 {
+      };
+      opp11 {
+      };
+      opp12 {
+      };
+      opp13 {
+      };
+      opp14 {
+      };
+      opp15 {
+      };
+      opp16 {
+      };
+      opp17 {
+      };
+      opp18 {
+      };
+      opp19 {
+      };
+      opp20 {
+      };
+      opp21 {
+      };
+      opp22 {
+      };
+      opp23 {
+      };
+      opp24 {
+      };
+      opp25 {
+      };
+      opp26 {
+      };
+      opp27 {
+      };
+      opp28 {
+      };
+      opp29 {
+      };
+      opp30 {
+      };
+      opp31 {
+      };
+      opp32 {
+      };
+      opp33 {
+      };
+      opp34 {
+      };
+      opp35 {
+      };
+      opp36 {
+      };
+      opp37 {
+      };
+      opp38 {
+      };
+      opp39 {
+      };
+      opp40 {
+      };
+      opp41 {
+      };
+      opp42 {
+      };
+      opp43 {
+      };
+      opp44 {
+      };
+    };
+    performance-controller@0011bc00 {
+    };
+    pericfg@10003000 {
+    };
+    pinctrl {
+      active@id0 {
+        pins_cmd_dat {
+        };
+      };
+      aud_clk_miso_off {
+        pins_cmd0_dat {
+        };
+      };
+      aud_clk_miso_on {
+        pins_cmd0_dat {
+        };
+      };
+      aud_clk_mosi_off {
+        pins_cmd0_dat {
+        };
+      };
+      aud_clk_mosi_on {
+        pins_cmd0_dat {
+        };
+      };
+      aud_dat_miso0_off {
+        pins_cmd1_dat {
+        };
+      };
+      aud_dat_miso0_on {
+        pins_cmd1_dat {
+        };
+      };
+      aud_dat_miso1_off {
+        pins_cmd1_dat {
+        };
+      };
+      aud_dat_miso1_on {
+        pins_cmd1_dat {
+        };
+      };
+      aud_dat_mosi_off {
+        pins_cmd0_dat {
+        };
+        pins_cmd1_dat {
+        };
+      };
+      aud_dat_mosi_on {
+        pins_cmd0_dat {
+        };
+        pins_cmd1_dat {
+        };
+      };
+      aud_gpio_i2s1_off {
+        pins_cmd1_dat {
+        };
+        pins_cmd2_dat {
+        };
+        pins_cmd3_dat {
+        };
+      };
+      aud_gpio_i2s1_on {
+        pins_cmd1_dat {
+        };
+        pins_cmd2_dat {
+        };
+        pins_cmd3_dat {
+        };
+      };
+      aud_gpio_i2s2_off {
+        pins_cmd1_dat {
+        };
+      };
+      aud_gpio_i2s2_on {
+        pins_cmd1_dat {
+        };
+      };
+      cam0@0 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@1 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@vcam0 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@vcam1 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@vcam2 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@vcam3 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@vcam4 {
+        pins_cmd_dat {
+        };
+      };
+      cam0@vcam5 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@0 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@1 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@vcam0 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@vcam1 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@vcam2 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@vcam3 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@vcam4 {
+        pins_cmd_dat {
+        };
+      };
+      cam1@vcam5 {
+        pins_cmd_dat {
+        };
+      };
+      camdefault {
+      };
+      camera_pins_cam0_mclk_2ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam0_mclk_4ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam0_mclk_6ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam0_mclk_8ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam0_mclk_off {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam1_mclk_2ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam1_mclk_4ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam1_mclk_6ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam1_mclk_8ma {
+        pins_cmd_dat {
+        };
+      };
+      camera_pins_cam1_mclk_off {
+        pins_cmd_dat {
+        };
+      };
+      charger_gpio_as_output_high {
+        pins_cmd_dat {
+        };
+      };
+      charger_gpio_as_output_low {
+        pins_cmd_dat {
+        };
+      };
+      charging_inter_active {
+        pins_cmd_dat {
+        };
+      };
+      charging_inter_sleep {
+        pins_cmd_dat {
+        };
+      };
+      charging_switch1_active {
+        pins_cmd_dat {
+        };
+      };
+      charging_switch1_sleep {
+        pins_cmd_dat {
+        };
+      };
+      default {
+      };
+      default@hw_sub_id {
+      };
+      dischg_disable {
+        pins_cmd_dat {
+        };
+      };
+      dischg_enable {
+        pins_cmd_dat {
+        };
+      };
+      gpio_uff_clk_6mA {
+        pins_cmd_dat {
+        };
+      };
+      gpio_uff_cs_func {
+        pins_cmd_dat {
+        };
+      };
+      gpio_uff_irq_default {
+        pins_cmd_dat {
+        };
+      };
+      gpio_uff_miso_6mA {
+        pins_cmd_dat {
+        };
+      };
+      gpio_uff_mosi_6mA {
+        pins_cmd_dat {
+        };
+      };
+      gpio_uff_reset_default {
+        pins_cmd_dat {
+        };
+      };
+      gps_default {
+      };
+      gps_l1_lna@0 {
+        pins_cmd_dat {
+        };
+      };
+      gps_l1_lna@1 {
+        pins_cmd_dat {
+        };
+      };
+      gps_l1_lna@2 {
+        pins_cmd_dat {
+        };
+      };
+      gps_l5_lna@0 {
+        pins_cmd_dat {
+        };
+      };
+      gps_l5_lna@1 {
+        pins_cmd_dat {
+        };
+      };
+      gps_l5_lna@2 {
+        pins_cmd_dat {
+        };
+      };
+      hwen_high {
+        pins_cmd_dat {
+        };
+      };
+      hwen_low {
+        pins_cmd_dat {
+        };
+      };
+      idle@id0 {
+        pins_cmd_dat {
+        };
+      };
+      int1_suspend {
+        pins_cmd_dat {
+        };
+      };
+      lcd_bias_enn0_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcd_bias_enn1_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcd_bias_enp0_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcd_bias_enp1_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcm_1p80_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcm_1p81_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcm_dsi_te {
+        pins_cmd_dat {
+        };
+      };
+      lcm_led_en0_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcm_led_en1_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcm_rst_out0_gpio {
+        pins_cmd_dat {
+        };
+      };
+      lcm_rst_out1_gpio {
+        pins_cmd_dat {
+        };
+      };
+      mha100kn_hall1_active {
+        pins_cmd_dat {
+        };
+      };
+      mha100kn_hall1_sleep {
+        pins_cmd_dat {
+        };
+      };
+      mmc0@0 {
+        pins_clk {
+        };
+        pins_cmd_dat {
+        };
+        pins_ds {
+        };
+        pins_rst {
+        };
+      };
+      mmc0default {
+        pins_clk {
+        };
+        pins_cmd_dat {
+        };
+        pins_rst {
+        };
+      };
+      mmc1@0 {
+        pins_clk {
+        };
+        pins_cmd_dat {
+        };
+      };
+      mmc1default {
+        pins_clk {
+        };
+        pins_cmd_dat {
+        };
+      };
+      ntcctrl_high {
+        pins_cmd_dat {
+        };
+      };
+      ntcctrl_low {
+        pins_cmd_dat {
+        };
+      };
+      ntcctrl_pins_default {
+      };
+      optiga_active {
+        pins_cmd_dat {
+        };
+      };
+      pins_default {
+        pins_cmd0_dat {
+        };
+      };
+      pio_default {
+        pins_cmd0_dat {
+        };
+        pins_cmd1_dat {
+        };
+        pins_cmd2_dat {
+        };
+        pins_cmd3_dat {
+        };
+      };
+      sleep@id0 {
+        pins_cmd_dat {
+        };
+      };
+      ts_cs_active {
+        pins_cmd_dat {
+        };
+      };
+      ts_cs_suspend {
+        pins_cmd_dat {
+        };
+      };
+      uart0_rx_gpio@gpio28 {
+        pins_cmd_dat {
+        };
+      };
+      uart0_tx_gpio@gpio29 {
+        pins_cmd_dat {
+        };
+      };
+      uff_gpio_cs_6mA {
+        pins_cmd_dat {
+        };
+      };
+      volume_down@0 {
+        pins_cmd_dat {
+        };
+      };
+      vow_clk_miso_off {
+        pins_cmd1_dat {
+        };
+      };
+      vow_clk_miso_on {
+        pins_cmd1_dat {
+        };
+      };
+      vow_dat_miso_off {
+        pins_cmd1_dat {
+        };
+      };
+      vow_dat_miso_on {
+        pins_cmd1_dat {
+        };
+      };
+      wl2836d18_gpio_en0 {
+        pins_cmd_dat {
+        };
+      };
+      wl2836d18_gpio_en1 {
+        pins_cmd_dat {
+        };
+      };
+      wl2868c_gpio_ext_buck_en0 {
+        pins_cmd_dat {
+        };
+      };
+      wl2868c_gpio_ext_buck_en1 {
+        pins_cmd_dat {
+        };
+      };
+      wl2868c_pins_default {
+      };
+      wl2868c_pins_rst0 {
+        pins_cmd_dat {
+        };
+      };
+      wl2868c_pins_rst1 {
+        pins_cmd_dat {
+        };
+      };
+    };
+    pmu {
+    };
+    pwm@10048000 {
+    };
+    pwrap@10026000 {
+      mt6366 {
+        accdet {
+        };
+        mt6358-efuse {
+          mt6366_e_data {
+          };
+        };
+        mt6358codec {
+        };
+        mt6358regulator {
+          VMCH_EINT_HIGH {
+          };
+          VMCH_EINT_LOW {
+          };
+          buck_vcore {
+          };
+          buck_vcore_sshub {
+          };
+          buck_vdram1 {
+          };
+          buck_vgpu {
+          };
+          buck_vmodem {
+          };
+          buck_vproc11 {
+          };
+          buck_vproc12 {
+          };
+          buck_vs1 {
+          };
+          buck_vs2 {
+          };
+          ldo_va09 {
+          };
+          ldo_va12 {
+          };
+          ldo_vaud28 {
+          };
+          ldo_vaux18 {
+          };
+          ldo_vbif28 {
+          };
+          ldo_vcama1 {
+          };
+          ldo_vcama2 {
+          };
+          ldo_vcamd {
+          };
+          ldo_vcamio {
+          };
+          ldo_vcn18 {
+          };
+          ldo_vcn28 {
+          };
+          ldo_vcn33_bt {
+          };
+          ldo_vcn33_wifi {
+          };
+          ldo_vdram2 {
+          };
+          ldo_vefuse {
+          };
+          ldo_vemc {
+          };
+          ldo_vfe28 {
+          };
+          ldo_vibr {
+          };
+          ldo_vio18 {
+          };
+          ldo_vio28 {
+          };
+          ldo_vldo28 {
+          };
+          ldo_vmc {
+          };
+          ldo_vmch {
+          };
+          ldo_vrf12 {
+          };
+          ldo_vrf18 {
+          };
+          ldo_vsim1 {
+          };
+          ldo_vsim2 {
+          };
+          ldo_vsram_core {
+          };
+          ldo_vsram_gpu {
+          };
+          ldo_vsram_others {
+          };
+          ldo_vsram_others_sshub {
+          };
+          ldo_vsram_proc11 {
+          };
+          ldo_vsram_proc12 {
+          };
+          ldo_vusb {
+          };
+          ldo_vxo22 {
+          };
+        };
+        mt6358rtc {
+          ext_32k {
+          };
+          fg_init {
+          };
+          fg_soc {
+          };
+        };
+        mt635x-auxadc {
+          accdet {
+          };
+          bat_temp {
+          };
+          batadc {
+          };
+          chip_temp {
+          };
+          dcxo_temp {
+          };
+          dcxo_volt {
+          };
+          hpofs_cal {
+          };
+          imix_r {
+          };
+          imp {
+          };
+          tsx_temp {
+          };
+          vbif {
+          };
+          vcdt {
+          };
+          vcore_temp {
+          };
+          vgpu_temp {
+          };
+          vproc_temp {
+          };
+        };
+        mt6366_clock_buffer {
+        };
+        mt6366keys {
+          home {
+          };
+          power {
+          };
+        };
+        mt63xx-oc-debug {
+        };
+        mt63xx_debug {
+        };
+        mtk_battery_oc_throttling {
+        };
+        mtk_dynamic_loading_throttling {
+        };
+        mtk_gauge {
+        };
+        pmic_lbat_service {
+        };
+      };
+    };
+    pwrap_mpu@10026000 {
+    };
+    pwraphal@10026000 {
+    };
+    regulator_vibrator {
+    };
+    reserved@1400a000 {
+    };
+    reserved@14010000 {
+    };
+    reserved@14011000 {
+    };
+    reserved@14015000 {
+    };
+    reserved@1401d000 {
+    };
+    reserved@1401f000 {
+    };
+    reserved@1f004000 {
+    };
+    reserved@1f006000 {
+    };
+    reserved@1f00d000 {
+    };
+    reserved@1f00e000 {
+    };
+    rsc@1b003000 {
+    };
+    scp@10500000 {
+    };
+    scp_audio_mbox@107ff000 {
+    };
+    scp_clk_ctrl@10721000 {
+    };
+    scp_dvfs {
+    };
+    scp_gpio@10005000 {
+    };
+    scp_infra@10001000 {
+    };
+    security_ao@1001a000 {
+    };
+    sej@1000a000 {
+    };
+    seninf1@1a004000 {
+    };
+    seninf2@1a005000 {
+    };
+    seninf3@1a006000 {
+    };
+    seninf4@1a007000 {
+    };
+    seninf5@1a008000 {
+    };
+    seninf6@1a009000 {
+    };
+    seninf_n3d_top@1a004000 {
+    };
+    seninf_top@1a004000 {
+    };
+    serial@11002000 {
+    };
+    serial@11003000 {
+    };
+    shell_back {
+    };
+    shell_frame {
+    };
+    shell_front {
+    };
+    sleep@10006000 {
+    };
+    sleep_sram@1001e000 {
+    };
+    smart_pa {
+    };
+    smi_disp_comm@14002000 {
+    };
+    smi_larb0@14003000 {
+    };
+    smi_larb13@1a001000 {
+    };
+    smi_larb14@1a002000 {
+    };
+    smi_larb16@1a00f000 {
+    };
+    smi_larb17@1a010000 {
+    };
+    smi_larb1@14004000 {
+    };
+    smi_larb20@1b00f000 {
+    };
+    smi_larb2@1f002000 {
+    };
+    smi_larb4@1602e000 {
+    };
+    smi_larb7@17010000 {
+    };
+    smi_larb9@1502e000 {
+    };
+    smi_pd_cam_main {
+    };
+    smi_pd_cam_rawa {
+    };
+    smi_pd_cam_rawb {
+    };
+    smi_test {
+    };
+    snd_scp_audio {
+    };
+    snd_scp_ultra {
+    };
+    sound {
+      mediatek,speaker-codec {
+      };
+      mediatek,speaker-codec-aw {
+      };
+      mediatek,speaker-codec-fs {
+      };
+    };
+    spi0@1100a000 {
+      nt36532@0 {
+      };
+    };
+    spi1@11010000 {
+    };
+    spi2@11012000 {
+    };
+    spi3@11013000 {
+      fingerprint@0 {
+        power_source_1 {
+        };
+      };
+    };
+    spi4@11018000 {
+    };
+    spi5@11019000 {
+    };
+    sramrom@10214000 {
+    };
+    sys_cirq@10204000 {
+    };
+    sys_cirq@10313000 {
+    };
+    sys_cirq@10314000 {
+    };
+    systimer@10017000 {
+    };
+    teeperf {
+    };
+    topckgen@10000000 {
+    };
+    topckgen_ao@1001b000 {
+    };
+    topmisc@10011000 {
+    };
+    trng@1020f000 {
+    };
+    ufshci@11270000 {
+    };
+    usb-phy {
+      usb-phy@0 {
+      };
+    };
+    usb-phy@11f40000 {
+      usb-phy@11f40000 {
+      };
+    };
+    usb0@11200000 {
+      port {
+        endpoint@0 {
+        };
+      };
+    };
+    usb_boost_manager {
+    };
+    usb_meta {
+    };
+    vcp@1ec00000 {
+    };
+    vcu@16000000 {
+    };
+    vdec@16000000 {
+    };
+    vdec_fmt@16080000 {
+    };
+    venc@17000000 {
+    };
+    watchdog@10007000 {
+      reboot-mode {
+      };
+    };
+    wifi@18000000 {
+    };
+    wpe_a@15011000 {
+    };
+    wpe_b@15811000 {
+    };
+  };
+  spmtwam@10006000 {
+  };
+  ssmr {
+  };
+  sspm@10400000 {
+  };
+  ssram1@10450000 {
+    tiny_mbox@0 {
+    };
+  };
+  ssram2@10460000 {
+    tiny_mbox@1 {
+    };
+  };
+  subpmic_pmu_eint {
+  };
+  swpm {
+  };
+  swtp {
+  };
+  swtp_1 {
+  };
+  syscon@10000000 {
+  };
+  syscon@10001000 {
+    reset-controller {
+    };
+  };
+  syscon@1000C000 {
+  };
+  syscon@1101B000 {
+  };
+  syscon@11210000 {
+  };
+  syscon@11E02000 {
+  };
+  syscon@11EB4000 {
+  };
+  syscon@11F01000 {
+  };
+  syscon@13fbf000 {
+  };
+  syscon@14000000 {
+  };
+  syscon@15020000 {
+  };
+  syscon@1602f000 {
+  };
+  syscon@17000000 {
+  };
+  syscon@1a000000 {
+  };
+  syscon@1a04f000 {
+  };
+  syscon@1a06f000 {
+  };
+  syscon@1b000000 {
+  };
+  syscon@1f000000 {
+  };
+  therm_intf@00114000 {
+  };
+  thermal-ntc1 {
+  };
+  thermal-ntc2 {
+  };
+  thermal-ntc5 {
+  };
+  thermal-ntc6 {
+  };
+  thermal-ntc7 {
+  };
+  thermal-zones {
+    ap_ntc {
+    };
+    camera_main {
+    };
+    camera_sub {
+    };
+    consys {
+    };
+    cpu_big1 {
+    };
+    cpu_big2 {
+    };
+    cpu_big3 {
+    };
+    cpu_big4 {
+    };
+    cpu_little1 {
+    };
+    cpu_little2 {
+    };
+    cpu_little3 {
+    };
+    cpu_little4 {
+    };
+    flash_led_ntc {
+    };
+    gpu1 {
+    };
+    gpu2 {
+      cooling-maps {
+        map0 {
+        };
+      };
+      trips {
+        trip-point@0 {
+        };
+      };
+    };
+    ltepa_ntc {
+    };
+    mbthermal_ntc {
+    };
+    md {
+    };
+    pmic6366_bk1 {
+    };
+    pmic6366_bk2 {
+    };
+    pmic6366_bk3 {
+    };
+    pmic6366_pmu {
+    };
+    soc1 {
+    };
+    soc2 {
+    };
+    soc_max {
+      trips {
+        soc_max_crit@0 {
+        };
+      };
+    };
+  };
+  timer {
+  };
+  tinysys_mbox@10451000 {
+  };
+  touch {
+  };
+  touch_panel {
+  };
+  trusty {
+    gz-main {
+    };
+    mtee {
+    };
+    trusty-gz-log {
+    };
+    trusty-irq {
+    };
+    trusty-virtio {
+    };
+  };
+  utos {
+  };
+  utos_tester {
+  };
+  wl2868c {
+  };
+};

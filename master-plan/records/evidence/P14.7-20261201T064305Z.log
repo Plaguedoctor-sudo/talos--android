@@ -1,0 +1,30 @@
+=== P14.7 completion test (export and third-party verifier) — 20261201T064305Z ===
+--- make verify-strict ---
+============================================================
+ ARGUS VERIFY REPORT
+============================================================
+ bundle_id     12345678123456781234567812345678
+ bundle_blake3 2d46f7d6dd4a205e020d5172811518a4692d6f38430dcc9175ef9ac05034b304
+ scope         RANGE
+ producer      audit
+ grade         GAPPED
+ revealed      33.3%
+------------------------------------------------------------
+ FINDINGS
+ NOTICE   V-914  —    bridge bridge-000001.cbor reveals epoch 4
+ NOTICE   V-914  —    bridge bridge-000001.cbor reveals epoch 5
+ NOTICE   V-201  1    GAP class=K reason=RING_FULL
+ NOTICE   V-301  2    clock step
+------------------------------------------------------------
+ COUNTS fatal 0 · defect 0 · anomaly 0 · notice 4
+------------------------------------------------------------
+ CONCLUSION
+ Gaps present, all explained. Absence claims valid only inside sealed windows. Check the producer mode line.
+============================================================
+rc=0
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 216 warning(s).
+
+--- reproducibility: two verifier runs byte-identical ---

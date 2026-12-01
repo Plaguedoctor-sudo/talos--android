@@ -1,0 +1,6 @@
+=== P16.8 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: PIF assets and the lrd-pif-apply transitional shim still exist in mobile/waydroid; production paths are not PIF-free.
+PLAN TEST: `rg pif` finds no production path; apps fail honestly with user warning. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

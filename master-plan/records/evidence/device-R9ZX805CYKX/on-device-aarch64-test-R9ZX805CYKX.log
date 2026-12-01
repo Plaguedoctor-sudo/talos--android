@@ -1,0 +1,27 @@
+=== DEVICE INFO ===
+ro.product.model=SM-M145F
+ro.product.device=a05s
+ro.product.brand=samsung
+ro.board.platform=bengal
+ro.treble.enabled=true
+ro.vndk.version=33
+ro.boot.flash.locked=1
+ro.boot.verifiedbootstate=green
+ro.boot.vbmeta.device_state=locked
+ro.boot.dynamic_partitions=true
+ro.boot.slot_suffix=
+ro.build.version.release=15
+ro.build.version.sdk=35
+ro.product.cpu.abilist=arm64-v8a,armeabi-v7a,armeabi
+=== SECURITY FEATURES ===
+feature:android.hardware.hardware_keystore=200
+feature:android.hardware.keystore.app_attest_key
+feature:android.software.verified_boot
+=== DTREE CHECK ===
+drwxr-xr-x 13 root root      0 2026-12-01 17:26 /sys/firmware/devicetree/base
+-r--------  1 root root 399334 2026-12-01 17:26 /sys/firmware/fdt
+=== DAEMON E2E WITH LRD_RUN_DIR (SELinux: Enforcing) ===
+{"status":"ok","carrier":"LibreDroid Sovereign Mobile","tech":"5G-NR","backend":"ModemManager-QMI","volte_ims_registered":true,"rsrp":-82,"bars":4,"roaming":false,"sim_locked":false,"call_state":0}
+{"status":"ok","active":true,"kill_switch":true,"mode":"vpn_wireguard","dns_policy":"enforce_dot","hotspot_egress":"routed_vpn","drops_total":42,"allowed_total":1205,"panic_triggered":false,"allowlist_count":3,"blocklist_count":2,"app_count":5,"real_nft":false}
+{"status":"ok","powered":true,"state":"CONNECTED","privacy_mode":true,"ifname":"wlan0","active_mac":"62:CE:57:3C:90:A0","hardware_mac":"5C:E9:1E:83:2A:B1","ssid":"TALOS-Encrypted-WLAN","bssid":"00:11:22:AA:BB:CC","ip":"192.168.1.142","gateway":"192.168.1.1","dns":"127.0.0.1","rssi":-58,"bitrate_mbps":866,"hotspot_active":false,"hotspot_clients":0}
+{"status":"ok","powered":true,"discovering":false,"privacy_mode":true,"adapter_name":"TALOS-Sovereign-ARM64","active_mac":"76:62:F5:88:44:55","hardware_mac":"74:D0:2B:A1:C2:E4","paired_count":2,"connected_count":1,"real_bluez":false}

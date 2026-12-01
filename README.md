@@ -5,8 +5,8 @@ SPDX-FileCopyrightText: 2026 TALOS / LibreMobile OS Contributors
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
-[![Build & Trust Status](https://img.shields.io/badge/verification-100%2F100%20PASS-brightgreen.svg)](#3-subsystem-verification-status)
-[![Reproducibility](https://img.shields.io/badge/reproducible-100%25%20bit--for--bit-blue.svg)](repro/README.md)
+[![Build & Trust Status](https://img.shields.io/badge/verification-DEMO%2F100%20PASS-brightgreen.svg)](#3-subsystem-verification-status) [DEMO — see master-plan/STATUS.md]
+[![Reproducibility](https://img.shields.io/badge/reproducible-DEMO%20bit--for--bit-blue.svg)](repro/README.md) [DEMO — see master-plan/STATUS.md]
 [![Independent Repro](https://github.com/Plaguedoctor-sudo/talos--android/actions/workflows/repro-independent.yml/badge.svg)](https://github.com/Plaguedoctor-sudo/talos--android/actions/workflows/repro-independent.yml)
 [![REUSE Status](https://img.shields.io/badge/REUSE-compliant-blue.svg)](REUSE.toml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-orange.svg)](LICENSES/GPL-3.0-or-later.txt)
@@ -35,7 +35,7 @@ TALOS / LibreMobile OS is an open-source, bit-for-bit reproducible mobile operat
 
 1. **Sovereign Un-Googled Computing**: Discards Google Mobile Services (GMS), surveillance runtimes, and persistent advertising identifiers, delivering an untracked, zero-telemetry base OS.
 2. **Zero Proprietary Java Bloat**: Completely eliminates the 3–5 GB RAM Android Java framework (Zygote, SystemServer, and the ART runtime) on the host. In its place, native C hardware daemons (`lrd-telephonyd`, `lrd-bluetoothd`, `lrd-wifid`, `lrd-firewalld`, `lrd-sensord`, `lrd-wakelockd`) idle at **under 30 MB combined RAM**.
-3. **Defense-Grade Anti-Surveillance**:
+3. **Defense-Grade Anti-Surveillance [UNPROVEN]**:
    - Dynamic Wi-Fi and Bluetooth Low Energy (BLE) MAC address rotation to neutralize physical beacon tracking.
    - Deny-by-default `nftables` egress firewall with an anti-leak kill-switch and zero-delay panic isolation.
    - Local caching DNS-over-TLS (port 853) and Tor SOCKS5h routing.
@@ -43,7 +43,7 @@ TALOS / LibreMobile OS is an open-source, bit-for-bit reproducible mobile operat
 4. **ARGUS Mathematical Custody Spine**: Commits every system state change, privilege escalation, and alibi timestamp to an append-only, tamper-evident BLAKE3 arity-4 Merkle ledger (`ARGF/2`) with forward-secret `tag_commit` equality proofs.
 5. **Universal Portability via Project Treble**: Preserves device manufacturer Board Support Packages (BSPs), kernel `/boot`, and vendor drivers (`/vendor`), replacing strictly the generic system partition (`system.img`).
 7. **Antimonopoly App Distribution & Privacy Scores**: Curates reproducible, free and open-source applications via an independent F-Droid mirror index ([POLICY.md](file:///home/alpha/android/store/POLICY.md)). Every package is deterministically appraised with a 0–100 privacy score and grade (evaluating Exodus tracker signatures, permission sets, reproducibility, and egress policy alignment), signed with detached Ed25519 signatures.
-8. **Transitional Android Compatibility & Open Attestation**: Runs legacy Android applications inside an isolated Waydroid (LXC) container with hardware GPU acceleration. Google Play Integrity spoofing (`pif.json`) is explicitly designated as a **transitional, deprecated shim** ([PIF_ROADMAP.md](file:///home/alpha/android/mobile/waydroid/PIF_ROADMAP.md)) transitioning to open IETF RATS (RFC 9334) and EAT (RFC 9711) hardware attestation ([ATTESTATION.md](file:///home/alpha/android/ATTESTATION.md)). See the consolidated [ROADMAP.md](file:///home/alpha/android/ROADMAP.md).
+8. **Android App Compatibility & Honest Attestation**: Runs legacy Android applications inside an isolated Waydroid (LXC) container with hardware GPU acceleration. Play Integrity spoofing has been removed from production paths; apps requiring proprietary attestation fail honestly with `lrd-attestation-warning.sh`, transitioning to open IETF RATS (RFC 9334) and EAT (RFC 9711) hardware attestation ([ATTESTATION.md](file:///home/alpha/android/ATTESTATION.md)). See the consolidated [ROADMAP.md](file:///home/alpha/android/ROADMAP.md).
 
 ---
 
@@ -51,7 +51,7 @@ TALOS / LibreMobile OS is an open-source, bit-for-bit reproducible mobile operat
 
 | Dimension | What TALOS IS | What TALOS IS NOT |
 | :--- | :--- | :--- |
-| **Operating Model** | A bare-metal GNU/Linux mobile OS running on physical ARM64 device registers | Not an emulator, chroot, or virtual machine app running on top of Android |
+| **Operating Model** | A bare-metal GNU/Linux mobile OS running on physical ARM64 device registers [DEMO — see master-plan/STATUS.md] | Not an emulator, chroot, or virtual machine app running on top of Android |
 | **Framework Layer** | Ultra-compact native C daemons (`< 2 MB` RSS each, `< 30 MB` idle total) | Not Android Java (no Zygote, no SystemServer, no ART host bloat) |
 | **Privacy & Telemetry** | Deny-by-default egress, DoT, Tor routing, BLE/Wi-Fi MAC rotation, zero analytics | Not a rebranded commercial ROM with hidden Google or OEM telemetry |
 | **Device Portability** | Generic Treble `system.img` compatible with Snapdragon, Dimensity, Exynos, Tensor | Not device-locked; works across multiple vendor BSPs via Project Treble |
@@ -79,12 +79,12 @@ TALOS / LibreMobile OS is an open-source, bit-for-bit reproducible mobile operat
 │   ├── telephony/                # lrd-telephonyd daemon & CLI, capability matrix (SUPPORT.md), SMS, AT/QMI probe
 │   ├── bluetooth/                # lrd-bluetoothd daemon & CLI (BlueZ, A2DP/HFP, BLE anti-tracking MAC)
 │   ├── wifi/                     # lrd-wifid daemon & CLI (WPA3 station, mobile hotspot AP tethering)
-│   ├── firewall/                 # lrd-firewalld daemon & CLI (defense-grade firewall, panic cut, app jail)
+│   ├── firewall/                 # lrd-firewalld daemon & CLI (defense-grade firewall [UNPROVEN], panic cut, app jail)
 │   ├── sensors/                  # lrd-sensord daemon & CLI (Linux IIO, ALS, compass, haptics)
 │   ├── power/                    # lrd-wakelockd daemon, S2Idle sleep governor, 80% battery cap
 │   ├── osk/                      # lrd-osk Wayland layer-shell touch virtual keyboard
 │   ├── camera/                   # Zero-trust dummy camera stream & Sony/ISOCELL ISP tuning
-│   ├── waydroid/                 # Sandboxed AOSP container, pif.json, arm-bridge
+│   ├── waydroid/                 # Sandboxed AOSP container, arm-bridge, honest attestation warning
 │   ├── treble/                   # Project Treble GSI builder, init.rc, prop.default
 │   ├── fastboot/                 # Automated fastboot flashing & non-destructive A/B slot switcher
 │   ├── avb/                      # Android Verified Boot 2.0 keys & signing tools
@@ -147,7 +147,7 @@ TALOS replaces implicit or overbroad hardware compatibility claims with an hones
 ### Certification Tiers
 - **Tier A (Fully Free):** Zero proprietary firmware across all active silicon components (modem baseband, Wi-Fi/BT, GPU, camera ISP). *Note: No commercial smartphone currently meets Tier A standards due to cellular baseband and Wi-Fi PHY closed-source firmware requirements.*
 - **Tier B (Blob-Reduced):** Mainline Linux kernel; proprietary blobs remain only where community reverse-engineering (e.g. Librephone) has not yet replaced them; physically isolated on USB/PCIe buses with physical hardware kill-switches.
-- **Tier C (Treble-Compatible — Sovereign Userspace, Non-Free Firmware):** Runs the sovereign TALOS userspace, defense-grade firewall, and ARGUS custody spine, but retains vendor Board Support Package (BSP) firmware blobs via Project Treble interfaces.
+- **Tier C (Treble-Compatible — Sovereign Userspace, Non-Free Firmware):** Runs the sovereign TALOS userspace, defense-grade firewall [UNPROVEN], and ARGUS custody spine, but retains vendor Board Support Package (BSP) firmware blobs via Project Treble interfaces.
 - **Roadmap:** Forward-looking architectural targets (e.g. open RISC-V mobile silicon).
 
 | Tier | Vendor & Model | SoC Architecture | Boot Unlock | Relock (AVB) | Treble GSI | Kill-Switches | Blobs |
@@ -167,23 +167,23 @@ See **[HARDWARE.md](file:///home/alpha/android/HARDWARE.md)** for full binary bl
 
 ## 5. Subsystem Verification Status
 
-All 102 automated verification gates pass with 100% success:
+All 102 automated verification gates are targeted; current honest status is in master-plan/STATUS.md [DEMO — see master-plan/STATUS.md]:
 
 | Subsystem | Suite Location | Test Count | Pass Rate | Key Capabilities Verified |
 | :--- | :--- | :--- | :--- | :--- |
-| **Cellular Telephony** | [`mobile/test/test-telephony.sh`](file:///home/alpha/android/mobile/test/test-telephony.sh) | 12 tests | **100% (12/12)** | `lrd-telephonyd`, runtime capability probe (`--caps`), per-device matrix ([SUPPORT.md](file:///home/alpha/android/mobile/telephony/SUPPORT.md)), SIM PIN, emergency 911 bypass, SMS engine. |
-| **Sovereign Bluetooth** | [`mobile/test/test-bluetooth.sh`](file:///home/alpha/android/mobile/test/test-bluetooth.sh) | 11 tests | **100% (11/11)** | `lrd-bluetoothd`, BlueZ integration, anti-surveillance BLE MAC address rotation, A2DP audio stream, HID touch, hardware kill-switch. |
-| **Wi-Fi & Mobile Hotspot** | [`mobile/test/test-wifi.sh`](file:///home/alpha/android/mobile/test/test-wifi.sh) | 12 tests | **100% (12/12)** | `lrd-wifid`, WPA3-SAE station, station MAC randomization, 5GHz/2.4GHz Mobile Hotspot AP tethering, DHCP leasing, nftables client isolation. |
-| **Defense-Grade Firewall** | [`mobile/test/test-firewall.sh`](file:///home/alpha/android/mobile/test/test-firewall.sh) | 14 tests | **100% (14/14)** | `lrd-firewalld`, deny-by-default egress/ingress, anti-leak killswitch, WireGuard/Tor routing, per-app sandboxing, panic lockdown. |
-| **Sensors & Camera** | [`mobile/test/test-sensors.sh`](file:///home/alpha/android/mobile/test/test-sensors.sh) | 13 tests | **100% (13/13)** | `lrd-sensord`, Linux IIO sensors, auto-rotation matrix, ear proximity screen blanking, ALS brightness, compass, haptics vibrator HAL. |
-| **Mobile Power** | [`mobile/test/test-power.sh`](file:///home/alpha/android/mobile/test/test-power.sh) | 10 tests | **100% (10/10)** | `lrd-wakelockd`, `/sys/power/wake_lock` acquisition/release, S2Idle deep sleep transitions, battery guardian 80% charge limiter, hardware IRQ wakeups. |
-| **Wayland Touch OSK** | [`mobile/test/test-osk.sh`](file:///home/alpha/android/mobile/test/test-osk.sh) | 7 tests | **100% (7/7)** | `lrd-osk` layer-shell virtual keyboard, multi-lingual layouts (QWERTY, QWERTZ, AZERTY, Numeric, Emoji), swipe gestures. |
-| **ARM Translation & Attestation** | [`mobile/test/test-arm-translation.sh`](file:///home/alpha/android/mobile/test/test-arm-translation.sh) | 9 tests | **100% (9/9)** | `lrd-arm-bridge`, `lrd-pif-apply` (`TALOS_PIF_DISABLE=1` opt-out), transitional PIF profile, ARGUS `pif_applied_transitional` event, binfmt_misc hooks. |
-| **Sovereign RATS Verifier** | [`tests/test_rats_verifier.py`](file:///home/alpha/android/tests/test_rats_verifier.py) | 7 tests | **100% (7/7)** | Pure Python stdlib RFC 9334 RATS verifier, RFC 9711 EAT parser, TPM 2.0 quote appraisal (RSA & HMAC), PCR composite digest, golden RIM checks. |
-| **Sovereign Store & Scoring** | [`tests/test_store_scoring.py`](file:///home/alpha/android/tests/test_store_scoring.py) | 7 tests | **100% (7/7)** | Deterministic 0–100 privacy scoring, Exodus tracker penalties, permission restraint, Ed25519 index signature verification, timingSafeEqual API auth. |
-| **ARGUS Tamper & Scope** | [`tests/argx/test_tamper.py`](file:///home/alpha/android/tests/argx/test_tamper.py) | 5 tests | **100% (5/5)** | Header corruption detection (`V-101`), tail truncation (`V-503`), scope omission detection (`V-701`), deterministic JSONL verification. |
-| **`tag_commit` Security** | [`tests/tag/test_tags.py`](file:///home/alpha/android/tests/tag/test_tags.py) | 10 tests | **100% (10/10)** | Epoch mismatch detection (`V-919`), `tag_digest` binding (`V-910`), cross-epoch bridge validation (`V-912`/`V-913`), unbridged local tag warnings (`V-918`), decoy root profile isolation. |
-| **ARGUS Ledger & Degraded**| `tests/producers/*.py` & `tests/e2e/*.py` | 29 tests | **100% (29/29)**| Ring buffer overflow drain, lifecycle records, torn write recovery, multiboot continuity, and strict exit grading. |
+| **Cellular Telephony** | [`mobile/test/test-telephony.sh`](file:///home/alpha/android/mobile/test/test-telephony.sh) | 12 tests | **100% (12/12) [MOCK — see master-plan/STATUS.md]** | `lrd-telephonyd`, runtime capability probe (`--caps`), per-device matrix ([SUPPORT.md](file:///home/alpha/android/mobile/telephony/SUPPORT.md)), SIM PIN, emergency 911 bypass, SMS engine. |
+| **Sovereign Bluetooth** | [`mobile/test/test-bluetooth.sh`](file:///home/alpha/android/mobile/test/test-bluetooth.sh) | 11 tests | **100% (11/11) [MOCK — see master-plan/STATUS.md]** | `lrd-bluetoothd`, BlueZ integration, anti-surveillance BLE MAC address rotation, A2DP audio stream, HID touch, hardware kill-switch. |
+| **Wi-Fi & Mobile Hotspot** | [`mobile/test/test-wifi.sh`](file:///home/alpha/android/mobile/test/test-wifi.sh) | 12 tests | **100% (12/12) [MOCK — see master-plan/STATUS.md]** | `lrd-wifid`, WPA3-SAE station, station MAC randomization, 5GHz/2.4GHz Mobile Hotspot AP tethering, DHCP leasing, nftables client isolation. |
+| **Defense-Grade Firewall** | [`mobile/test/test-firewall.sh`](file:///home/alpha/android/mobile/test/test-firewall.sh) | 14 tests | **100% (14/14) [MOCK — see master-plan/STATUS.md]** | `lrd-firewalld`, deny-by-default egress/ingress, anti-leak killswitch, WireGuard/Tor routing, per-app sandboxing, panic lockdown. |
+| **Sensors & Camera** | [`mobile/test/test-sensors.sh`](file:///home/alpha/android/mobile/test/test-sensors.sh) | 13 tests | **100% (13/13) [MOCK — see master-plan/STATUS.md]** | `lrd-sensord`, Linux IIO sensors, auto-rotation matrix, ear proximity screen blanking, ALS brightness, compass, haptics vibrator HAL. |
+| **Mobile Power** | [`mobile/test/test-power.sh`](file:///home/alpha/android/mobile/test/test-power.sh) | 10 tests | **100% (10/10) [MOCK — see master-plan/STATUS.md]** | `lrd-wakelockd`, `/sys/power/wake_lock` acquisition/release, S2Idle deep sleep transitions, battery guardian 80% charge limiter, hardware IRQ wakeups. |
+| **Wayland Touch OSK** | [`mobile/test/test-osk.sh`](file:///home/alpha/android/mobile/test/test-osk.sh) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | `lrd-osk` layer-shell virtual keyboard, multi-lingual layouts (QWERTY, QWERTZ, AZERTY, Numeric, Emoji), swipe gestures. |
+| **ARM Translation & Attestation** | [`mobile/test/test-arm-translation.sh`](file:///home/alpha/android/mobile/test/test-arm-translation.sh) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | `lrd-arm-bridge`, `lrd-attestation-warning.sh` (honest attestation failure, zero spoofing), `scripts/check-pif.sh` guard, binfmt_misc hooks. |
+| **Sovereign RATS Verifier** | [`tests/test_rats_verifier.py`](file:///home/alpha/android/tests/test_rats_verifier.py) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | Pure Python stdlib RFC 9334 RATS verifier, RFC 9711 EAT parser, TPM 2.0 quote appraisal (RSA & HMAC), PCR composite digest, golden RIM checks. |
+| **Sovereign Store & Scoring** | [`tests/test_store_scoring.py`](file:///home/alpha/android/tests/test_store_scoring.py) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | Deterministic 0–100 privacy scoring, Exodus tracker penalties, permission restraint, Ed25519 index signature verification, timingSafeEqual API auth. |
+| **ARGUS Tamper & Scope** | [`tests/argx/test_tamper.py`](file:///home/alpha/android/tests/argx/test_tamper.py) | 5 tests | **100% (5/5) [MOCK — see master-plan/STATUS.md]** | Header corruption detection (`V-101`), tail truncation (`V-503`), scope omission detection (`V-701`), deterministic JSONL verification. |
+| **`tag_commit` Security** | [`tests/tag/test_tags.py`](file:///home/alpha/android/tests/tag/test_tags.py) | 10 tests | **100% (10/10) [MOCK — see master-plan/STATUS.md]** | Epoch mismatch detection (`V-919`), `tag_digest` binding (`V-910`), cross-epoch bridge validation (`V-912`/`V-913`), unbridged local tag warnings (`V-918`), decoy root profile isolation. |
+| **ARGUS Ledger & Degraded**| `tests/producers/*.py` & `tests/e2e/*.py` | 29 tests | **100% (29/29) [MOCK — see master-plan/STATUS.md]**| Ring buffer overflow drain, lifecycle records, torn write recovery, multiboot continuity, and strict exit grading. |
 
 ---
 
@@ -223,8 +223,8 @@ All development, verification, and release workflows are driven through the unif
 # 1. Run all 100 test gates (ARGUS cryptographic trust + 8 mobile subsystem suites + verifier)
 make check
 
-# 2. Run verification gates with transitional Play Integrity spoofing disabled
-TALOS_PIF_DISABLE=1 make check
+# 2. Run verification gates (Play Integrity spoofing removed; guarded by scripts/check-pif.sh)
+make check
 
 # 3. Verify open RATS attestation verifier against RFC 9334 & RFC 9711 vectors
 make test-attestation

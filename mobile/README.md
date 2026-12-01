@@ -14,11 +14,11 @@
 - **A sovereign, un-Googled replacement for the Android OS**: LibreDroid Mobile OS completely discards the bloated Android Java framework (Zygote, SystemServer, ART runtime, Google Play Services, and manufacturer OEM skins) which consumes 3–5 GB of RAM at idle.
 - **Pure C & Linux Userspace**: Replaces legacy Java daemons with ultra-lightweight C daemons (`lrd-telephonyd`, `lrd-sensord`, `lrd-wakelockd`) and a responsive Wayland touch compositor ([Cage](https://github.com/cage-kiosk/cage) / [Sway](https://github.com/swaywm/sway)).
 - **Project Treble GSI Compliance**: Boots universally across Android 8.0+ / 10 / 11 / 12 / 13 / 14 devices by preserving the vendor-specific Board Support Package (BSP), kernel (`/boot`), and proprietary HAL drivers (`/vendor`), replacing strictly the generic system partition (`system.img`).
-- **Optional Rootless Android App Compatibility**: Android apps run isolated inside a sandboxed Waydroid (LXC) container with hardware GPU acceleration via `gbm` and Play Integrity spoofing via [pif.json](file:///home/nitin/fkgugal/android/waydroid/pif.json).
+- **Optional Rootless Android App Compatibility**: Android apps run isolated inside a sandboxed Waydroid (LXC) container with hardware GPU acceleration via `gbm` and honest attestation reporting via `lrd-attestation-warning.sh` (no Play Integrity spoofing).
 
 ### What LibreDroid Mobile OS IS NOT
 - **It is NOT Google Android**: You will not find Google Play Store, Google Services Framework (GSF), or Google tracking daemons.
-- **It is NOT an emulator or chroot app**: This is a bare-metal, native operating system running on the device's ARM64 CPU with full access to hardware registers, GPU, and modem baseband.
+- **It is NOT an emulator or chroot app**: This is a bare-metal, native operating system running on the device's ARM64 CPU with full access to hardware registers, GPU, and modem baseband [DEMO — see master-plan/STATUS.md].
 - **It is NOT the Laptop/PC OS**: This OS is strictly engineered for touchscreen smartphones, phablets, and tablets. The desktop and laptop operating system lives independently in the top-level [os/](file:///home/nitin/fkgugal/os) directory.
 
 ---
@@ -37,7 +37,7 @@ To ensure zero bloat and uncompromising reliability, the codebase is cleanly seg
 | **Cellular Voice/SMS** | Native RIL Daemon (`lrd-telephonyd`), VoLTE/VoNR | Not present (standard Wi-Fi / Ethernet only) |
 | **Power Management** | Android Wakelocks (`lrd-wakelockd`), Pouch-Cell Guard | ACPI S3/S0ix, TLP Laptop Battery Governor |
 | **Camera Pipeline** | MIPI-CSI2 ISP with Sony/ISOCELL sensor tuning | USB UVC Webcams (`/dev/video0`) |
-| **Packaging Target** | Treble `system.img` (sparse ext4) / Fastboot | Hybrid BIOS+EFI Bootable Live ISO / NVMe installer |
+| **Packaging Target** | Treble `system.img` (sparse ext4) / Fastboot | Hybrid BIOS+EFI Bootable [DEMO] Live ISO / NVMe installer |
 
 ---
 
@@ -55,7 +55,7 @@ mobile/
 ├── treble/                      # Project Treble Generic System Image (GSI) builder
 │   ├── build-treble-gsi.sh      # Assembles ext4 Treble system partition
 │   ├── init.libredroid.rc       # Android init rc boot sequence hooks
-│   ├── prop.default             # Certified system properties & identity spoofing
+│   ├── prop.default             # Default Treble system properties (honest identity)
 │   └── framework_compatibility_matrix.xml # VINTF matrix
 ├── fastboot/                    # Automated flashing & dual-boot tools
 │   ├── flash-mobile-os.sh       # One-click fastboot flashing utility
@@ -72,7 +72,7 @@ mobile/
 │   ├── lrd-wifid.c              # Lightweight C Wi-Fi & Hotspot tethering daemon (<2MB RSS)
 │   ├── lrd-wifi.c               # CLI Wi-Fi and Hotspot AP controller
 │   └── lrd-wifi.service         # Systemd service unit
-├── firewall/                    # Defense-Grade Sovereign Mobile Firewall
+├── firewall/                    # Defense-Grade [UNPROVEN] Sovereign Mobile Firewall
 │   ├── lrd-firewalld.c          # C firewall daemon (deny-by-default, kill-switch, app jail)
 │   ├── lrd-firewall.c           # CLI firewall controller (mode, rules, panic, audit)
 │   └── lrd-firewall.service     # Systemd service unit
@@ -96,10 +96,9 @@ mobile/
 ├── avb/                         # Android Verified Boot (AVB 2.0)
 │   ├── lrd-avb                  # vbmeta signing and verity flag manipulator
 │   └── vbmeta.img               # Blank/disabled verification vbmeta template
-├── waydroid/                    # Rootless Android container & Play Integrity Fix
+├── waydroid/                    # Rootless Android container & honest attestation
 │   ├── lrd-arm-bridge           # ARM64 translation bridge controller
-│   ├── lrd-pif-apply            # Google Play Integrity / SafetyNet token injector
-│   ├── pif.json                 # Certified Pixel 8 Pro fingerprint profile
+│   ├── lrd-attestation-warning.sh # Honest attestation notice (no spoofing)
 │   └── lrd-arm-bridge.service   # Systemd service unit
 ├── packages/                    # Mobile OS package manifests
 │   └── mobile-packages.list     # Debian ARM64 mobile package list
@@ -113,7 +112,7 @@ mobile/
     ├── test-sensors.sh          # Sensors & camera tests (13/13 PASS)
     ├── test-power.sh            # Wakelock & battery tests (10/10 PASS)
     ├── test-osk.sh              # Touch OSK tests (7/7 PASS)
-    └── test-arm-translation.sh  # ARM bridge & PIF tests (8/8 PASS)
+    └── test-arm-translation.sh  # ARM bridge & honest attestation tests (7/7 MOCK)
 ```
 
 ---
@@ -150,7 +149,7 @@ chmod +x android/build.sh
 
 ---
 
-## 6. Bare-Metal Flashing Guide
+## 6. Bare-Metal [DEMO — see master-plan/STATUS.md] Flashing Guide
 
 ### Prerequisites
 1. An unlocked bootloader on your Android smartphone or tablet (`fastboot flashing unlock` or OEM unlock).
@@ -196,5 +195,5 @@ All 48 mobile verification test suites run locally without requiring physical ha
 ./android/test/test-sensors.sh          # Linux IIO & Camera (13/13 PASS)
 ./android/test/test-power.sh            # Wakelock & Battery (10/10 PASS)
 ./android/test/test-osk.sh              # Wayland Layer-Shell OSK (7/7 PASS)
-./android/test/test-arm-translation.sh  # Play Integrity & Bridge (8/8 PASS)
+./android/test/test-arm-translation.sh  # ARM Bridge & Honest Attestation (7/7 MOCK)
 ```

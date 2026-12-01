@@ -20,9 +20,9 @@
 #include <sys/stat.h>
 #include <signal.h>
 #include <time.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/bluetooth.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/bluetooth.sock"
+#define SOCK_NAME "bluetooth.sock"
 #define MAX_DEVICES 32
 
 static volatile sig_atomic_t g_running = 1;
@@ -164,7 +164,7 @@ static void handle_client(int cfd) {
     char cmd[64] = {0};
     char arg1[128] = {0};
     char arg2[256] = {0};
-    sscanf(buf, "%63s %127s %[^\n]", cmd, arg1, arg2);
+    sscanf(buf, "%63s %127s %255[^\n]", cmd, arg1, arg2);
 
     char resp[4096];
     memset(resp, 0, sizeof(resp));
@@ -232,10 +232,10 @@ static void handle_client(int cfd) {
     }
     else if (strcmp(cmd, "devices") == 0 || strcmp(cmd, "list") == 0) {
         char list_buf[3500] = {0};
-        int offset = 0;
-        offset += snprintf(list_buf + offset, sizeof(list_buf) - offset, "[");
+        size_t offset = 0;
+        lrd_appendf(list_buf, sizeof(list_buf), &offset, 1, "[");
         for (int i = 0; i < g_bt.device_count; i++) {
-            offset += snprintf(list_buf + offset, sizeof(list_buf) - offset,
+            if (!lrd_appendf(list_buf, sizeof(list_buf), &offset, 1,
                 "%s{\"mac\":\"%s\",\"name\":\"%s\",\"type\":\"%s\",\"profile\":\"%s\","
                 "\"paired\":%s,\"connected\":%s,\"trusted\":%s,\"rssi\":%d}",
                 (i > 0) ? "," : "",
@@ -244,10 +244,11 @@ static void handle_client(int cfd) {
                 g_bt.devices[i].paired ? "true" : "false",
                 g_bt.devices[i].connected ? "true" : "false",
                 g_bt.devices[i].trusted ? "true" : "false",
-                g_bt.devices[i].rssi);
-            if (offset >= (int)sizeof(list_buf) - 200) break;
+                g_bt.devices[i].rssi)) {
+                break;
+            }
         }
-        snprintf(list_buf + offset, sizeof(list_buf) - offset, "]");
+        lrd_appendf(list_buf, sizeof(list_buf), &offset, 0, "]");
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"count\":%d,\"devices\":%s}\n",
                  g_bt.device_count, list_buf);
     }
@@ -380,37 +381,10 @@ int main(int argc, char **argv) {
     signal(SIGTERM, sig_handler);
     signal(SIGPIPE, SIG_IGN);
 
-    mkdir("/run/libredroid", 0755);
-    mkdir("/tmp/libredroid", 0755);
-
-    int sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+    int sfd = lrd_bind_unix_socket(SOCK_NAME, 0755, 0666, active_sock_path, sizeof(active_sock_path), NULL, 0);
     if (sfd < 0) {
-        perror("socket");
+        perror("bind bluetooth.sock");
         exit(1);
-    }
-
-    struct sockaddr_un addr;
-    memset(&addr, 0, sizeof(addr));
-    addr.sun_family = AF_UNIX;
-    strncpy(addr.sun_path, SOCK_PATH, sizeof(addr.sun_path) - 1);
-
-    unlink(SOCK_PATH);
-    if (bind(sfd, (struct sockaddr *)&addr, sizeof(addr)) == 0) {
-        strncpy(active_sock_path, SOCK_PATH, sizeof(active_sock_path) - 1);
-        chmod(SOCK_PATH, 0666);
-    } else {
-        // Fallback to /tmp
-        memset(&addr, 0, sizeof(addr));
-        addr.sun_family = AF_UNIX;
-        strncpy(addr.sun_path, FALLBACK_SOCK, sizeof(addr.sun_path) - 1);
-        unlink(FALLBACK_SOCK);
-        if (bind(sfd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-            perror("bind fallback");
-            close(sfd);
-            exit(1);
-        }
-        strncpy(active_sock_path, FALLBACK_SOCK, sizeof(active_sock_path) - 1);
-        chmod(FALLBACK_SOCK, 0666);
     }
 
     if (listen(sfd, 16) < 0) {
@@ -444,6 +418,6 @@ int main(int argc, char **argv) {
 
     printf("\n[lrd-bluetoothd] Shutting down...\n");
     close(sfd);
-    unlink(active_sock_path);
+    lrd_unlink_unix_socket(active_sock_path);
     return 0;
 }

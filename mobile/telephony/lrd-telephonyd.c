@@ -20,13 +20,12 @@
 #include <sys/stat.h>
 #include <signal.h>
 #include <time.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/telephony.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/telephony.sock"
-#define SMS_STORE "/run/libredroid/telephony_sms.json"
-#define FALLBACK_SMS_STORE "/tmp/libredroid/telephony_sms.json"
+#define SOCK_NAME "telephony.sock"
+#define SMS_STORE_NAME "telephony_sms.json"
+#define CAPS_NAME "telephony.caps.json"
 #define CAPS_PATH "/run/libredroid/telephony.caps.json"
-#define FALLBACK_CAPS_PATH "/tmp/libredroid/telephony.caps.json"
 
 static volatile sig_atomic_t g_running = 1;
 static char active_sock_path[108];
@@ -128,15 +127,9 @@ static int get_caps_json(char *buf, size_t max_len, const char **out_path) {
 
     probe_real_modem();
 
-    const char *target_path = CAPS_PATH;
-    mkdir("/run/libredroid", 0775);
-    mkdir("/tmp/libredroid", 0775);
-
-    FILE *f = fopen(target_path, "w");
-    if (!f) {
-        target_path = FALLBACK_CAPS_PATH;
-        f = fopen(target_path, "w");
-    }
+    static char target_path[256];
+    target_path[0] = '\0';
+    FILE *f = lrd_open_state_file(CAPS_NAME, "w", 0775, target_path, sizeof(target_path));
 
     const char *model = "Quectel EG25-G";
     const char *backend = get_telephony_backend();
@@ -176,7 +169,7 @@ static int get_caps_json(char *buf, size_t max_len, const char **out_path) {
     }
 
     if (out_path) {
-        *out_path = target_path;
+        *out_path = target_path[0] ? target_path : CAPS_PATH;
     }
 
     return 0;
@@ -229,7 +222,7 @@ static void handle_client(int cfd) {
     char cmd[64] = {0};
     char arg1[128] = {0};
     char arg2[1024] = {0};
-    sscanf(buf, "%63s %127s %[^\n]", cmd, arg1, arg2);
+    sscanf(buf, "%63s %127s %1023[^\n]", cmd, arg1, arg2);
 
     char resp[4096];
     memset(resp, 0, sizeof(resp));
@@ -329,7 +322,8 @@ static void handle_client(int cfd) {
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"messages\":[]}\n");
         } else {
             char line[1024];
-            size_t written = snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"messages\":[");
+            size_t written = 0;
+            lrd_appendf(resp, sizeof(resp), &written, 3, "{\"status\":\"ok\",\"messages\":[");
             int first = 1;
             while (fgets(line, sizeof(line), f)) {
                 // Remove trailing newline
@@ -339,15 +333,13 @@ static void handle_client(int cfd) {
                     len--;
                 }
                 if (len == 0) continue;
-                if (!first) {
-                    if (written < sizeof(resp) - 2) resp[written++] = ',';
+                if (!lrd_appendf(resp, sizeof(resp), &written, 3, "%s%s", first ? "" : ",", line)) {
+                    break;
                 }
                 first = 0;
-                written += snprintf(resp + written, sizeof(resp) - written, "%s", line);
-                if (written >= sizeof(resp) - 8) break;
             }
             fclose(f);
-            snprintf(resp + written, sizeof(resp) - written, "]}\n");
+            lrd_appendf(resp, sizeof(resp), &written, 0, "]}\n");
         }
     }
     else if (strcmp(cmd, "caps") == 0) {
@@ -376,42 +368,14 @@ int main(int argc, char **argv) {
     signal(SIGTERM, sig_handler);
     signal(SIGPIPE, SIG_IGN);
 
-    mkdir("/run/libredroid", 0775);
-    mkdir("/tmp/libredroid", 0775);
-
-    // Determine active socket path
-    struct sockaddr_un saddr;
-    memset(&saddr, 0, sizeof(saddr));
-    saddr.sun_family = AF_UNIX;
-
-    strncpy(active_sock_path, SOCK_PATH, sizeof(active_sock_path) - 1);
-    strncpy(active_sms_store, SMS_STORE, sizeof(active_sms_store) - 1);
-
-    int sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+    int sfd = lrd_bind_unix_socket(SOCK_NAME, 0775, 0660, active_sock_path, sizeof(active_sock_path), NULL, 0);
     if (sfd < 0) {
-        perror("socket");
+        perror("bind telephony.sock");
         return 1;
     }
-
-    snprintf(saddr.sun_path, sizeof(saddr.sun_path), "%s", active_sock_path);
-    unlink(active_sock_path);
-
-    if (bind(sfd, (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
-        // Fallback to /tmp
-        snprintf(active_sock_path, sizeof(active_sock_path), "%s", FALLBACK_SOCK);
-        snprintf(active_sms_store, sizeof(active_sms_store), "%s", FALLBACK_SMS_STORE);
-        unlink(active_sock_path);
-        memset(&saddr, 0, sizeof(saddr));
-        saddr.sun_family = AF_UNIX;
-        snprintf(saddr.sun_path, sizeof(saddr.sun_path), "%s", active_sock_path);
-        if (bind(sfd, (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
-            perror("bind telephony.sock");
-            close(sfd);
-            return 1;
-        }
+    if (lrd_resolve_state_path(SMS_STORE_NAME, 0775, active_sms_store, sizeof(active_sms_store)) != 0) {
+        snprintf(active_sms_store, sizeof(active_sms_store), "/tmp/%s", SMS_STORE_NAME);
     }
-
-    chmod(active_sock_path, 0660);
 
     if (listen(sfd, 16) < 0) {
         perror("listen telephony");
@@ -440,7 +404,7 @@ int main(int argc, char **argv) {
     }
 
     close(sfd);
-    unlink(active_sock_path);
+    lrd_unlink_unix_socket(active_sock_path);
     printf("[lrd-telephonyd] Stopped cleanly\n");
     return 0;
 }

@@ -1,0 +1,10 @@
+=== P20.8 completion test — 20261201T114445Z ===
+SBOM: out/sbom/sbom.spdx.json (sha256=b1501ae2e80083c3fddfe82f379e0b1173754e62256106f33bf09c7859a149ce), out/sbom/sbom.cdx.json (sha256=091ddbcd55c0c7a26ed54a2f37834df0d49d18dfdee0c324269a9a9cf6f3ef92).
+Offline Grype 0.122.1 scan: 0 critical / 0 total matches on repo + .deps Python packages.
+=== TALOS / LibreMobile OS — SBOM & CVE Scan ===
+Using syft:  1.57.2
+Using grype: 0.122.1
+Generated SPDX SBOM:      /home/alpha/android/out/sbom/sbom.spdx.json
+Generated CycloneDX SBOM: /home/alpha/android/out/sbom/sbom.cdx.json
+No vulnerabilities found
+SBOM & CVE SCAN PASSED (0 critical vulnerabilities).

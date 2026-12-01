@@ -33,6 +33,15 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": [
+                "ACCESS_NETWORK_STATE",
+                "INTERNET"
+              ]
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -41,7 +50,8 @@
                 "category": "crash_reporting",
                 "deduction": 10.0,
                 "id": "11",
-                "name": "Sentry"
+                "name": "Sentry",
+                "source": "declared"
               }
             ],
             "detected_count": 1,
@@ -49,8 +59,70 @@
             "score": 25.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Detected Sentry (crash_reporting): -10.0 pts"
+              ],
+              "remediation": "Remove commercial/analytics tracker SDKs: Sentry",
+              "score": 25.0,
+              "status": "reduced"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (2 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Declared egress policy 'ch.protonmail.vpn.toml' (mode=vpn_bootstrap) awards +8.0/15.0 pts."
+              ],
+              "remediation": null,
+              "score": 8.0,
+              "status": "reduced"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-10-15 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [
+            "Remove commercial/analytics tracker SDKs: Sentry"
+          ],
+          "summary": "Grade B (83.0/100): Eligible for TALOS store \u2014 1 tracker(s), 0 intrusive permission(s), reproducibility=verified, egress=vpn_bootstrap."
+        },
         "grade": "B",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 83.0
       },
       "reproducible": true,
@@ -87,6 +159,12 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": []
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -96,8 +174,68 @@
             "score": 35.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Zero commercial or analytics trackers detected (+35.0 pts)."
+              ],
+              "remediation": null,
+              "score": 35.0,
+              "status": "optimal"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (0 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Offline egress policy 'com.talos.calculator.toml' (mode=blocked) blocks all network access (+15.0 pts)."
+              ],
+              "remediation": null,
+              "score": 15.0,
+              "status": "optimal"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-11-15 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [],
+          "summary": "Grade A+ (100.0/100): Eligible for TALOS store \u2014 0 tracker(s), 0 intrusive permission(s), reproducibility=verified, egress=blocked."
+        },
         "grade": "A+",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 100.0
       },
       "reproducible": true,
@@ -137,6 +275,15 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": [
+                "READ_MEDIA_IMAGES",
+                "READ_MEDIA_VIDEO"
+              ]
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -146,8 +293,68 @@
             "score": 35.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Zero commercial or analytics trackers detected (+35.0 pts)."
+              ],
+              "remediation": null,
+              "score": 35.0,
+              "status": "optimal"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (2 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Offline egress policy 'com.talos.gallery.toml' (mode=blocked) blocks all network access (+15.0 pts)."
+              ],
+              "remediation": null,
+              "score": 15.0,
+              "status": "optimal"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-11-10 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [],
+          "summary": "Grade A+ (100.0/100): Eligible for TALOS store \u2014 0 tracker(s), 0 intrusive permission(s), reproducibility=verified, egress=blocked."
+        },
         "grade": "A+",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 100.0
       },
       "reproducible": true,
@@ -186,6 +393,14 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": [
+                "INTERNET"
+              ]
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -195,8 +410,68 @@
             "score": 35.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Zero commercial or analytics trackers detected (+35.0 pts)."
+              ],
+              "remediation": null,
+              "score": 35.0,
+              "status": "optimal"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (1 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Declared egress policy 'io.waydroid.container.toml' (mode=tunnel_only) awards +12.0/15.0 pts."
+              ],
+              "remediation": null,
+              "score": 12.0,
+              "status": "reduced"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-11-05 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [],
+          "summary": "Grade A+ (97.0/100): Eligible for TALOS store \u2014 0 tracker(s), 0 intrusive permission(s), reproducibility=verified, egress=tunnel_only."
+        },
         "grade": "A+",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 97.0
       },
       "reproducible": true,
@@ -237,6 +512,16 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": [
+                "ACCESS_NETWORK_STATE",
+                "INTERNET",
+                "REQUEST_INSTALL_PACKAGES"
+              ]
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -246,8 +531,68 @@
             "score": 35.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Zero commercial or analytics trackers detected (+35.0 pts)."
+              ],
+              "remediation": null,
+              "score": 35.0,
+              "status": "optimal"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (3 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Declared egress policy 'org.fdroid.fdroid.toml' (mode=tunnel_only) awards +12.0/15.0 pts."
+              ],
+              "remediation": null,
+              "score": 12.0,
+              "status": "reduced"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-10-28 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [],
+          "summary": "Grade A+ (97.0/100): Eligible for TALOS store \u2014 0 tracker(s), 0 intrusive permission(s), reproducibility=verified, egress=tunnel_only."
+        },
         "grade": "A+",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 97.0
       },
       "reproducible": true,
@@ -294,6 +639,18 @@
               "RECORD_AUDIO"
             ],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [
+                "CAMERA",
+                "RECORD_AUDIO"
+              ],
+              "other": [],
+              "standard": [
+                "ACCESS_NETWORK_STATE",
+                "INTERNET"
+              ]
+            },
             "score": 12.0
           },
           "tracker_absence": {
@@ -302,7 +659,8 @@
                 "category": "crash_reporting",
                 "deduction": 10.0,
                 "id": "11",
-                "name": "Sentry"
+                "name": "Sentry",
+                "source": "declared"
               }
             ],
             "detected_count": 1,
@@ -310,8 +668,71 @@
             "score": 25.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Detected Sentry (crash_reporting): -10.0 pts"
+              ],
+              "remediation": "Remove commercial/analytics tracker SDKs: Sentry",
+              "score": 25.0,
+              "status": "reduced"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "2 intrusive permission(s) (CAMERA, RECORD_AUDIO): -8.0 pts"
+              ],
+              "remediation": "Drop or scope intrusive permissions (CAMERA, RECORD_AUDIO) to recover +8.0 pts.",
+              "score": 12.0,
+              "status": "reduced"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Declared egress policy 'org.mozilla.firefox.toml' (mode=tunnel_only) awards +12.0/15.0 pts."
+              ],
+              "remediation": null,
+              "score": 12.0,
+              "status": "reduced"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-11-20 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [
+            "Remove commercial/analytics tracker SDKs: Sentry",
+            "Drop or scope intrusive permissions (CAMERA, RECORD_AUDIO) to recover +8.0 pts."
+          ],
+          "summary": "Grade B (79.0/100): Eligible for TALOS store \u2014 1 tracker(s), 2 intrusive permission(s), reproducibility=verified, egress=tunnel_only."
+        },
         "grade": "B",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 79.0
       },
       "reproducible": true,
@@ -348,6 +769,12 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": []
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -357,8 +784,68 @@
             "score": 35.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Zero commercial or analytics trackers detected (+35.0 pts)."
+              ],
+              "remediation": null,
+              "score": 35.0,
+              "status": "optimal"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (0 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Bit-for-bit reproducible build verified (+20.0 pts)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Offline egress policy 'com.talos.calculator.toml' (mode=blocked) blocks all network access (+15.0 pts)."
+              ],
+              "remediation": null,
+              "score": 15.0,
+              "status": "optimal"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-11-22 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [],
+          "summary": "Grade A+ (100.0/100): Eligible for TALOS store \u2014 0 tracker(s), 0 intrusive permission(s), reproducibility=verified, egress=blocked."
+        },
         "grade": "A+",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 100.0
       },
       "reproducible": true,
@@ -412,6 +899,20 @@
               "RECORD_AUDIO"
             ],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [
+                "ACCESS_FINE_LOCATION",
+                "CAMERA",
+                "READ_CONTACTS",
+                "READ_PHONE_STATE",
+                "RECORD_AUDIO"
+              ],
+              "other": [],
+              "standard": [
+                "INTERNET"
+              ]
+            },
             "score": 0.0
           },
           "tracker_absence": {
@@ -420,19 +921,22 @@
                 "category": "advertisement",
                 "deduction": 25.0,
                 "id": "1",
-                "name": "Google AdMob"
+                "name": "Google AdMob",
+                "source": "declared"
               },
               {
                 "category": "profiling",
                 "deduction": 25.0,
                 "id": "5",
-                "name": "Facebook Analytics"
+                "name": "Facebook Analytics",
+                "source": "declared"
               },
               {
                 "category": "profiling",
                 "deduction": 25.0,
                 "id": "6",
-                "name": "AppsFlyer"
+                "name": "AppsFlyer",
+                "source": "declared"
               }
             ],
             "detected_count": 3,
@@ -440,8 +944,77 @@
             "score": 0.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Prohibited advertisement/profiling trackers present: Google AdMob (advertisement), Facebook Analytics (profiling), AppsFlyer (profiling)",
+            "Total score 7.0 is below minimum eligibility threshold 55.0."
+          ],
+          "eligible": false,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Detected Google AdMob (advertisement): -25.0 pts",
+                "Detected Facebook Analytics (profiling): -25.0 pts",
+                "Detected AppsFlyer (profiling): -25.0 pts"
+              ],
+              "remediation": "Remove commercial/analytics tracker SDKs: Google AdMob, Facebook Analytics, AppsFlyer",
+              "score": 0.0,
+              "status": "penalty"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "5 intrusive permission(s) (ACCESS_FINE_LOCATION, CAMERA, READ_CONTACTS, READ_PHONE_STATE, RECORD_AUDIO): -20.0 pts"
+              ],
+              "remediation": "Drop or scope intrusive permissions (ACCESS_FINE_LOCATION, CAMERA, READ_CONTACTS, READ_PHONE_STATE, RECORD_AUDIO) to recover +20.0 pts.",
+              "score": 0.0,
+              "status": "penalty"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Build reproducibility unverified and no signed waiver present (0.0/20.0 pts)."
+              ],
+              "remediation": "Add a deterministic reproducible build recipe (+20.0 pts).",
+              "score": 0.0,
+              "status": "penalty"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "No valid declared egress policy TOML found (0.0/15.0 pts)."
+              ],
+              "remediation": "Declare a strict per-app egress policy in security/egress/policy/<id>.toml (+8.0 to +15.0 pts).",
+              "score": 0.0,
+              "status": "penalty"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Maintenance recency score 7.0/10.0 (updated=2026-08-01)."
+              ],
+              "remediation": "Publish a fresh tagged release within 90 days (+10.0 pts).",
+              "score": 7.0,
+              "status": "reduced"
+            }
+          ],
+          "remediations": [
+            "Remove commercial/analytics tracker SDKs: Google AdMob, Facebook Analytics, AppsFlyer",
+            "Drop or scope intrusive permissions (ACCESS_FINE_LOCATION, CAMERA, READ_CONTACTS, READ_PHONE_STATE, RECORD_AUDIO) to recover +20.0 pts.",
+            "Add a deterministic reproducible build recipe (+20.0 pts).",
+            "Declare a strict per-app egress policy in security/egress/policy/<id>.toml (+8.0 to +15.0 pts).",
+            "Publish a fresh tagged release within 90 days (+10.0 pts)."
+          ],
+          "summary": "Grade F (7.0/100): Ineligible for TALOS store \u2014 3 tracker(s), 5 intrusive permission(s), reproducibility=unverified, egress=none."
+        },
         "grade": "F",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 7.0
       },
       "reproducible": false,
@@ -482,6 +1055,14 @@
           "permission_restraint": {
             "intrusive_permissions": [],
             "max": 20.0,
+            "permission_tiers": {
+              "critical": [],
+              "intrusive": [],
+              "other": [],
+              "standard": [
+                "INTERNET"
+              ]
+            },
             "score": 20.0
           },
           "tracker_absence": {
@@ -490,7 +1071,8 @@
                 "category": "crash_reporting",
                 "deduction": 10.0,
                 "id": "11",
-                "name": "Sentry"
+                "name": "Sentry",
+                "source": "declared"
               }
             ],
             "detected_count": 1,
@@ -498,8 +1080,71 @@
             "score": 25.0
           }
         },
+        "explanation": {
+          "eligibility_reasons": [
+            "Meets TALOS store inclusion policy (>=55.0 score, zero ad/profiling trackers)."
+          ],
+          "eligible": true,
+          "factors": [
+            {
+              "component": "tracker_absence",
+              "max": 35.0,
+              "reasons": [
+                "Detected Sentry (crash_reporting): -10.0 pts"
+              ],
+              "remediation": "Remove commercial/analytics tracker SDKs: Sentry",
+              "score": 25.0,
+              "status": "reduced"
+            },
+            {
+              "component": "permission_restraint",
+              "max": 20.0,
+              "reasons": [
+                "No intrusive permissions requested (1 benign/standard permissions)."
+              ],
+              "remediation": null,
+              "score": 20.0,
+              "status": "optimal"
+            },
+            {
+              "component": "build_reproducibility",
+              "max": 20.0,
+              "reasons": [
+                "Non-reproducible build operating under signed temporary waiver (+5.0/20.0 pts)."
+              ],
+              "remediation": "Publish deterministic build recipe to gain +15.0 pts.",
+              "score": 5.0,
+              "status": "reduced"
+            },
+            {
+              "component": "egress_alignment",
+              "max": 15.0,
+              "reasons": [
+                "Declared egress policy 'org.mozilla.firefox.toml' (mode=tunnel_only) awards +12.0/15.0 pts."
+              ],
+              "remediation": null,
+              "score": 12.0,
+              "status": "reduced"
+            },
+            {
+              "component": "maintenance_recency",
+              "max": 10.0,
+              "reasons": [
+                "Recently maintained (updated 2026-11-01 relative to 2026-11-25, +10.0 pts)."
+              ],
+              "remediation": null,
+              "score": 10.0,
+              "status": "optimal"
+            }
+          ],
+          "remediations": [
+            "Remove commercial/analytics tracker SDKs: Sentry",
+            "Publish deterministic build recipe to gain +15.0 pts."
+          ],
+          "summary": "Grade B (72.0/100): Eligible for TALOS store \u2014 1 tracker(s), 0 intrusive permission(s), reproducibility=waiver_granted, egress=tunnel_only."
+        },
         "grade": "B",
-        "score_version": "1.0.0",
+        "score_version": "2.0.0",
         "total_score": 72.0
       },
       "reproducible": false,
@@ -525,9 +1170,9 @@
     "version": 1
   },
   "score_metadata": {
-    "engine": "TALOS Sovereign Privacy Scorer",
+    "engine": "TALOS Sovereign Privacy Scorer v2",
     "reference_date": "2026-11-25",
-    "score_version": "1.0.0",
+    "score_version": "2.0.0",
     "total_packages": 9
   },
   "signed": false,

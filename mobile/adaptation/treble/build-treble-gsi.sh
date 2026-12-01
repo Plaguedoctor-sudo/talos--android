@@ -90,7 +90,7 @@ mkdir -p "$ROOTFS/system/priv-app/LibreDroidCore"
 cat << 'EOF' > "$ROOTFS/system/priv-app/LibreDroidCore/package.info"
 package=org.libredroid.core
 type=privileged-system-service
-capabilities=hardware_killswitch,pif_spoofing,netd_isolation
+capabilities=hardware_killswitch,netd_isolation
 EOF
 
 # Build deterministic boot animation zip
@@ -123,7 +123,7 @@ cp -r "${SHELL_DIST}/"* "$ROOTFS/system/etc/libredroid/shell/"
 rm -f "$ROOTFS/system/etc/libredroid/shell/"*.iso
 
 # 4. Generate Android Treble build.prop
-echo "[4/6] Generating Treble certified build.prop (Pixel 8 Pro / Galaxy S24 profile)..."
+echo "[4/6] Generating Treble build.prop (honest device identity)..."
 cat << 'EOF' > "$ROOTFS/system/build.prop"
 # ==============================================================================
 # LibreDroid OS Universal Treble build.prop
@@ -171,58 +171,11 @@ drm.service.enabled=true
 media.mediadrmservice.enable=true
 vendor.media.vdec.av1.enable=true
 
-# Play Integrity Identity Spoofing
-ro.product.model=Pixel 8 Pro
-ro.product.brand=google
-ro.product.name=husky
-ro.product.device=husky
-ro.product.manufacturer=Google
-ro.product.system.model=Pixel 8 Pro
-ro.product.system.brand=google
-ro.product.system.name=husky
-ro.product.system.device=husky
-ro.product.system.manufacturer=Google
-ro.system.build.fingerprint=google/husky/husky:14/AP2A.240805.005.F1/12053224:user/release-keys
-ro.boot.flash.locked=1
-ro.boot.verifiedbootstate=green
-ro.boot.veritymode=enforcing
+# Honest device identity: no fingerprint or verified-boot-state spoofing.
 EOF
 
-# 5. Inject Play Integrity Fix & SafetyNet tokens
-echo "[5/6] Injecting Play Integrity Fix (pif.json) & SELinux contexts..."
-cat << 'EOF' > "$ROOTFS/system/etc/pif.json"
-{
-  "MANUFACTURER": "Google",
-  "MODEL": "Pixel 8 Pro",
-  "FINGERPRINT": "google/husky/husky:14/AP2A.240805.005.F1/12053224:user/release-keys",
-  "BRAND": "google",
-  "PRODUCT": "husky",
-  "DEVICE": "husky",
-  "RELEASE": "14",
-  "ID": "AP2A.240805.005.F1",
-  "INCREMENTAL": "12053224",
-  "SECURITY_PATCH": "2026-08-05",
-  "DEVICE_INITIAL_SDK_INT": 34
-}
-EOF
-
-# 5. Inject Play Integrity Fix & SafetyNet tokens, SELinux contexts, and AOSP system assets
-echo "[5/6] Injecting Play Integrity Fix, AOSP permissions, and Sovereign Bridge..."
-cat << 'EOF' > "$ROOTFS/system/etc/pif.json"
-{
-  "MANUFACTURER": "Google",
-  "MODEL": "Pixel 8 Pro",
-  "FINGERPRINT": "google/husky/husky:14/AP2A.240805.005.F1/12053224:user/release-keys",
-  "BRAND": "google",
-  "PRODUCT": "husky",
-  "DEVICE": "husky",
-  "RELEASE": "14",
-  "ID": "AP2A.240805.005.F1",
-  "INCREMENTAL": "12053224",
-  "SECURITY_PATCH": "2026-08-05",
-  "DEVICE_INITIAL_SDK_INT": 34
-}
-EOF
+# 5. No Play Integrity spoofing: app verdicts are reported honestly.
+echo "[5/6] Installing honest attestation warning; AOSP permissions and Sovereign Bridge..."
 
 # Standard AOSP Platform Permissions
 cat << 'EOF' > "$ROOTFS/system/etc/permissions/platform.xml"
@@ -377,7 +330,7 @@ echo "[$(date -u +%FT%TZ)] LibreDroid Sovereign Bridge initializing on Android H
 # Active background dispatch loop
 while true; do
     # Log system heartbeat every 30 seconds
-    MODEL=$(getprop ro.product.model 2>/dev/null || echo "Pixel 8 Pro")
+    MODEL=$(getprop ro.product.model 2>/dev/null || echo "TALOS Treble")
     BATT=$(cat /sys/class/power_supply/battery/capacity 2>/dev/null || echo "100")
     echo "[$(date -u +%FT%TZ)] Device: $MODEL | Battery: ${BATT}% | Sovereign Guardrails: ACTIVE" >> "$LOG_FILE"
     

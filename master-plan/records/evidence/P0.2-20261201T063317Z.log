@@ -1,0 +1,46 @@
+=== P0.2 completion test — 20261201T063317Z ===
+--- python3 scripts/check_claims.py ---
+All claims are qualified.
+rc=0
+--- grep -rniE patterns in audited docs ---
+README.md:8:[![Build & Trust Status](https://img.shields.io/badge/verification-DEMO%2F100%20PASS-brightgreen.svg)](#3-subsystem-verification-status) [DEMO — see master-plan/STATUS.md]
+README.md:38:3. **Defense-Grade Anti-Surveillance [UNPROVEN]**:
+README.md:54:| **Operating Model** | A bare-metal GNU/Linux mobile OS running on physical ARM64 device registers [DEMO — see master-plan/STATUS.md] | Not an emulator, chroot, or virtual machine app running on top of Android |
+README.md:82:│   ├── firewall/                 # lrd-firewalld daemon & CLI (defense-grade firewall [UNPROVEN], panic cut, app jail)
+README.md:150:- **Tier C (Treble-Compatible — Sovereign Userspace, Non-Free Firmware):** Runs the sovereign TALOS userspace, defense-grade firewall [UNPROVEN], and ARGUS custody spine, but retains vendor Board Support Package (BSP) firmware blobs via Project Treble interfaces.
+README.md:174:| **Cellular Telephony** | [`mobile/test/test-telephony.sh`](file:///home/alpha/android/mobile/test/test-telephony.sh) | 12 tests | **100% (12/12) [MOCK — see master-plan/STATUS.md]** | `lrd-telephonyd`, runtime capability probe (`--caps`), per-device matrix ([SUPPORT.md](file:///home/alpha/android/mobile/telephony/SUPPORT.md)), SIM PIN, emergency 911 bypass, SMS engine. |
+README.md:175:| **Sovereign Bluetooth** | [`mobile/test/test-bluetooth.sh`](file:///home/alpha/android/mobile/test/test-bluetooth.sh) | 11 tests | **100% (11/11) [MOCK — see master-plan/STATUS.md]** | `lrd-bluetoothd`, BlueZ integration, anti-surveillance BLE MAC address rotation, A2DP audio stream, HID touch, hardware kill-switch. |
+README.md:176:| **Wi-Fi & Mobile Hotspot** | [`mobile/test/test-wifi.sh`](file:///home/alpha/android/mobile/test/test-wifi.sh) | 12 tests | **100% (12/12) [MOCK — see master-plan/STATUS.md]** | `lrd-wifid`, WPA3-SAE station, station MAC randomization, 5GHz/2.4GHz Mobile Hotspot AP tethering, DHCP leasing, nftables client isolation. |
+README.md:177:| **Defense-Grade Firewall** | [`mobile/test/test-firewall.sh`](file:///home/alpha/android/mobile/test/test-firewall.sh) | 14 tests | **100% (14/14) [MOCK — see master-plan/STATUS.md]** | `lrd-firewalld`, deny-by-default egress/ingress, anti-leak killswitch, WireGuard/Tor routing, per-app sandboxing, panic lockdown. |
+README.md:178:| **Sensors & Camera** | [`mobile/test/test-sensors.sh`](file:///home/alpha/android/mobile/test/test-sensors.sh) | 13 tests | **100% (13/13) [MOCK — see master-plan/STATUS.md]** | `lrd-sensord`, Linux IIO sensors, auto-rotation matrix, ear proximity screen blanking, ALS brightness, compass, haptics vibrator HAL. |
+README.md:179:| **Mobile Power** | [`mobile/test/test-power.sh`](file:///home/alpha/android/mobile/test/test-power.sh) | 10 tests | **100% (10/10) [MOCK — see master-plan/STATUS.md]** | `lrd-wakelockd`, `/sys/power/wake_lock` acquisition/release, S2Idle deep sleep transitions, battery guardian 80% charge limiter, hardware IRQ wakeups. |
+README.md:180:| **Wayland Touch OSK** | [`mobile/test/test-osk.sh`](file:///home/alpha/android/mobile/test/test-osk.sh) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | `lrd-osk` layer-shell virtual keyboard, multi-lingual layouts (QWERTY, QWERTZ, AZERTY, Numeric, Emoji), swipe gestures. |
+README.md:181:| **ARM Translation & Attestation** | [`mobile/test/test-arm-translation.sh`](file:///home/alpha/android/mobile/test/test-arm-translation.sh) | 9 tests | **100% (9/9) [MOCK — see master-plan/STATUS.md]** | `lrd-arm-bridge`, `lrd-pif-apply` (`TALOS_PIF_DISABLE=1` opt-out), transitional PIF profile, ARGUS `pif_applied_transitional` event, binfmt_misc hooks. |
+README.md:182:| **Sovereign RATS Verifier** | [`tests/test_rats_verifier.py`](file:///home/alpha/android/tests/test_rats_verifier.py) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | Pure Python stdlib RFC 9334 RATS verifier, RFC 9711 EAT parser, TPM 2.0 quote appraisal (RSA & HMAC), PCR composite digest, golden RIM checks. |
+README.md:183:| **Sovereign Store & Scoring** | [`tests/test_store_scoring.py`](file:///home/alpha/android/tests/test_store_scoring.py) | 7 tests | **100% (7/7) [MOCK — see master-plan/STATUS.md]** | Deterministic 0–100 privacy scoring, Exodus tracker penalties, permission restraint, Ed25519 index signature verification, timingSafeEqual API auth. |
+README.md:184:| **ARGUS Tamper & Scope** | [`tests/argx/test_tamper.py`](file:///home/alpha/android/tests/argx/test_tamper.py) | 5 tests | **100% (5/5) [MOCK — see master-plan/STATUS.md]** | Header corruption detection (`V-101`), tail truncation (`V-503`), scope omission detection (`V-701`), deterministic JSONL verification. |
+README.md:185:| **`tag_commit` Security** | [`tests/tag/test_tags.py`](file:///home/alpha/android/tests/tag/test_tags.py) | 10 tests | **100% (10/10) [MOCK — see master-plan/STATUS.md]** | Epoch mismatch detection (`V-919`), `tag_digest` binding (`V-910`), cross-epoch bridge validation (`V-912`/`V-913`), unbridged local tag warnings (`V-918`), decoy root profile isolation. |
+README.md:186:| **ARGUS Ledger & Degraded**| `tests/producers/*.py` & `tests/e2e/*.py` | 29 tests | **100% (29/29) [MOCK — see master-plan/STATUS.md]**| Ring buffer overflow drain, lifecycle records, torn write recovery, multiboot continuity, and strict exit grading. |
+ROADMAP.md:17:TALOS / LibreMobile OS is an uncompromised, defense-grade [UNPROVEN] mobile operating system and audit spine designed to provide sovereign, verifiable personal computing without surveillance capitalism, proprietary platform gatekeeping, or telemetry.
+ROADMAP.md:37:    2027 Q4 : December 31 2027 Hard Sunset : Complete Spoofing Code Purge : 100% [ASPIRATIONAL] Sovereign Attestation
+ROADMAP.md:54:  - Strict defense-grade [UNPROVEN] nftables mobile firewall with Tor DNS and emergency zero-egress panic lockdown (`lrd-firewalld`).
+ROADMAP.md:70:- **Compliance:** 100% [CI — see REUSE.toml] REUSE-compliant SPDX attribution across all 349 files (`make reuse-lint`).
+mobile/README.md:21:- **It is NOT an emulator or chroot app**: This is a bare-metal, native operating system running on the device's ARM64 CPU with full access to hardware registers, GPU, and modem baseband [DEMO — see master-plan/STATUS.md].
+mobile/README.md:40:| **Packaging Target** | Treble `system.img` (sparse ext4) / Fastboot | Hybrid BIOS+EFI Bootable [DEMO] Live ISO / NVMe installer |
+mobile/README.md:75:├── firewall/                    # Defense-Grade [UNPROVEN] Sovereign Mobile Firewall
+mobile/README.md:153:## 6. Bare-Metal [DEMO — see master-plan/STATUS.md] Flashing Guide
+AI_CONTEXT.md:22:TALOS / LibreMobile OS is a completely un-Googled, sovereign mobile operating environment designed as a bare-metal [DEMO — see master-plan/STATUS.md] replacement for Google Android.
+AI_CONTEXT.md:64:│   ├── firewall/                     # Defense-Grade [UNPROVEN] Mobile Firewall & Panic Cut
+AI_CONTEXT.md:134:When real kernel hardware nodes (e.g. `mmcli`, `/sys/bus/iio`, `bluetoothctl`, `wpa_supplicant`, `nft`) are not present or lack kernel permissions in unprivileged containers, daemons transparently switch to deterministic simulated state. This guarantees that 100% [MOCK — simulated fallback] of test suites run reproducibly on any Linux workstation or CI runner without physical hardware.
+AI_CONTEXT.md:183:### 3.4. Defense-Grade [UNPROVEN] Firewall Subsystem (`lrd-firewalld`)
+AI_CONTEXT.md:192:  - `panic_cut`: Hard emergency cutoff; immediately drops 100% [DESIGN] of packets across all interfaces (`wlan0`, `rmnet_data0`, `ap0`, `wg0`).
+AI_CONTEXT.md:319:| `make check` | Runs the master verification gate: `test-trust`, `test-mobile`, and `verify-strict`. **Must pass 100% [TARGET]**. |
+AI_CONTEXT.md:523:#### 5. Defense-Grade [UNPROVEN] Mobile Firewall (`mobile/firewall/`)
+AI_CONTEXT.md:525:  - *Aim:* Native C defense-grade [UNPROVEN] firewall daemon (`< 2 MB` RSS). Enforces deny-by-default filtering via `nftables`, anti-leak killswitch, multi-mode routing (`default`, `vpn_wireguard`, `tor_strict`, `lan_only`, `panic_cut`), per-app network sandboxing, and emergency zero-leak panic shutdown.
+--- make check ---
+make check rc=0
+✔ ALL SOVEREIGN MOBILE OS SUBSYSTEMS & TRUST GATES VERIFIED SUCCESSFULLY.
+========================================================================
+--- plan-audit ---
+WARNING: ... 223 more; rerun with --verbose to list all.
+OK: 0 errors, 233 warning(s).

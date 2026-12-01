@@ -10,53 +10,14 @@
 #include <unistd.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/wifi.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/wifi.sock"
-
-static int connect_wifi(void) {
-    int fd = socket(AF_UNIX, SOCK_STREAM, 0);
-    if (fd < 0) return -1;
-
-    struct sockaddr_un addr;
-    memset(&addr, 0, sizeof(addr));
-    addr.sun_family = AF_UNIX;
-    strncpy(addr.sun_path, SOCK_PATH, sizeof(addr.sun_path) - 1);
-
-    if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) == 0) {
-        return fd;
-    }
-
-    // Try fallback
-    strncpy(addr.sun_path, FALLBACK_SOCK, sizeof(addr.sun_path) - 1);
-    if (connect(fd, (struct sockaddr *)&addr, sizeof(addr)) == 0) {
-        return fd;
-    }
-
-    close(fd);
-    return -1;
-}
+#define SOCK_NAME "wifi.sock"
 
 static void send_and_print(const char *cmd) {
-    int fd = connect_wifi();
-    if (fd < 0) {
-        fprintf(stderr, "Error: Could not connect to lrd-wifid daemon (wifi.sock)\n");
+    if (lrd_send_and_print(SOCK_NAME, "lrd-wifid", cmd, 4, 10000) != 0) {
         exit(1);
     }
-
-    if (write(fd, cmd, strlen(cmd)) < 0 || write(fd, "\n", 1) < 0) {
-        perror("write");
-        close(fd);
-        exit(1);
-    }
-
-    char buf[4096];
-    ssize_t n = read(fd, buf, sizeof(buf) - 1);
-    if (n > 0) {
-        buf[n] = '\0';
-        printf("%s", buf);
-    }
-    close(fd);
 }
 
 int main(int argc, char **argv) {

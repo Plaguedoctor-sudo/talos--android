@@ -1,0 +1,6 @@
+=== P10.1 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires a physical reference device, serial console and lab measurements; no device or lab is available in this environment.
+PLAN TEST: Speaker, headphones, mic, and call audio; no echo. `[HW]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

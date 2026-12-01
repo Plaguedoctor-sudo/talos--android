@@ -1,0 +1,11 @@
+=== P5.3 completion test — 20261201T065406Z ===
+--- provenance check ---
+PROVENANCE OK: 10 binaries mapped to source, build log and hash.
+rc=0
+--- negative test: unlisted ELF ---
+rc with unlisted ELF=1 (expected 1)
+PROVENANCE FAIL: unlisted (prebuilt?) ELF: mobile/wifi/unlisted-probe
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 0 warning(s).

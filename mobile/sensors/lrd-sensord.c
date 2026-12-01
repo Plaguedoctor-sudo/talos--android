@@ -21,11 +21,9 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <sys/stat.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/sensors.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/sensors.sock"
-#define STATE_DIR "/run/libredroid"
-#define FALLBACK_STATE_DIR "/tmp/libredroid"
+#define SOCK_NAME "sensors.sock"
 #define IIO_BASE_DIR "/sys/bus/iio/devices"
 
 static volatile sig_atomic_t g_running = 1;
@@ -244,39 +242,11 @@ int main(int argc, char **argv) {
     signal(SIGTERM, sig_handler);
     signal(SIGPIPE, SIG_IGN);
 
-    mkdir(STATE_DIR, 0775);
-    mkdir(FALLBACK_STATE_DIR, 0775);
-
-    snprintf(active_sock_path, sizeof(active_sock_path), "%s", SOCK_PATH);
-    snprintf(active_state_dir, sizeof(active_state_dir), "%s", STATE_DIR);
-
-    int sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+    int sfd = lrd_bind_unix_socket(SOCK_NAME, 0775, 0660, active_sock_path, sizeof(active_sock_path), active_state_dir, sizeof(active_state_dir));
     if (sfd < 0) {
-        perror("socket");
+        perror("bind sensors.sock");
         return 1;
     }
-
-    struct sockaddr_un saddr;
-    memset(&saddr, 0, sizeof(saddr));
-    saddr.sun_family = AF_UNIX;
-    snprintf(saddr.sun_path, sizeof(saddr.sun_path), "%s", active_sock_path);
-    unlink(active_sock_path);
-
-    if (bind(sfd, (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
-        snprintf(active_sock_path, sizeof(active_sock_path), "%s", FALLBACK_SOCK);
-        snprintf(active_state_dir, sizeof(active_state_dir), "%s", FALLBACK_STATE_DIR);
-        unlink(active_sock_path);
-        memset(&saddr, 0, sizeof(saddr));
-        saddr.sun_family = AF_UNIX;
-        snprintf(saddr.sun_path, sizeof(saddr.sun_path), "%s", active_sock_path);
-        if (bind(sfd, (struct sockaddr *)&saddr, sizeof(saddr)) < 0) {
-            perror("bind sensors.sock");
-            close(sfd);
-            return 1;
-        }
-    }
-
-    chmod(active_sock_path, 0660);
 
     if (listen(sfd, 16) < 0) {
         perror("listen sensors");
@@ -305,7 +275,7 @@ int main(int argc, char **argv) {
     }
 
     close(sfd);
-    unlink(active_sock_path);
+    lrd_unlink_unix_socket(active_sock_path);
     printf("[lrd-sensord] Stopped cleanly\n");
     return 0;
 }

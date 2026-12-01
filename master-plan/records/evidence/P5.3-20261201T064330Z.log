@@ -1,0 +1,6 @@
+=== P5.3 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: scripts/check-provenance.sh does not exist; binaries cannot be mapped to source and build logs.
+PLAN TEST: `scripts/check-provenance.sh` maps every binary to source and build log; no prebuilt binaries. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

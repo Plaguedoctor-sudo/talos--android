@@ -1,0 +1,4 @@
+=== P1.3 license compatibility matrix (partial) ===
+OK: 7 license rows validated; REUSE lint 100%; SPDX + CycloneDX SBOMs present
+PARTIAL: human/legal approval of the matrix is still required
+LICENSE_MATRIX_SHA256=863470016bef70dc3b6538ee98d1ea858b7844e656965f5575739a32c93ab99e

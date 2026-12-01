@@ -1,0 +1,6 @@
+=== P4.6 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No kernel source/DTB build is configured in this repository; no reproducible kernel build exists.
+PLAN TEST: Kernel builds from source; DTB generated; modules load; reproducible build. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

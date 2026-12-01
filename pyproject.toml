@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 TALOS / LibreMobile OS Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[tool.mutmut]
+source_paths = ["argus"]
+mutants_dir = "out/mutants"
+also_copy = ["audit", "scripts"]
+pytest_add_cli_args_test_selection = [
+    "tests/argx",
+    "tests/e2e",
+    "tests/producers",
+    "tests/tag",
+    "tests/verify",
+    "tests/test_argf2_properties.py",
+    "tests/test_audit_focus_coverage.py",
+    "tests/test_audit_vectors.py",
+    "tests/test_deadman_properties.py",
+    "tests/test_duress_properties.py",
+    "tests/test_vault_properties.py",
+]
+only_mutate = [
+    "argus/argf2/writer.py",
+]

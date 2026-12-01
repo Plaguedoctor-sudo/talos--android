@@ -111,7 +111,7 @@ const htmlContent = `<!DOCTYPE html>
       </div>
       <div class="store-meta-bar" id="store-meta-bar">
         <span class="meta-pill">Ed25519 Signed</span>
-        <span class="meta-pill">Scorer v1.0.0</span>
+        <span class="meta-pill">Scorer v2.0.0</span>
       </div>
       <div class="store-package-list" id="store-package-list">
         <div class="store-loading">Loading verified package index...</div>
