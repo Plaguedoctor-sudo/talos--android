@@ -1,0 +1,41 @@
+═══════════════════════════════════════════════════════════════
+ LibreDroid ARM porting probe
+═══════════════════════════════════════════════════════════════
+
+── identity ──────────────────────────────────────────────────
+  samsung SM-M145F  (codename: a05s)
+  SoC: SM6225
+  Android: 15 (SDK 35)
+  Root available: no
+
+── scoring ───────────────────────────────────────────────────
+  ✗ SoC family (other) = SM6225
+  ✓ Kernel line = 5.15.180-android13-8-31192385-abM145FXXSDDZH1
+  ✓ /proc/config.gz readable = yes
+  ✗ live DTB at /sys/firmware/fdt = 
+  ✗ A/B slot scheme = single-slot
+  ✓ dynamic partitions (super) = yes
+  · partitions: abl align_to_128k_2 apdp apnhlos bksecapp bluetooth boot bota btd cache ddr debug devcfg devinfo dip dpo dqmdbg dsp dtbo efs featenabler frp fsc fsg hdm hyp imagefv init_boot keyda
+
+── hardware surface ──────────────────────────────────────────
+  GPU renderer: Qualcomm, Adreno (TM) 610, OpenGL ES 3.2 V@0615.97 (GIT@c484bf3a2d, Iab9fc6d226, 1745573854) (Date:04/25/25)
+  ✓ GPU has a mainline driver path = Qualcomm, Adreno (TM) 610, OpenGL ES 3.2 V@0615.97 (GIT@c484
+  panel hint: name=, manufacturerPnpId=QCM, productId=1, modelYear=null, manufactureDate=Manuf
+
+── modem / audio / camera ────────────────────────────────────
+  modem:   [M145FXXSDDZH1,M145FXXSDDZH1]
+  audio:  
+  camera: 
+
+── is a port already done? ───────────────────────────────────
+  · set PMAPORTS=/path/to/pmaports to check
+
+═══════════════════════════════════════════════════════════════
+ FEASIBILITY: 6/11  (54%)
+═══════════════════════════════════════════════════════════════
+ → doable. Expect 1–3 months of kernel/DTS work.
+
+next: if /sys/firmware/fdt exists, pull it and decompile:
+  adb shell su -c 'cat /sys/firmware/fdt' > devicetree.dtb
+  dtc -I dtb -O dts devicetree.dtb > devicetree.dts
+  # that .dts is your starting point for a mainline port

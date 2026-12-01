@@ -1,0 +1,15 @@
+=== P21.1 full OS reproducible build (QEMU AArch64 bundle) ===
+SCRIPT=scripts/full-os-repro.sh
+KERNEL_A=/tmp/opencode/linux-6.8 KERNEL_B=/tmp/opencode/linux-6.8-b (independent trees, public linux-6.8 source)
+SOURCE_SHA256=c969dea4e8bb6be991bbf7c010ba0e0a5643a3a8d8fb0a2aaa053406f1e965f3
+8385 blocks
+8385 blocks
+PASS kernel-Image: 3595e824da3ed533131ad92ce432d0d2e6c7c2fae45830f24a4add77625214a5
+PASS initramfs: 665d8d6b0b35bc1cf3d0c985c1d715b19ac20a549bed2109f04f7a3ee04862a8
+PASS disk-image: 6a757321e703d49b501abf931aaf06c96023d15e2ea5b1e979c08d5b7b21c933
+PASS daemon-lrd-telephonyd: 09b12339b75838cf4aa78dccbbbf603a019be4992d2aa804bba1a95216132b59
+PASS daemon-lrd-wifid: 7165e0fc8d13651a853a28132eb91570fed7adc879905617c12c85ae9326b8cd
+PASS daemon-lrd-firewalld: 0210f5d796bb801847169080c900c3bb05a8d99c4e2b11aeb2c3152a339b7b0b
+PASS dtbs: 237 byte-identical device trees
+FULL_OS_REPRO_PASS
+NOTE: artifact set = kernel Image + 237 DTBs + initramfs (busybox, 3 cross-built daemons) + disk image; no full phone rootfs/app set exists in-repo (P21.3 remains partial).

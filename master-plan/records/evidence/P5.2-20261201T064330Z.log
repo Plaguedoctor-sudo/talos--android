@@ -1,0 +1,6 @@
+=== P5.2 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Docker offline build with pinned digest and SOURCE_DATE_EPOCH has not been verified; no image digest recorded.
+PLAN TEST: `docker build` succeeds offline; image digest recorded; build hash stable. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

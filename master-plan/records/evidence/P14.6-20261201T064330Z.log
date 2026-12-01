@@ -1,0 +1,6 @@
+=== P14.6 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires an external party (legal entity, carrier, auditor, regulator or independent verifier) and a signed external report; no such action is available in-repo.
+PLAN TEST: No metadata leakage; audit. `[EXT]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

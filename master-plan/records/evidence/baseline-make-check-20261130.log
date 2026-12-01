@@ -1,0 +1,218 @@
+python3 -m pytest tests/argx/test_tamper.py tests/tag/test_tags.py tests/producers/test_producers.py tests/producers/test_ledger.py tests/producers/test_degraded.py tests/e2e/test_roundtrip.py tests/e2e/test_range.py tests/e2e/test_multiboot.py tests/verify/test_grade.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/alpha/android
+plugins: cov-7.1.0, hypothesis-6.170.17
+collecting ... collected 44 items
+
+tests/argx/test_tamper.py::test_clean PASSED                             [  2%]
+tests/argx/test_tamper.py::test_truncate_tail PASSED                     [  4%]
+tests/argx/test_tamper.py::test_flip_payload_byte PASSED                 [  6%]
+tests/argx/test_tamper.py::test_full_scope_with_omission PASSED          [  9%]
+tests/argx/test_tamper.py::test_determinism PASSED                       [ 11%]
+tests/tag/test_tags.py::test_local_tag_epoch_mismatch PASSED             [ 13%]
+tests/tag/test_tags.py::test_tag_digest_tamper PASSED                    [ 15%]
+tests/tag/test_tags.py::test_bridge_valid PASSED                         [ 18%]
+tests/tag/test_tags.py::test_bridge_tampered_value PASSED                [ 20%]
+tests/tag/test_tags.py::test_bridge_wrong_field PASSED                   [ 22%]
+tests/tag/test_tags.py::test_global_tag_stable_across_epochs PASSED      [ 25%]
+tests/tag/test_tags.py::test_local_unbridged_across_epochs PASSED        [ 27%]
+tests/tag/test_tags.py::test_norm_ver_bump PASSED                        [ 29%]
+tests/tag/test_tags.py::test_recipient_cannot_recompute PASSED           [ 31%]
+tests/tag/test_tags.py::test_duress_disjoint PASSED                      [ 34%]
+tests/producers/test_producers.py::test_class_reservation_protects_kernel PASSED [ 36%]
+tests/producers/test_producers.py::test_gap_counter_sticky_and_drained PASSED [ 38%]
+tests/producers/test_producers.py::test_enrich_degrades_on_missing_pid PASSED [ 40%]
+tests/producers/test_producers.py::test_path_hash_stable PASSED          [ 43%]
+tests/producers/test_producers.py::test_watchdog_fires_once PASSED       [ 45%]
+tests/producers/test_producers.py::test_drainer_processes_ring_and_gaps PASSED [ 47%]
+tests/producers/test_producers.py::test_capabilities_mode PASSED         [ 50%]
+tests/producers/test_ledger.py::test_write_and_seal PASSED               [ 52%]
+tests/producers/test_ledger.py::test_write_before_open_raises PASSED     [ 54%]
+tests/producers/test_ledger.py::test_rotation PASSED                     [ 56%]
+tests/producers/test_ledger.py::test_torn_recovery PASSED                [ 59%]
+tests/producers/test_ledger.py::test_lifecycle_record PASSED             [ 61%]
+tests/producers/test_ledger.py::test_degraded_flag_on_slow_fsync PASSED  [ 63%]
+tests/producers/test_degraded.py::test_degraded_when_no_capabilities PASSED [ 65%]
+tests/producers/test_degraded.py::test_degraded_with_stop_event PASSED   [ 68%]
+tests/producers/test_degraded.py::test_has_gaps_header_walk PASSED       [ 70%]
+tests/producers/test_degraded.py::test_has_gaps_finds_real_gap PASSED    [ 72%]
+tests/producers/test_degraded.py::test_strict_config_permissions PASSED  [ 75%]
+tests/producers/test_degraded.py::test_v903_attestation_verifier PASSED  [ 77%]
+tests/e2e/test_roundtrip.py::test_roundtrip_clean PASSED                 [ 79%]
+tests/e2e/test_range.py::test_range_excludes_interior PASSED             [ 81%]
+tests/e2e/test_range.py::test_range_boundary_trimmed_fires_703 PASSED    [ 84%]
+tests/e2e/test_range.py::test_full_still_has_no_omissions PASSED         [ 86%]
+tests/e2e/test_multiboot.py::test_chain_survives_reboot PASSED           [ 88%]
+tests/e2e/test_multiboot.py::test_boot_boundary_is_info_not_defect PASSED [ 90%]
+tests/e2e/test_multiboot.py::test_ledger_root_mismatch_fires_103 PASSED  [ 93%]
+tests/verify/test_grade.py::test_degraded_cannot_grade_sealed PASSED     [ 95%]
+tests/verify/test_grade.py::test_audit_mode_grades_sealed PASSED         [ 97%]
+tests/verify/test_grade.py::test_checkpoint_key_mismatch_raises PASSED   [100%]
+
+============================== 44 passed in 1.13s ==============================
+./mobile/test/run-all-tests.sh
+======================================================================
+    LibreDroid Mobile OS — Subsystem Verification Test Harness       
+======================================================================
+
+>>> Executing test-telephony.sh...
+=== Running Phase 6 Cellular Telephony Verification Suite ===
+[TEST] lrd-telephonyd daemon binary exists ... PASS
+[TEST] lrd-telephony controller CLI exists ... PASS
+[TEST] lrd-telephony.service systemd unit exists ... PASS
+[TEST] Cellular package manifest entries (ModemManager, QMI, APN) ... PASS
+[*] Spawning lrd-telephonyd test instance...
+[lrd-telephonyd] LibreDroid Mobile Cellular Telephony Daemon running on /tmp/libredroid/telephony.sock
+[lrd-telephonyd] VoLTE/VoNR Call Engine & Emergency Dialer active
+[TEST] Cellular signal telemetry reporting (5G-NR, RSRP, Bars) ... PASS
+[TEST] SIM card PIN unlock authentication ... PASS
+[TEST] VoLTE/VoNR voice call lifecycle (dial, active audio routing, hangup) ... PASS
+[TEST] Emergency dialing bypass rules (911/112 non-restrictive dispatch) ... PASS
+[TEST] Native SMS messaging engine (dispatch, encoding, and store) ... PASS
+[TEST] Dual-path telephony driver abstraction (ModemManager + Halium RIL fallback) ... PASS
+[TEST] Runtime modem capability probe (lrd-telephony caps) ... PASS
+[TEST] Modem capability probe CLI flag (lrd-telephonyd --caps) ... PASS
+[lrd-telephonyd] Stopped cleanly
+==========================================================
+Phase 6 Test Results: 12 passed, 0 failed.
+==========================================================
+
+>>> Executing test-sensors.sh...
+=== Running Phase 8 Camera ISP & Sensor Suite Verification Suite ===
+[TEST] lrd-sensord daemon binary exists and executable ... PASS
+[TEST] lrd-sensor CLI exists and executable ... PASS
+[TEST] lrd-cam camera manager exists and executable ... PASS
+[TEST] lrd-haptics vibrator controller exists and executable ... PASS
+[TEST] lrd-sensors.service systemd unit exists ... PASS
+[TEST] Libcamera MIPI-CSI2 sensor tuning profiles (IMX & ISOCELL 3A calibration) ... PASS
+[TEST] Camera controller status and frame capture pipeline ... PASS
+[*] Spawning lrd-sensord test instance...
+[lrd-sensord] LibreDroid Linux IIO Sensor Suite running on /tmp/libredroid/sensors.sock
+[lrd-sensord] Accelerometer (Auto-Rotation), Proximity (Blanking), ALS (Auto-Brightness)
+[TEST] Linux IIO Sensor Daemon status reporting ... PASS
+[TEST] Accelerometer dynamic display auto-rotation matrix ... PASS
+[TEST] Proximity sensor ear detection & screen blanking safety switch ... PASS
+[TEST] Ambient Light Sensor (ALS) smooth auto-brightness scaling ... PASS
+[TEST] Magnetometer azimuth heading calculation (compass) ... PASS
+[lrd-sensord] Stopped cleanly
+[TEST] Haptic Feedback & Vibrator HAL (virtual typing tap & call rhythm) ... PASS
+==========================================================
+Phase 8 Test Results: 13 passed, 0 failed.
+==========================================================
+
+>>> Executing test-power.sh...
+=== Running Phase 9 Mobile Power & S2Idle Verification Suite ===
+[TEST] lrd-wakelockd daemon binary exists and executable ... PASS
+[TEST] lrd-power CLI exists and executable ... PASS
+[TEST] lrd-irq-wake.sh script exists and executable ... PASS
+[TEST] lrd-battery-guardian.sh script exists and executable ... PASS
+[TEST] lrd-power.service systemd unit exists ... PASS
+[TEST] Hardware IRQ wakeup architecture configuration (modem-RI, gpio-keys, rtc0) ... PASS
+[TEST] Battery Guardian 80% charge threshold limiter (Li-ion longevity protection) ... PASS
+[*] Spawning lrd-wakelockd test instance...
+[lrd-wakelockd] LibreDroid Mobile Power Governor active on /tmp/libredroid/power.sock
+[lrd-wakelockd] S2Idle Sleep Governor & Battery Safeguard (80% cap) active
+[TEST] Power daemon status reporting & standby drain rate (<1.5%/hr benchmark) ... PASS
+[TEST] Kernel wake-lock acquisition, conflict resolution, and release ... PASS
+[TEST] Screen-off s2idle deep sleep state transition governor ... PASS
+[lrd-wakelockd] Stopped cleanly
+==========================================================
+Phase 9 Test Results: 10 passed, 0 failed.
+==========================================================
+
+>>> Executing test-osk.sh...
+=== Running Phase 10 Wayland Layer-Shell OSK Verification Suite ===
+[TEST] lrd-osk layer-shell keyboard manager exists and executable ... PASS
+[TEST] Package manifest contains wvkbd and squeekboard ... PASS
+[TEST] Package manifest contains fcitx5 CJK input engine ... PASS
+[TEST] Mobile keyboard layouts (QWERTY, QWERTZ, AZERTY, Numeric, Emoji) ... PASS
+[TEST] Layer-shell OSK lifecycle (show, exclusive zone viewport shift, hide) ... PASS
+[TEST] Dynamic multi-lingual layout switching (QWERTY/QWERTZ/Emoji) ... PASS
+[TEST] Mobile touch gestures (swipe backspace word delete & spacebar caret slide) ... PASS
+==========================================================
+Phase 10 Test Results: 7 passed, 0 failed.
+==========================================================
+
+>>> Executing test-arm-translation.sh...
+=== Running Phase 12 ARM Translation & Play Integrity Verification Suite ===
+[TEST] lrd-arm-bridge script exists and executable ... PASS
+[TEST] lrd-pif-apply script exists and executable ... PASS
+[TEST] pif.json certified profile exists ... PASS
+[TEST] lrd-arm-bridge.service systemd unit exists ... PASS
+[TEST] Package manifest contains binfmt-support and qemu-user-static ... PASS
+[TEST] Certified Play Integrity Fix profile verification (Pixel 8 Pro fingerprint) ... PASS
+[TEST] ARM64-to-x86 binary translation bridge provisioning & binfmt_misc hooks ... PASS
+[TEST] Play Integrity Fix injection & microG signature spoofing validation ... PASS
+[TEST] Play Integrity Fix disable override via TALOS_PIF_DISABLE=1 ... PASS
+==========================================================
+Phase 12 Test Results: 9 passed, 0 failed.
+==========================================================
+
+>>> Executing test-bluetooth.sh...
+=== Running Phase 13 Sovereign Bluetooth & BLE Privacy Verification Suite ===
+[TEST] lrd-bluetoothd daemon binary exists and executable ... PASS
+[TEST] lrd-bluetooth controller CLI exists and executable ... PASS
+[TEST] lrd-bluetooth.service systemd unit exists ... PASS
+[TEST] Bluetooth package manifest entries (bluez, bluez-tools, rfkill) ... PASS
+[*] Spawning lrd-bluetoothd test instance...
+[TEST] Bluetooth adapter status reporting (powered, privacy mode, adapter name) ... PASS
+[TEST] Anti-surveillance BLE MAC address rotation & privacy shield ... PASS
+[TEST] Bluetooth radio hardware power gating & kill-switch ... PASS
+[TEST] Bluetooth device discovery and inquiry cycle ... PASS
+[TEST] Device inventory enumeration (A2DP audio sink, HID keyboard, BLE GATT) ... PASS
+[TEST] Secure device pairing and trust bonding ... PASS
+[TEST] A2DP/HFP wireless audio stream connection lifecycle ... PASS
+==========================================================
+Phase 13 Test Results: 11 passed, 0 failed.
+==========================================================
+
+>>> Executing test-wifi.sh...
+=== Running Phase 14 Sovereign Wi-Fi & Hotspot Verification Suite ===
+[TEST] lrd-wifid daemon binary exists and executable ... PASS
+[TEST] lrd-wifi controller CLI exists and executable ... PASS
+[TEST] lrd-wifi.service systemd unit exists ... PASS
+[TEST] Wi-Fi & Hotspot package manifest entries (hostapd, dnsmasq, wpa_supplicant, iw) ... PASS
+[TEST] Egress firewall nftables rules for hotspot isolation & tethering ... PASS
+[*] Spawning lrd-wifid test instance...
+[TEST] Wi-Fi station telemetry & interface state (wlan0, IP, privacy mode) ... PASS
+[TEST] Wi-Fi station MAC address rotation & anti-tracking privacy shield ... PASS
+[TEST] Wi-Fi AP scanning across 2.4GHz & 5GHz bands (WPA3-SAE / WPA2) ... PASS
+[TEST] Wi-Fi station connect/disconnect association lifecycle ... PASS
+[TEST] Sovereign Mobile Wi-Fi Hotspot activation (5GHz, 192.168.43.1 gateway) ... PASS
+[TEST] Hotspot tethering DHCP leasing & client station isolation telemetry ... FAIL
+[TEST] Mobile Hotspot teardown and interface de-provisioning ... PASS
+==========================================================
+Phase 14 Test Results: 11 passed, 1 failed.
+==========================================================
+FAILED: test-wifi.sh
+
+>>> Executing test-firewall.sh...
+=== Running Phase 15 Sovereign Defense-Grade Mobile Firewall Verification Suite ===
+[TEST] lrd-firewalld daemon binary exists and executable ... PASS
+[TEST] lrd-firewall controller CLI exists and executable ... PASS
+[TEST] lrd-firewall.service systemd unit exists ... PASS
+[TEST] Firewall package manifest entries (nftables, iptables, conntrack) ... PASS
+[TEST] Strict deny-by-default, DoT (853), Tor DNS, and blacklist nftables rules ... PASS
+[TEST] Zero-trust per-app network isolation policies (offline calculator/gallery) ... PASS
+[*] Spawning lrd-firewalld test instance...
+[TEST] Firewall status & telemetry reporting (active, deny-by-default, DoT) ... PASS
+[TEST] Anti-leak network kill-switch arm/disarm governor ... PASS
+[TEST] Global egress routing mode switching (Tor SOCKS5h, Isolated LAN, WireGuard) ... PASS
+[TEST] Dynamic destination IP allowlisting and anti-surveillance blacklisting ... PASS
+[TEST] Per-app application-layer firewall sandboxing & network revocation ... PASS
+[TEST] Mobile Hotspot tethering egress routing gating (VPN / Tor mediation) ... PASS
+[TEST] Emergency zero-egress panic lockdown & cryptographic recovery ... PASS
+[TEST] Real-time dropped packet forensic audit trail & leak telemetry ... PASS
+==========================================================
+Phase 15 Test Results: 14 passed, 0 failed.
+==========================================================
+
+======================================================================
+Mobile OS Test Verification Summary: 7 / 8 test suites passed.
+======================================================================
+❌ Some mobile test suites failed.
+make: *** [Makefile:17: test-mobile] Error 1
+EXIT=2

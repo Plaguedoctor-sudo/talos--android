@@ -1,0 +1,28 @@
+=== P4.6 kernel source + DTB + module + reproducible build ===
+SOURCE=https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.8.tar.xz
+SOURCE_SHA256=c969dea4e8bb6be991bbf7c010ba0e0a5643a3a8d8fb0a2aaa053406f1e965f3
+TOOLCHAIN=pinned AArch64 GCC 13.3.0 (scripts/cross-toolchain.manifest, P5.1/P21.5)
+BUILD_ENV=SOURCE_DATE_EPOCH=1 KBUILD_BUILD_USER=talos KBUILD_BUILD_HOST=repro KBUILD_BUILD_TIMESTAMP=@1
+CONFIG: CONFIG_BLK_DEV_INITRD=y CONFIG_MODULES=y CONFIG_SERIAL_AMBA_PL011=y CONFIG_VIRTIO_PCI=y CONFIG_VIRTIO_MMIO=y CONFIG_EXT4_FS=y 
+--- build A ---
+  NM      System.map
+  SORTTAB vmlinux
+  OBJCOPY arch/arm64/boot/Image
+--- build B ---
+  NM      System.map
+  SORTTAB vmlinux
+  OBJCOPY arch/arm64/boot/Image
+--- byte-identical check ---
+3595e824da3ed533131ad92ce432d0d2e6c7c2fae45830f24a4add77625214a5  /tmp/opencode/linux-6.8/arch/arm64/boot/Image
+3595e824da3ed533131ad92ce432d0d2e6c7c2fae45830f24a4add77625214a5  /tmp/opencode/linux-6.8-b/arch/arm64/boot/Image
+DTB_COUNT_A=237 DTB_COUNT_B=237
+DTB_BYTE_IDENTICAL= True
+--- module build ---
+  CC [M]  /tmp/opencode/talos-module/talos_probe.mod.o
+  LD [M]  /tmp/opencode/talos-module/talos_probe.ko
+make: Leaving directory '/tmp/opencode/linux-6.8'
+--- QEMU boot / module load ---
+BOOT_TEST uname=aarch64 release=6.8.0
+MODULE_TEST PASS: external AArch64 module loaded
+QEMU_PROBE_DONE
+NOTE: generic ARM64 virt kernel from public kernel.org source; device-specific vendor kernel sources were found publicly but not built (require vendor toolchain).

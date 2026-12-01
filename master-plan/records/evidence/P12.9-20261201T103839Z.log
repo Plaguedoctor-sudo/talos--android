@@ -1,0 +1,44 @@
+=== P12.9 completion test — 20261201T103839Z ===
+--- store/blocklist.py ---
+{
+  "catalog_version": "2026.11.20",
+  "domain_count": 14,
+  "sha256": "ab66eb83826ca76555e1d80ab8269c50f237588182c112139bd18408f939b553"
+}
+--- blocklist & false-positive tests ---
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/alpha/android
+plugins: cov-7.1.0, hypothesis-6.170.17
+collecting ... collected 12 items / 10 deselected / 2 selected
+
+tests/test_store_scoring.py::test_signature_scanner_false_positive_immunity PASSED [ 50%]
+tests/test_store_scoring.py::test_blocklist_build_update_and_false_positive_guard PASSED [100%]
+
+======================= 2 passed, 10 deselected in 0.24s =======================
+--- make store-score-test ---
+python3 -m pytest tests/test_store_scoring.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /home/alpha/android
+plugins: cov-7.1.0, hypothesis-6.170.17
+collecting ... collected 12 items
+
+tests/test_store_scoring.py::test_clean_sovereign_fixture_score PASSED   [  8%]
+tests/test_store_scoring.py::test_commercial_tracker_fixture_score PASSED [ 16%]
+tests/test_store_scoring.py::test_waivered_app_fixture_score PASSED      [ 25%]
+tests/test_store_scoring.py::test_fdroid_client_score PASSED             [ 33%]
+tests/test_store_scoring.py::test_score_determinism PASSED               [ 41%]
+tests/test_store_scoring.py::test_signature_verification_gate PASSED     [ 50%]
+tests/test_store_scoring.py::test_sign_with_raw_32byte_key PASSED        [ 58%]
+tests/test_store_scoring.py::test_unsigned_graceful_degradation PASSED   [ 66%]
+tests/test_store_scoring.py::test_server_store_endpoint PASSED           [ 75%]
+tests/test_store_scoring.py::test_v2_explainability_and_permission_tiers PASSED [ 83%]
+tests/test_store_scoring.py::test_signature_scanner_false_positive_immunity PASSED [ 91%]
+tests/test_store_scoring.py::test_blocklist_build_update_and_false_positive_guard PASSED [100%]
+
+============================== 12 passed in 0.79s ==============================

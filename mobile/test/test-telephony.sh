@@ -2,6 +2,7 @@
 # ==============================================================================
 # LibreDroid Phase 6 Automated Verification Test Suite
 # Mobile Cellular Voice, VoLTE/VoNR & SMS Stack
+# TEST_CLASS: MOCK
 # ==============================================================================
 
 set -euo pipefail

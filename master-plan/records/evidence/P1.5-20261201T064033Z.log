@@ -1,0 +1,5 @@
+=== P1.5 completion test — 2026-12-01T06:40:33Z ===
+STATUS: BLOCKED
+BLOCKER: scripts/telemetry-scan.sh is absent and CHARTER.md prohibits telemetry in policy; no published privacy policy with legal review exists.
+OWNER: operator
+Automated gates re-checked separately (make check rc=0; plan-audit rc=0).

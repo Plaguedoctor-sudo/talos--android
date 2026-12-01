@@ -2,6 +2,7 @@
 # ==============================================================================
 # LibreDroid Phase 8 Automated Verification Test Suite
 # Camera ISP Pipeline (libcamera) & Linux IIO Sensor Suite
+# TEST_CLASS: MOCK
 # ==============================================================================
 
 set -euo pipefail

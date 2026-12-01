@@ -1,0 +1,7 @@
+→ probing for a raw FDT (needs root)…
+→ no root — falling back to /proc/device-tree over toybox tar
+tar: Skipping to next header
+tar: Skipping to next header
+tar: A lone zero block at 2030
+tar: Exiting with failure status due to previous errors
+✗ both paths failed

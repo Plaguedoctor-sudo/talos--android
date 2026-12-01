@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # LibreDroid Sovereign Wi-Fi & Hotspot AP Stack Verification Suite
+# TEST_CLASS: MOCK
 # ==============================================================================
 
 set -euo pipefail

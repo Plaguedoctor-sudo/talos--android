@@ -1,0 +1,16 @@
+=== P5.1 cross-toolchain — 20261201T065323Z ===
+--- pinned toolchain ---
+6c5478925062f999489196715f998d0bdab77b3f24b1d14474f0e72f71b3a2ea  scripts/cross-toolchain.manifest
+cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a  .deps/cross-root/usr/bin/aarch64-linux-gnu-gcc
+aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+--- make cross-hello ---
+rc=0
+aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+✔ cross-built hello: out/cross/hello-aarch64: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=8fc193f62d1f2cdac82d4fa4513cb71d472ccaf4, for GNU/Linux 3.7.0, not stripped
+out/cross/hello-aarch64: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=8fc193f62d1f2cdac82d4fa4513cb71d472ccaf4, for GNU/Linux 3.7.0, not stripped
+8701913ead90dbc11d5f3041389bd8086e32e28001fe63f5aa03f474c64f61fd  out/cross/hello-aarch64
+--- on-device run (OP5DA6L1, arm64-v8a) ---
+aarch64-hello
+device rc=0
+--- make check ---
+make check rc=0

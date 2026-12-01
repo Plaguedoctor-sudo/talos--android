@@ -112,7 +112,7 @@ We recognize and reward security researchers who help protect TALOS users. Rewar
 - **store/keys/fdroid-signing.pub:** overwritten with the new key's public half in the repository's expected format (64 lowercase hex chars + newline, 65 bytes total).
 - **Revoked material:** the previous `store/keys/fdroid-signing.pub` decoded to `d990d9b364f780f4350030968fde559414f0b275e353eb47ebb794fc672ee391`, which was the public half of the leaked private key. Any artifact that verifies only against that fingerprint is invalid, regardless of whether the historical `.pub` file would verify it.
 - **Private key location:** offline / air-gapped workstation, outside the repository. Not committed. Not backed up by this project.
-- **Remaining status:** Both branch protection (this commit) and signed attestation (`54f18db`) are now complete; the only remaining operator items are those listed in the `audit/RFP.md` and `attestation/rats-verifier/` provisioning TODOs.
+- **Remaining status:** Branch protection and the signed, pinned hermetic-build attestation (`6256184`) are complete. Remaining operator items span `audit/RFP.md` (auditor selection and funding), `attestation/rats-verifier/` (EK/AK provisioning), `hardware/matrix.yaml` and `HARDWARE.md` (firmware provenance), `mobile/telephony/` (carrier-certified verification), this file (PGP fingerprint and bug-bounty funding), and `docs/TASK9-SCOPE.md` gate `C.0` (second write-access reviewer and production signing ceremony).
 
 ### Branch protection enabled
 

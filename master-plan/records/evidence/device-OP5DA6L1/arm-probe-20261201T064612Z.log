@@ -1,0 +1,41 @@
+═══════════════════════════════════════════════════════════════
+ LibreDroid ARM porting probe
+═══════════════════════════════════════════════════════════════
+
+── identity ──────────────────────────────────────────────────
+  OnePlus OPD2304  (codename: OP5DA6L1)
+  SoC: MT6789
+  Android: 14 (SDK 34)
+  Root available: no
+
+── scoring ───────────────────────────────────────────────────
+  ✗ SoC family (MediaTek) = MT6789  ← hard mode
+  ✓ Kernel line = 5.10.246-android12-9-o-g91bb76791cb7
+  ✓ /proc/config.gz readable = yes
+  ✗ live DTB at /sys/firmware/fdt = 
+  ✓ A/B slot scheme = _a
+  ✓ dynamic partitions (super) = yes
+  · partitions: boot_a boot_b boot_para bootloader1 bootloader2 ccu_a ccu_b cdt_engineering_a cdt_engineering_b connsys_bt_a connsys_bt_b connsys_wifi_a connsys_wifi_b dpm_a dpm_b dram_para dtbo_a
+
+── hardware surface ──────────────────────────────────────────
+  GPU renderer: ARM, Mali-G57 MC2, OpenGL ES 3.2 v1.r32p1-01eac0.394145956bc7cd8e697b330aba11e3d3
+  ✗ GPU has a mainline driver path = ARM, Mali-G57 MC2, OpenGL ES 3.2 v1.r32p1-01eac0.394145956bc
+  panel hint: name=MTKDEV, manufacturerPnpId=MTK, productId=35638, modelYear=null, manufacture
+
+── modem / audio / camera ────────────────────────────────────
+  modem:   [M_V3_P10]
+  audio:  
+  camera: 
+
+── is a port already done? ───────────────────────────────────
+  · set PMAPORTS=/path/to/pmaports to check
+
+═══════════════════════════════════════════════════════════════
+ FEASIBILITY: 5/11  (45%)
+═══════════════════════════════════════════════════════════════
+ → doable. Expect 1–3 months of kernel/DTS work.
+
+next: if /sys/firmware/fdt exists, pull it and decompile:
+  adb shell su -c 'cat /sys/firmware/fdt' > devicetree.dtb
+  dtc -I dtb -O dts devicetree.dtb > devicetree.dts
+  # that .dts is your starting point for a mainline port

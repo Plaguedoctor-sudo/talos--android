@@ -1,0 +1,5 @@
+=== P1.2 completion test — 2026-12-01T06:40:33Z ===
+STATUS: BLOCKED
+BLOCKER: GOVERNANCE.md/CHARTER.md contain anti-monopoly clauses but there are no signed bylaws or lawyer review. Requires external legal action.
+OWNER: operator
+Automated gates re-checked separately (make check rc=0; plan-audit rc=0).

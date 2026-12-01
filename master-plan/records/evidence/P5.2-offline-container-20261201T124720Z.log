@@ -1,0 +1,45 @@
+=== P5.2 hermetic offline container build ===
+BASE_PIN=debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+BUILD_FLAGS=--network=none
+--- build 1 ---
+STEP 1/6: FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+STEP 2/6: ENV DEBIAN_FRONTEND=noninteractive     TZ=UTC     LC_ALL=C     LANG=C
+--> Using cache ec4348afa00e74057c4bb8d4e932ac149b82c36e61a7f3ef8942867abb64bc30
+--> ec4348afa00e
+STEP 3/6: RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     gcc     make     python3     nodejs     npm     e2fsprogs     git     tar     xz-utils     diffutils     ca-certificates     && git config --system --add safe.directory /workspace     && rm -rf /var/lib/apt/lists/*
+--> Using cache 81e38f4a892b10cbedeb753215c4660a264e36dbf4d7b77ffe64599d54c352f3
+--> 81e38f4a892b
+STEP 4/6: WORKDIR /workspace
+--> Using cache 7ca622e265f38928ab704832949e862961a63fd1d765ba561c3045455c46b124
+--> 7ca622e265f3
+STEP 5/6: COPY . /workspace
+--> 7e2f7b3c5dd5
+STEP 6/6: ENTRYPOINT ["/bin/bash", "-c", "make reproducible && python3 repro/verify-attestation.py repro/attestation-$(git rev-parse HEAD).json out/a"]
+COMMIT talos-repro-offline-test
+--> 0cd2f08b6e8d
+Successfully tagged localhost/talos-repro-offline-test:latest
+0cd2f08b6e8dc2a8fa75c0d839c1e1c7f8a0a9d04acedbe658770c386a55567b
+--- build 2 ---
+STEP 1/6: FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+STEP 2/6: ENV DEBIAN_FRONTEND=noninteractive     TZ=UTC     LC_ALL=C     LANG=C
+--> Using cache ec4348afa00e74057c4bb8d4e932ac149b82c36e61a7f3ef8942867abb64bc30
+--> ec4348afa00e
+STEP 3/6: RUN apt-get update && apt-get install -y --no-install-recommends     build-essential     gcc     make     python3     nodejs     npm     e2fsprogs     git     tar     xz-utils     diffutils     ca-certificates     && git config --system --add safe.directory /workspace     && rm -rf /var/lib/apt/lists/*
+--> Using cache 81e38f4a892b10cbedeb753215c4660a264e36dbf4d7b77ffe64599d54c352f3
+--> 81e38f4a892b
+STEP 4/6: WORKDIR /workspace
+--> Using cache 7ca622e265f38928ab704832949e862961a63fd1d765ba561c3045455c46b124
+--> 7ca622e265f3
+STEP 5/6: COPY . /workspace
+--> Using cache 7e2f7b3c5dd5a5bd45c5b9c9998373e8e50a112a3654b93e0ae2aef2dc67fe03
+--> 7e2f7b3c5dd5
+STEP 6/6: ENTRYPOINT ["/bin/bash", "-c", "make reproducible && python3 repro/verify-attestation.py repro/attestation-$(git rev-parse HEAD).json out/a"]
+--> Using cache 0cd2f08b6e8dc2a8fa75c0d839c1e1c7f8a0a9d04acedbe658770c386a55567b
+COMMIT talos-repro-offline-test2
+--> 0cd2f08b6e8d
+Successfully tagged localhost/talos-repro-offline-test2:latest
+Successfully tagged localhost/talos-repro-offline-test:latest
+0cd2f08b6e8dc2a8fa75c0d839c1e1c7f8a0a9d04acedbe658770c386a55567b
+--- digests ---
+talos-repro-offline-test 0cd2f08b6e8dc2a8fa75c0d839c1e1c7f8a0a9d04acedbe658770c386a55567b
+talos-repro-offline-test2 0cd2f08b6e8dc2a8fa75c0d839c1e1c7f8a0a9d04acedbe658770c386a55567b

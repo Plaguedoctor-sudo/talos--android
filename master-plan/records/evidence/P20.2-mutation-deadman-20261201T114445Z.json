@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-01T11:44:45Z",
+  "scope": "argus/deadman.py (1 of 7 audit-scope files)",
+  "mutmut_stats": {
+    "killed": 122,
+    "survived": 167,
+    "total": 301,
+    "no_tests": 12,
+    "skipped": 0,
+    "suspicious": 0,
+    "timeout": 0,
+    "check_was_interrupted_by_user": 0,
+    "segfault": 0
+  },
+  "pytest_passing": "109/109 (after IEEE-754 boundary fix in argus/deadman.py)",
+  "coverage_audit_floor": ">=70% passed across all 7 audit-scope argus files (85%-100%)"
+}

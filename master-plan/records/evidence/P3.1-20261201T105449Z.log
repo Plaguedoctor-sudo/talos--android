@@ -1,0 +1,99 @@
+=== P3.1 completion test — 20261201T105449Z ===
+--- scripts/adr-check.py ---
+All ADRs have required metadata (Owner, Status, Date).
+--- ADR metadata summary ---
+docs/adr/0000-template.md:| ADR ID | `0000` |
+docs/adr/0000-template.md:| Title | `<short descriptive title>` |
+docs/adr/0000-template.md:| Owner | `<name/handle>` |
+docs/adr/0000-template.md:| Status | `PROPOSED / ACCEPTED / DEPRECATED / SUPERSEDED` |
+docs/adr/0001-product-architecture.md:| ADR ID | `0001` |
+docs/adr/0001-product-architecture.md:| Title | Product Architecture: Native GNU/Linux OS with Isolated Android Container |
+docs/adr/0001-product-architecture.md:| Owner | Project Operator / TALOS Core Team |
+docs/adr/0001-product-architecture.md:| Status | `ACCEPTED` |
+docs/adr/0001-product-architecture.md:| Date | `2026-12-01` |
+docs/adr/0002-base-distribution.md:| ADR ID | `0002` |
+docs/adr/0002-base-distribution.md:| Title | Base Distribution: Droidian / Debian ARM64 (postmarketOS / Alpine Secondary) |
+docs/adr/0002-base-distribution.md:| Owner | Project Operator / TALOS Ports WG |
+docs/adr/0002-base-distribution.md:| Status | `PROPOSED` |
+docs/adr/0002-base-distribution.md:| Date | `2026-12-01` |
+docs/adr/0003-init-system.md:| ADR ID | `0003` |
+docs/adr/0003-init-system.md:| Title | Init and Service Manager: systemd Primary |
+docs/adr/0003-init-system.md:| Owner | Project Operator / TALOS Core Team |
+docs/adr/0003-init-system.md:| Status | `PROPOSED` |
+docs/adr/0003-init-system.md:| Date | `2026-12-01` |
+docs/adr/0004-ui-compositor.md:| ADR ID | `0004` |
+docs/adr/0004-ui-compositor.md:| Title | UI and Compositor Stack: Phosh (wlroots/Wayland) |
+docs/adr/0004-ui-compositor.md:| Owner | Project Operator / TALOS UI/UX Team |
+docs/adr/0004-ui-compositor.md:| Status | `PROPOSED` |
+docs/adr/0004-ui-compositor.md:| Date | `2026-12-01` |
+docs/adr/0005-android-app-strategy.md:| ADR ID | `0005` |
+docs/adr/0005-android-app-strategy.md:| Title | Android App Strategy: Hardened Waydroid Container Without Integrity Spoofing |
+docs/adr/0005-android-app-strategy.md:| Owner | Project Operator / TALOS Compatibility WG |
+docs/adr/0005-android-app-strategy.md:| Status | `PROPOSED` |
+docs/adr/0005-android-app-strategy.md:| Date | `2026-12-01` |
+docs/adr/0006-security-model.md:| ADR ID | `0006` |
+docs/adr/0006-security-model.md:| Title | Security Model: AppArmor, seccomp-bpf, Flatpak Portals, and Deny-by-Default nftables |
+docs/adr/0006-security-model.md:| Owner | Project Operator / TALOS Security Council |
+docs/adr/0006-security-model.md:| Status | `PROPOSED` |
+docs/adr/0006-security-model.md:| Date | `2026-12-01` |
+docs/adr/0007-update-model.md:| ADR ID | `0007` |
+docs/adr/0007-update-model.md:| Title | Update Model: A/B Partition Slots with Signed Delta Metadata and Bootcount Rollback |
+docs/adr/0007-update-model.md:| Owner | Project Operator / TALOS Release Team |
+docs/adr/0007-update-model.md:| Status | `PROPOSED` |
+docs/adr/0007-update-model.md:| Date | `2026-12-01` |
+docs/adr/0008-attestation.md:| ADR ID | `0008` |
+docs/adr/0008-attestation.md:| Title | Attestation: IETF RATS (RFC 9334) and EAT (RFC 9711) Hybrid Hardware/Honest Fallback |
+docs/adr/0008-attestation.md:| Owner | Project Operator / ARGUS Core WG |
+docs/adr/0008-attestation.md:| Status | `PROPOSED` |
+docs/adr/0008-attestation.md:| Date | `2026-12-01` |
+docs/adr/0009-telephony-stack.md:| ADR ID | `0009` |
+docs/adr/0009-telephony-stack.md:| Title | Telephony Stack: ModemManager (+ Halium RIL Bridge on Treble BSPs) |
+docs/adr/0009-telephony-stack.md:| Owner | Project Operator / TALOS Core Team |
+docs/adr/0009-telephony-stack.md:| Status | `PROPOSED` |
+docs/adr/0009-telephony-stack.md:| Date | `2026-12-01` |
+docs/adr/0010-app-distribution.md:| ADR ID | `0010` |
+docs/adr/0010-app-distribution.md:| Title | App Distribution: Sovereign F-Droid Mirror + Privacy Scorer v2 |
+docs/adr/0010-app-distribution.md:| Owner | Project Operator / TALOS Store Team |
+docs/adr/0010-app-distribution.md:| Status | `PROPOSED` |
+docs/adr/0010-app-distribution.md:| Date | `2026-12-01` |
+docs/adr/0011-reference-devices.md:| ADR ID | `0011` |
+docs/adr/0011-reference-devices.md:| Title | Reference Devices: OnePlus OPD2304 (Treble/Halium) + Mainline Tier B Candidate |
+docs/adr/0011-reference-devices.md:| Owner | Project Operator / TALOS Hardware WG |
+docs/adr/0011-reference-devices.md:| Status | `PROPOSED` |
+docs/adr/0011-reference-devices.md:| Date | `2026-12-01` |
+docs/adr/0012-legal-form.md:| ADR ID | `0012` |
+docs/adr/0012-legal-form.md:| Title | Legal Form: Fiscal Host First, Transitioning to Independent Non-Profit Foundation |
+docs/adr/0012-legal-form.md:| Owner | Project Operator |
+docs/adr/0012-legal-form.md:| Status | `PROPOSED` |
+docs/adr/0012-legal-form.md:| Date | `2026-12-01` |
+docs/adr/0013-target-market.md:| ADR ID | `0013` |
+docs/adr/0013-target-market.md:| Title | Target Market: Staged Data-Only Developer Release Before Regulated Cellular Distribution |
+docs/adr/0013-target-market.md:| Owner | Project Operator |
+docs/adr/0013-target-market.md:| Status | `PROPOSED` |
+docs/adr/0013-target-market.md:| Date | `2026-12-01` |
+docs/adr/0014-blob-tolerance.md:| ADR ID | `0014` |
+docs/adr/0014-blob-tolerance.md:| Title | Blob Tolerance: Tier B/C with Full Provenance Inventory (Zero Tier A Marketing Claims) |
+docs/adr/0014-blob-tolerance.md:| Owner | Project Operator / TALOS Hardware WG |
+docs/adr/0014-blob-tolerance.md:| Status | `ACCEPTED` |
+docs/adr/0014-blob-tolerance.md:| Date | `2026-12-01` |
+docs/adr/0015-product-name.md:| ADR ID | `0015` |
+docs/adr/0015-product-name.md:| Title | Product Name: TALOS / LibreMobile OS (Subject to Trademark Clearance) |
+docs/adr/0015-product-name.md:| Owner | Project Operator |
+docs/adr/0015-product-name.md:| Status | `PROPOSED` |
+docs/adr/0015-product-name.md:| Date | `2026-12-01` |
+--- make reuse-lint ---
+python3 scripts/reuse-lint.py
+========================================================================
+       TALOS / LibreMobile OS — REUSE & SPDX Compliance Linter          
+========================================================================
+✔ REUSE manifest verified: REUSE.toml
+✔ Required license texts verified in LICENSES/ (2 licenses)
+------------------------------------------------------------------------
+Scanned Files:              761
+Files with Inline SPDX:     156
+Files with REUSE Coverage:  761
+------------------------------------------------------------------------
+✔ REUSE LINT PASSED: 100% of files have valid licensing attribution.
+========================================================================
+--- scripts/check_claims.py ---
+All claims are qualified.

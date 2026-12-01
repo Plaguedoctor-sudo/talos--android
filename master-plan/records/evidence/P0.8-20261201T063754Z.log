@@ -1,0 +1,12 @@
+=== P0.8 completion test — 20261201T063754Z ===
+--- template ---
+0000-template.md present
+--- decision log ---
+15
+--- adr-check ---
+All ADRs have required metadata (Owner, Status, Date).
+rc=0
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 227 warning(s).

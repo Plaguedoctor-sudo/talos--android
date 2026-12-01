@@ -1,0 +1,21 @@
+=== P0.7 completion test — 20261201T063731Z ===
+--- audit document structure ---
+6980cb5ff220ba435e71e1ec26151e46c67f2573: linked
+sha256: MISSING
+make check: linked
+check_claims.py: linked
+check-arch.sh: linked
+--- reproduction: commit ---
+6980cb5 docs(scope): mark Candidate C sub-items C.1–C.3 complete; C.0 sole gate
+--- reproduction: arch gate ---
+ARCH GATE: no x86-64 ELFs in target artifacts. All clear.
+arch rc=0
+--- reproduction: make check ---
+make check rc=0
+--- reproduction: claim audit ---
+All claims are qualified.
+rc=0
+--- reproduction: quarantine ---
+7
+--- plan-audit ---
+OK: 0 errors, 228 warning(s).

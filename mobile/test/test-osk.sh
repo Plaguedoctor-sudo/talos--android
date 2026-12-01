@@ -2,6 +2,7 @@
 # ==============================================================================
 # LibreDroid Phase 10 Automated Verification Test Suite
 # Native Wayland Layer-Shell Virtual Keyboard (zwlr_layer_shell_v1 & text-input-v3)
+# TEST_CLASS: MOCK
 # ==============================================================================
 
 set -euo pipefail

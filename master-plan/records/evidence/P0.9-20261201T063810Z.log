@@ -1,0 +1,7 @@
+=== P0.9 completion test — 20261201T063810Z ===
+risks with owner/trigger/impact/mitigation: 20
+kill criteria section: 2
+--- plan-audit ---
+OK: 0 errors, 226 warning(s).
+--- make check ---
+make check rc=0

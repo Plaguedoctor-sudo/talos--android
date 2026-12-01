@@ -1,0 +1,32 @@
+=== P0.6 completion test — 20261201T063706Z ===
+--- Wi-Fi suite (mock daemon restored from quarantine for this run) ---
+=== Running Phase 14 Sovereign Wi-Fi & Hotspot Verification Suite ===
+[TEST] lrd-wifid daemon binary exists and executable ... PASS
+[TEST] lrd-wifi controller CLI exists and executable ... PASS
+[TEST] lrd-wifi.service systemd unit exists ... PASS
+[TEST] Wi-Fi & Hotspot package manifest entries (hostapd, dnsmasq, wpa_supplicant, iw) ... PASS
+[TEST] Egress firewall nftables rules for hotspot isolation & tethering ... PASS
+[*] Spawning lrd-wifid test instance...
+[TEST] Wi-Fi station telemetry & interface state (wlan0, IP, privacy mode) ... PASS
+[TEST] Wi-Fi station MAC address rotation & anti-tracking privacy shield ... PASS
+[TEST] Wi-Fi AP scanning across 2.4GHz & 5GHz bands (WPA3-SAE / WPA2) ... PASS
+[TEST] Wi-Fi station connect/disconnect association lifecycle ... PASS
+[TEST] Sovereign Mobile Wi-Fi Hotspot activation (5GHz, 192.168.43.1 gateway) ... PASS
+[TEST] Hotspot tethering DHCP leasing & client station isolation telemetry ... PASS
+[TEST] Mobile Hotspot teardown and interface de-provisioning ... PASS
+==========================================================
+Phase 14 Test Results: 12 passed, 0 failed.
+==========================================================
+suite rc=0 (3 consecutive runs: 12/12)
+--- known-failure registry active entries ---
+entries: 0
+resolution status: fixed
+--- check-arch (host binaries re-quarantined) ---
+ARCH GATE: no x86-64 ELFs in target artifacts. All clear.
+arch rc=0
+--- make check ---
+make check rc=0
+✔ ALL SOVEREIGN MOBILE OS SUBSYSTEMS & TRUST GATES VERIFIED SUCCESSFULLY.
+========================================================================
+--- plan-audit ---
+OK: 0 errors, 229 warning(s).

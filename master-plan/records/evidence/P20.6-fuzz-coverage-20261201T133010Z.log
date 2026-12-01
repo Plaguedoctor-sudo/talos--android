@@ -1,0 +1,25 @@
+=== P20.6 coverage-guided fuzz campaign (partial: 60s/target) ===
+TOOL: clang 18.1.3 libFuzzer + ASan + UBSan (scripts/fuzz-coverage-report.sh)
+=== fuzz_telephony_ril (clang libFuzzer, 60s) ===
+#7439087	DONE   cov: 98 ft: 472 corp: 179/24Kb lim: 4096 exec/s: 121952 rss: 477Mb
+stat::number_of_executed_units: 7439087
+=== fuzz_nft_policy (clang libFuzzer, 60s) ===
+#3825632	DONE   cov: 84 ft: 620 corp: 262/105Kb lim: 4096 exec/s: 62715 rss: 479Mb
+stat::number_of_executed_units: 3825632
+=== fuzz_argf2 (clang libFuzzer, 60s) ===
+#34085578	DONE   cov: 27 ft: 93 corp: 27/4157b lim: 4096 exec/s: 558779 rss: 451Mb
+stat::number_of_executed_units: 34085578
+=== fuzz_pif_json (clang libFuzzer, 60s) ===
+#3151126	DONE   cov: 185 ft: 1225 corp: 234/45Kb lim: 4096 exec/s: 51657 rss: 467Mb
+stat::number_of_executed_units: 3151126
+=== fuzz_battery_sysfs (clang libFuzzer, 60s) ===
+#2547045	DONE   cov: 58 ft: 379 corp: 143/42Kb lim: 4096 exec/s: 41754 rss: 420Mb
+stat::number_of_executed_units: 2547045
+FUZZ_COVERAGE_CAMPAIGN_PASS (partial: 60s per target, not 24h)
+--- non-coverage-guided smoke (60s/target, GCC ASAN/UBSAN) ---
+✔ PASSED: fuzz_telephony_ril ran 60s with 0 crashes.
+✔ PASSED: fuzz_nft_policy ran 60s with 0 crashes.
+✔ PASSED: fuzz_argf2 ran 60s with 0 crashes.
+✔ PASSED: fuzz_pif_json ran 60s with 0 crashes.
+✔ PASSED: fuzz_battery_sysfs ran 60s with 0 crashes.
+✔ ALL 5 FUZZING HARNESSES PASSED SMOKE TESTING (0 CRASHES).

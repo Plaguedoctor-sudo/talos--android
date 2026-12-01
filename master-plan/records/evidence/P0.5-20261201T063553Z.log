@@ -1,0 +1,24 @@
+=== P0.5 completion test — 20261201T063553Z ===
+--- demo image injected into target dir ---
+check-boot.sh:
+BOOT GATE: /home/alpha/android/mobile/release/probe-demo.img — UNBOOTABLE (missing: serial.log screenshot.png boot-artifact.json)
+BOOT GATE: release blocked — 1 image(s) lack boot evidence.
+check-boot rc=1 (expected 1)
+make release with unbootable image:
+BOOT GATE: /home/alpha/android/mobile/release/probe-demo.img — UNBOOTABLE (missing: serial.log screenshot.png boot-artifact.json)
+BOOT GATE: release blocked — 1 image(s) lack boot evidence.
+BOOT GATE: bootability checks failed. Release blocked.
+make: *** [Makefile:60: release] Error 1
+make release rc=2 (expected non-zero)
+--- clean tree ---
+BOOT GATE: no bootable images in target directories. Release blocked.
+check-boot rc=0
+make release with no artifact:
+BOOT GATE: no bootable images in target directories. Release blocked.
+BOOT GATE: No bootable artifact in mobile/release/. Release blocked.
+make: *** [Makefile:61: release] Error 1
+make release rc=2 (expected non-zero)
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 230 warning(s).

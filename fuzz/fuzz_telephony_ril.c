@@ -109,6 +109,7 @@ static int parse_sms_pdu(const uint8_t *pdu, size_t size) {
 
     // 6. TP-UDL (User Data Length)
     uint8_t udl = pdu[offset++];
+    (void)udl;
     if (offset > size) return 0;
 
     size_t remaining_ud = size - offset;

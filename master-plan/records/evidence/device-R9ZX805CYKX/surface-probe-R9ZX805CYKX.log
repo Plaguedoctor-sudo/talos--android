@@ -1,0 +1,323 @@
+=== UNAME ===
+Linux localhost 5.15.180-android13-8-31192385-abM145FXXSDDZH1 #1 SMP PREEMPT Mon Aug 17 13:25:47 UTC 2026 aarch64 Toybox
+=== ENFORCE ===
+Enforcing
+=== CMDLINE ===
+=== PROPS ===
+[dev.mnt.blk.product]: [sda29]
+[dev.mnt.blk.vendor.firmware-modem]: [sda24]
+[dev.mnt.dev.product]: [dm-9]
+[dev.mnt.dev.vendor.firmware-modem]: [sda24]
+[dev.mnt.rootdisk.product]: [sda]
+[dev.mnt.rootdisk.vendor.firmware-modem]: [sda]
+[gsm.version.baseband]: [M145FXXSDDZH1,M145FXXSDDZH1]
+[gsm.version.ril-impl]: [Samsung RIL v5.0]
+[init.svc.aconfigd-platform-init]: [stopped]
+[init.svc.ril-daemon]: [running]
+[init.svc.vendor-samsung-hardware-media-converter-hal-1-0]: [running]
+[partition.product.verified]: [2]
+[partition.product.verified.check_at_most_once]: [1]
+[partition.product.verified.hash_alg]: [sha256]
+[partition.product.verified.root_digest]: [220618215a529d73bdebee7a15e0f2bfcbad088c13f934d61c3d64be8b02532e]
+[persist.device_config.aconfig_flags.connectivity.ip_reachability_ignore_never_reachable_neighbor_version]: [350820280]
+[persist.device_config.aconfig_flags.connectivity.ip_reachability_mcast_resolicit_version]: [0]
+[persist.radio.allow_mock_modem]: [false]
+[persist.radio.latest-modeltype]: [1,1]
+[persist.ril.config.defaultmsgapp]: [AM]
+[persist.ril.cp_feature_hash]: [1760785078718959056]
+[persist.ril.interfaceconf.failed]: [2]
+[persist.ril.matched_code]: [INS,INS]
+[persist.ril.sales_network_code]: [INSINSINS]
+[persist.ril.supportNrModefromCp]: [-1]
+[persist.rild.nitz_long_ons_0]: []
+[persist.rild.nitz_long_ons_1]: []
+[persist.rild.nitz_long_ons_2]: []
+[persist.rild.nitz_long_ons_3]: []
+[persist.rild.nitz_plmn]: []
+[persist.rild.nitz_short_ons_0]: []
+[persist.rild.nitz_short_ons_1]: []
+[persist.rild.nitz_short_ons_2]: []
+[persist.rild.nitz_short_ons_3]: []
+[ril.5g_rf]: [0]
+[ril.BootCompletedIntent]: [OK]
+[ril.CompleteMsg]: [OK]
+[ril.ICC_TYPE0]: [2]
+[ril.ICC_TYPE1]: [0]
+[ril.RildInit]: [1,1]
+[ril.approved_codever]: [none]
+[ril.approved_cscver]: [none]
+[ril.approved_modemver]: [none]
+[ril.attach.apn0]: [www]
+[ril.bip_dns_in_progress]: [1,1]
+[ril.carrierRoamingNtnMode]: [false]
+[ril.carrier_changed.state]: [CARRIER_LOADED,ABSENT]
+[ril.cidManager.initiated]: [0]
+[ril.cold_sim]: [0]
+[ril.cpreset]: [0]
+[ril.cs_svc]: [1]
+[ril.currentplmn]: [unknown,unknown]
+[ril.data.intfprefix]: [rmnet_data]
+[ril.data_connection]: [0]
+[ril.dds.call.ongoing0]: [0]
+[ril.dds.call.ongoing1]: [0]
+[ril.dds.data.slotid]: [0]
+[ril.dds.datacross.slotid]: [-1]
+[ril.deviceOffRes]: [0]
+[ril.device_provisioned]: [1]
+[ril.enabled_5g_rf]: [0]
+[ril.enabled_5g_rf_per_subs]: [0,0]
+[ril.epdg.currenMno]: [Vodafone_IN]
+[ril.ff03.supported]: [0,0]
+[ril.halservice.registered.slot1]: [true]
+[ril.halservice.registered.slot2]: [true]
+[ril.hasSimAbsent]: [,1]
+[ril.hasisim]: [0,0]
+[ril.hw_ver]: [REV1.0]
+[ril.ims.ltevoicesupport]: [1,0]
+[ril.initPB]: [1]
+[ril.initPB2]: [0]
+[ril.isIccChanged]: [0]
+[ril.lte.voice.status]: [0]
+[ril.ltenetworktype]: [FDD]
+[ril.matchedcsc]: [INS]
+[ril.max_interface0]: [5]
+[ril.max_interface1]: [5]
+[ril.model_id]: [35943530]
+[ril.modem.board]: [SM6225]
+[ril.official_cscver]: [M145FODMDDZH1]
+[ril.phone.connected.slot1]: [true]
+[ril.phone.connected.slot2]: [false]
+[ril.pin_mode0]: [0]
+[ril.pnd_rps_iface]: [rmnet_ipa0]
+[ril.pnd_rps_mask]: [2]
+[ril.product_code]: [SM-M145FZBDINS]
+[ril.profileClass]: [-1,-1]
+[ril.qc.codename]: [msmsteppe]
+[ril.qc.kfc_mode]: [4]
+[ril.radiostate]: [10]
+[ril.rejectForDiagnostics]: [0,0]
+[ril.reject_enabled]: [1]
+[ril.rejectedPlmn]: [,]
+[ril.removableEsim1]: [0]
+[ril.removableEsim2]: [0]
+[ril.rfcal_date]: [2024.08.11]
+[ril.rildreset_state]: [0]
+[ril.set_pnd_rps]: [true]
+[ril.set_vnd_rps]: [true]
+[ril.signal.param]: [255;255;12,255;255;255]
+[ril.sim.acc]: [8]
+[ril.sim.ef_rat_mode1]: []
+[ril.sim.lastSubCmdId]: [25]
+[ril.sim.mobility]: [false,false]
+[ril.sim.opl0]: [-1]
+[ril.sim.opl1]: [-1]
+[ril.sim.opl5g0]: [-1]
+[ril.sim.opl5g1]: [-1]
+[ril.simillegal]: []
+[ril.simillegal2]: []
+[ril.simoperator]: [ETC,]
+[ril.simslottype1]: [0]
+[ril.simslottype2]: [0]
+[ril.skt.network_regist]: [Status0;Idle0;CS0;PS0,Status0;Idle0;CS0;PS0]
+[ril.sms_preference]: [2/0,2/0]
+[ril.subscription.types]: [NV,RUIM]
+[ril.support.incrementalscan]: [1]
+[ril.support.newEpdgQmi]: [0,0]
+[ril.sw_ver]: [M145FXXSDDZH1]
+[ril.twwan911Timer]: [0]
+[ril.usimAuth.status]: [OK]
+[ril.vnd_rps_mask]: [c]
+[ril.volte.911call]: [0,0]
+[rild.libpath]: [/vendor/lib64/libril-qc-hal-qmi.so]
+[ro.baseband]: [msm]
+[ro.board.api_level]: [33]
+[ro.board.first_api_level]: [33]
+[ro.board.platform]: [bengal]
+[ro.boot.baseband]: [msm]
+[ro.boot.dynamic_partitions]: [true]
+[ro.boot.em.model]: [SM-M145F]
+[ro.boot.flash.locked]: [1]
+[ro.boot.hardware]: [qcom]
+[ro.boot.hardware.sku]: [unknown]
+[ro.boot.product.hardware.sku]: [unknown]
+[ro.boot.vbmeta.avb_version]: [1.2]
+[ro.boot.vbmeta.device]: [PARTUUID=4b7a15d6-322c-42ac-8110-88b7da0c5d77]
+[ro.boot.vbmeta.device_state]: [locked]
+[ro.boot.vbmeta.digest]: [6d0a337f0ea3b2c6ca175b0c72c8e4de7bad9b1c9e7af660cf365e9e0dd492e0]
+[ro.boot.vbmeta.hash_alg]: [sha256]
+[ro.boot.vbmeta.size]: [15616]
+[ro.boot.verifiedbootstate]: [green]
+[ro.bootimage.build.fingerprint]: [samsung/a05sddxx/a05s:13/TP1A.220624.014/M145FXXSDDZH1:user/release-keys]
+[ro.bootimage.build.version.release]: [13]
+[ro.bootimage.build.version.release_or_codename]: [13]
+[ro.build.fingerprint]: [samsung/a05sddins/a05s:15/AP3A.240905.015.A2/M145FXXSDDZH1:user/release-keys]
+[ro.build.product]: [qssi]
+[ro.build.version.release]: [15]
+[ro.build.version.release_or_codename]: [15]
+[ro.build.version.release_or_preview_display]: [15]
+[ro.hardware]: [qcom]
+[ro.hardware.egl]: [adreno]
+[ro.hardware.gatekeeper]: [mdfpp]
+[ro.hardware.keystore]: [mdfpp]
+[ro.hardware.keystore_desede]: [true]
+[ro.hardware.vulkan]: [adreno]
+[ro.odm.build.fingerprint]: [samsung/a05sddxx/a05s:13/TP1A.220624.014/M145FXXSDDZH1:user/release-keys]
+[ro.product.board]: [bengal]
+[ro.product.bootimage.brand]: [samsung]
+[ro.product.bootimage.device]: [a05s]
+[ro.product.bootimage.manufacturer]: [samsung]
+[ro.product.bootimage.model]: [SM-M145F]
+[ro.product.bootimage.name]: [a05sddxx]
+[ro.product.brand]: [samsung]
+[ro.product.build.date]: [Mon Aug 17 22:27:32 KST 2026]
+[ro.product.build.date.utc]: [1786973252]
+[ro.product.build.fingerprint]: [samsung/a05sddxx/qssi:15/AP3A.240905.015.A2/M145FXXSDDZH1:user/release-keys]
+[ro.product.build.id]: [AP3A.240905.015.A2]
+[ro.product.build.tags]: [release-keys]
+[ro.product.build.type]: [user]
+[ro.product.build.version.incremental]: [M145FXXSDDZH1]
+[ro.product.build.version.release]: [15]
+[ro.product.build.version.release_or_codename]: [15]
+[ro.product.build.version.sdk]: [35]
+[ro.product.cpu.abi]: [arm64-v8a]
+[ro.product.cpu.abilist]: [arm64-v8a,armeabi-v7a,armeabi]
+[ro.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.product.cpu.abilist64]: [arm64-v8a]
+[ro.product.cpu.pagesize.max]: [4096]
+[ro.product.device]: [a05s]
+[ro.product.device_for_attestation]: [a05s]
+[ro.product.first_api_level]: [33]
+[ro.product.locale]: [en-GB]
+[ro.product.manufacturer]: [samsung]
+[ro.product.model]: [SM-M145F]
+[ro.product.name]: [a05sddins]
+[ro.product.name_for_attestation]: [a05sddins]
+[ro.product.odm.brand]: [samsung]
+[ro.product.odm.device]: [a05s]
+[ro.product.odm.manufacturer]: [samsung]
+[ro.product.odm.model]: [SM-M145F]
+[ro.product.odm.name]: [a05sddxx]
+[ro.product.product.brand]: [samsung]
+[ro.product.product.device]: [qssi]
+[ro.product.product.manufacturer]: [samsung]
+[ro.product.product.model]: [SM-M145F]
+[ro.product.product.name]: [a05sddxx]
+[ro.product.system.brand]: [samsung]
+[ro.product.system.device]: [qssi]
+[ro.product.system.manufacturer]: [samsung]
+[ro.product.system.model]: [SM-M145F]
+[ro.product.system.name]: [a05sddxx]
+[ro.product.system_dlkm.brand]: [samsung]
+[ro.product.system_dlkm.device]: [a05s]
+[ro.product.system_dlkm.manufacturer]: [samsung]
+[ro.product.system_dlkm.model]: [SM-M145F]
+[ro.product.system_dlkm.name]: [a05sddxx]
+[ro.product.system_ext.brand]: [samsung]
+[ro.product.system_ext.device]: [qssi]
+[ro.product.system_ext.manufacturer]: [samsung]
+[ro.product.system_ext.model]: [SM-M145F]
+[ro.product.system_ext.name]: [a05sddxx]
+[ro.product.vendor.brand]: [samsung]
+[ro.product.vendor.device]: [a05s]
+[ro.product.vendor.manufacturer]: [samsung]
+[ro.product.vendor.model]: [SM-M145F]
+[ro.product.vendor.name]: [a05sddxx]
+[ro.product.vendor_dlkm.brand]: [samsung]
+[ro.product.vendor_dlkm.device]: [a05s]
+[ro.product.vendor_dlkm.manufacturer]: [samsung]
+[ro.product.vendor_dlkm.model]: [SM-M145F]
+[ro.product.vendor_dlkm.name]: [a05sddxx]
+[ro.product_ship]: [true]
+[ro.radio.noril]: [no]
+[ro.ril.def_network_after_check_tdscdma]: [9]
+[ro.ril.support_cdma]: [false]
+[ro.ril.svdo]: [false]
+[ro.ril.svlte1x]: [false]
+[ro.soc.model]: [SM6225]
+[ro.system.build.fingerprint]: [samsung/a05sddxx/qssi:15/AP3A.240905.015.A2/M145FXXSDDZH1:user/release-keys]
+[ro.system.build.version.release]: [15]
+[ro.system.build.version.release_or_codename]: [15]
+[ro.system.product.cpu.abilist]: [arm64-v8a,armeabi-v7a,armeabi]
+[ro.system.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.system.product.cpu.abilist64]: [arm64-v8a]
+[ro.system_dlkm.build.fingerprint]: [samsung/a05sddxx/a05s:13/TP1A.220624.014/M145FXXSDDZH1:user/release-keys]
+[ro.system_dlkm.build.version.release]: [13]
+[ro.system_dlkm.build.version.release_or_codename]: [13]
+[ro.system_ext.build.fingerprint]: [samsung/a05sddxx/qssi:15/AP3A.240905.015.A2/M145FXXSDDZH1:user/release-keys]
+[ro.system_ext.build.version.release]: [15]
+[ro.system_ext.build.version.release_or_codename]: [15]
+[ro.treble.enabled]: [true]
+[ro.vendor.build.fingerprint]: [samsung/a05sddxx/a05s:13/TP1A.220624.014/M145FXXSDDZH1:user/release-keys]
+[ro.vendor.build.version.release]: [13]
+[ro.vendor.build.version.release_or_codename]: [13]
+[ro.vendor.product.cpu.abilist]: [arm64-v8a,armeabi-v7a,armeabi]
+[ro.vendor.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.vendor.product.cpu.abilist64]: [arm64-v8a]
+[ro.vendor.ril.mbn_copy_completed]: [1]
+[ro.vendor_dlkm.build.fingerprint]: [samsung/a05sddxx/a05s:13/TP1A.220624.014/M145FXXSDDZH1:user/release-keys]
+[ro.vendor_dlkm.build.version.release]: [13]
+[ro.vendor_dlkm.build.version.release_or_codename]: [13]
+[ro.vndk.version]: [33]
+=== SURFACES ===
+ls: /dev/tpm*: No such file or directory
+ls: /dev/tee*: No such file or directory
+ls: /dev/binderfs: Permission denied
+lrwxrwxrwx 1 root root    20 1972-04-09 12:36 /dev/binder -> /dev/binderfs/binder
+lrwxrwxrwx 1 root root    22 1972-04-09 12:36 /dev/hwbinder -> /dev/binderfs/hwbinder
+-r--r--r-- 1 root root 41514 2026-12-01 17:23 /proc/config.gz
+
+/sys/class/net:
+total 0
+drwxr-xr-x   2 root root 0 2026-12-01 17:23 .
+drwxr-xr-x 121 root root 0 1970-01-01 05:30 ..
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 dummy0 -> ../../devices/virtual/net/dummy0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg0 -> ../../devices/virtual/net/epdg0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg1 -> ../../devices/virtual/net/epdg1
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg2 -> ../../devices/virtual/net/epdg2
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg3 -> ../../devices/virtual/net/epdg3
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg4 -> ../../devices/virtual/net/epdg4
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg5 -> ../../devices/virtual/net/epdg5
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg6 -> ../../devices/virtual/net/epdg6
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg7 -> ../../devices/virtual/net/epdg7
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg8 -> ../../devices/virtual/net/epdg8
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 epdg9 -> ../../devices/virtual/net/epdg9
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 erspan0 -> ../../devices/virtual/net/erspan0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 gre0 -> ../../devices/virtual/net/gre0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 gretap0 -> ../../devices/virtual/net/gretap0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 ifb0 -> ../../devices/virtual/net/ifb0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 ifb1 -> ../../devices/virtual/net/ifb1
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 ip6_vti0 -> ../../devices/virtual/net/ip6_vti0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 ip6gre0 -> ../../devices/virtual/net/ip6gre0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 ip6tnl0 -> ../../devices/virtual/net/ip6tnl0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 ip_vti0 -> ../../devices/virtual/net/ip_vti0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 lo -> ../../devices/virtual/net/lo
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 p2p0 -> ../../devices/platform/soc/c800000.qcom,icnss/net/p2p0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data0 -> ../../devices/virtual/net/rmnet_data0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data1 -> ../../devices/virtual/net/rmnet_data1
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data10 -> ../../devices/virtual/net/rmnet_data10
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data2 -> ../../devices/virtual/net/rmnet_data2
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data3 -> ../../devices/virtual/net/rmnet_data3
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data4 -> ../../devices/virtual/net/rmnet_data4
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data5 -> ../../devices/virtual/net/rmnet_data5
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data6 -> ../../devices/virtual/net/rmnet_data6
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data7 -> ../../devices/virtual/net/rmnet_data7
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data8 -> ../../devices/virtual/net/rmnet_data8
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_data9 -> ../../devices/virtual/net/rmnet_data9
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 rmnet_ipa0 -> ../../devices/virtual/net/rmnet_ipa0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 sit0 -> ../../devices/virtual/net/sit0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 swlan0 -> ../../devices/platform/soc/c800000.qcom,icnss/net/swlan0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 tunl0 -> ../../devices/virtual/net/tunl0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 wifi-aware0 -> ../../devices/platform/soc/c800000.qcom,icnss/net/wifi-aware0
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 wlan0 -> ../../devices/platform/soc/c800000.qcom,icnss/net/wlan0
+
+/sys/class/power_supply:
+total 0
+drwxr-xr-x   2 root root 0 2026-12-01 17:20 .
+drwxr-xr-x 121 root root 0 1970-01-01 05:30 ..
+lrwxrwxrwx   1 root root 0 2026-12-01 17ls: /sys/class/sensors: Permission denied
+:20 ac -> ../../devices/platform/soc/soc:qcom,nopmi-chg/power_supply/ac
+lrwxrwxrwx   1 root root 0 2026-12-01 17:20 battery -> ../../devices/platform/soc/soc:qcom,nopmi-chg/power_supply/battery
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 bbc -> ../../devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-2/2-006b/power_supply/bbc
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 bms -> ../../devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a88000.i2c/i2c-1/1-0071/power_supply/bms
+lrwxrwxrwx   1 root root 0 2026-12-01 17:23 charger_standalone -> ../../devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-2/2-006d/power_supply/charger_standalone
+lrwxrwxrwx   1 root root 0 2026-12-01 17:20 usb -> ../../devices/platform/soc/soc:qcom,nopmi-chg/power_supply/usb

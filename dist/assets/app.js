@@ -51,9 +51,9 @@
       const metaBar = document.getElementById('store-meta-bar');
       if (metaBar) {
         if (!isSigned) {
-          metaBar.innerHTML = '<span class="meta-pill" style="background:var(--danger, #dc2626); color:#fff;">⚠️ Unsigned Index</span><span class="meta-pill">Scorer v1.0.0</span>';
+          metaBar.innerHTML = '<span class="meta-pill" style="background:var(--danger, #dc2626); color:#fff;">⚠️ Unsigned Index</span><span class="meta-pill">Scorer v2.0.0</span>';
         } else {
-          metaBar.innerHTML = '<span class="meta-pill">Ed25519 Signed</span><span class="meta-pill">Scorer v1.0.0</span>';
+          metaBar.innerHTML = '<span class="meta-pill">Ed25519 Signed</span><span class="meta-pill">Scorer v2.0.0</span>';
         }
       }
 

@@ -19,11 +19,11 @@ This ledger documents successful third-party, independent bit-for-bit rebuilds o
 
 > **Status legend**
 >
-> - **UNSIGNED SELF-CHECK** — The project's own CI built the commit and verified the result against itself. This is a *consistency* check, not a trust signal. It proves the build is deterministic on that runner, nothing more. It does not prove that the published binaries match the source, because no signing key has yet attested to either.
+> - **UNSIGNED SELF-CHECK** — The project's own CI built the commit and verified the result against itself. This is a *consistency* check, not a trust signal. It proves the build is deterministic on that runner, nothing more. It does not prove that the published binaries match a signed release attestation, because no pinned signing key has attested to either.
 > - **SIGNED SELF-CHECK** — The project's CI verified a build against an attestation that was signed by the TALOS offline release root key. This is a meaningful signal that the running binaries match the source, but only if the signer is trusted.
 > - **INDEPENDENT VERIFICATION** — A party other than the project (different legal entity, different hardware, different operator) rebuilt from source and matched the signed attestation. This is the strongest signal and the only one that survives the question "what if the maintainers themselves are compromised?"
 >
-> As of the current commit, **there are zero SIGNED SELF-CHECKS and zero INDEPENDENT VERIFICATIONS**. The store signing key is UNPINNED (see `store/keys/fingerprint.txt`) and no release root key has been provisioned. No trust signal has yet been produced by this ledger.
+> As of the current commit, **there are two SIGNED SELF-CHECKS and zero INDEPENDENT VERIFICATIONS**. The store signing key is pinned in [`store/keys/fingerprint.txt`](../store/keys/fingerprint.txt) (`28482f20bfce30989494247c5532a8273daddc9a5871348a7b2f5ada54847742`), and both signed rows verify against [`store/keys/fdroid-signing.pub`](../store/keys/fdroid-signing.pub). These remain bootstrap trust signals only: production-grade signing custody (HSM or air-gapped ceremony with two witnesses) and a second write-access reviewer for peer review are still open under gate `C.0` in [`docs/TASK9-SCOPE.md`](../docs/TASK9-SCOPE.md). No independent trust signal has yet been produced by this ledger.
 
 ### Automated Ledger Update Mechanism
 When `repro-independent.yml` verifies a rebuild in CI against a published attestation record:

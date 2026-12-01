@@ -1,24 +1,26 @@
 ============================= test session starts ==============================
 platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
 rootdir: /home/alpha/android
+configfile: pyproject.toml
 plugins: cov-7.1.0, hypothesis-6.170.17
-collected 102 items
+collected 109 items
 
 tests/argx/test_tamper.py .....                                          [  4%]
 tests/e2e/test_multiboot.py ...                                          [  7%]
 tests/e2e/test_range.py ...                                              [ 10%]
 tests/e2e/test_roundtrip.py .                                            [ 11%]
-tests/producers/test_degraded.py ......                                  [ 17%]
-tests/producers/test_ledger.py ......                                    [ 23%]
-tests/producers/test_producers.py .......                                [ 30%]
-tests/tag/test_tags.py ..........                                        [ 40%]
-tests/test_argf2_properties.py ......                                    [ 46%]
-tests/test_audit_focus_coverage.py ...............                       [ 60%]
-tests/test_audit_vectors.py .....                                        [ 65%]
-tests/test_deadman_properties.py ...                                     [ 68%]
-tests/test_duress_properties.py ....                                     [ 72%]
-tests/test_rats_verifier.py .......                                      [ 79%]
-tests/test_store_scoring.py ........                                     [ 87%]
+tests/producers/test_degraded.py ......                                  [ 16%]
+tests/producers/test_ledger.py ......                                    [ 22%]
+tests/producers/test_producers.py .......                                [ 28%]
+tests/tag/test_tags.py ..........                                        [ 37%]
+tests/test_argf2_properties.py ......                                    [ 43%]
+tests/test_audit_focus_coverage.py ...............                       [ 56%]
+tests/test_audit_vectors.py .....                                        [ 61%]
+tests/test_deadman_properties.py ...                                     [ 64%]
+tests/test_duress_properties.py ....                                     [ 67%]
+tests/test_key_guard_negative.py ...                                     [ 70%]
+tests/test_rats_verifier.py .......                                      [ 77%]
+tests/test_store_scoring.py ............                                 [ 88%]
 tests/test_vault_properties.py ..........                                [ 97%]
 tests/verify/test_grade.py ...                                           [100%]
 
@@ -47,7 +49,7 @@ argus/chronology.py                         13      9    31%
 argus/compartments.py                      205    205     0%
 argus/config.py                             26      0   100%
 argus/db.py                                 41     27    34%
-argus/deadman.py                            83      1    99%
+argus/deadman.py                            82      1    99%
 argus/duress.py                            130     15    88%
 argus/entities.py                           22      6    73%
 argus/isolation.py                          72     72     0%
@@ -66,5 +68,5 @@ argus/verify/trust.py                       47      4    91%
 argus/verify/verify.py                     404     62    85%
 argus/watcher.py                            79     79     0%
 ------------------------------------------------------------
-TOTAL                                     3106   1089    65%
-============================= 102 passed in 10.83s =============================
+TOTAL                                     3105   1089    65%
+============================= 109 passed in 57.89s =============================

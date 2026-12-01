@@ -1,0 +1,6 @@
+=== P2.7 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires a physical reference device, serial console and lab measurements; no device or lab is available in this environment.
+PLAN TEST: Budgets set: boot under 30 s, idle RAM under 500 MB, 24 h standby; measured on reference device. `[HW]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

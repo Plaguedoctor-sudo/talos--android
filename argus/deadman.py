@@ -69,8 +69,9 @@ class DeadMansSwitch:
         with open(self.state_file, "r", encoding="utf-8") as f:
             state = json.load(f)
         last_epoch = float(state.get("last_heartbeat_epoch", 0.0))
-        elapsed = now_epoch - last_epoch
-        if elapsed <= self.timeout_seconds:
+        # Compare against the deadline sum rather than subtracting last_epoch first,
+        # matching `(last_checkin + grace < now)` without IEEE-754 ULP rounding drift.
+        if now_epoch <= last_epoch + self.timeout_seconds:
             return False
         if is_offline and not self.policy.allow_offline_wipe:
             return False
@@ -131,10 +132,10 @@ class DeadMansSwitch:
         last_ts = state.get("last_heartbeat_at")
         op = state.get("operator", self.config.operator_name)
 
-        if elapsed > self.timeout_seconds:
+        if current_epoch > last_epoch + self.timeout_seconds:
             status = "TRIGGERED"
             msg = f"Dead man's switch triggered: {elapsed / 3600.0:.1f} hours elapsed since last heartbeat."
-        elif elapsed > (self.timeout_seconds * 0.75):
+        elif current_epoch > last_epoch + (self.timeout_seconds * 0.75):
             status = "WARNING"
             msg = f"Heartbeat deadline warning: {elapsed / 3600.0:.1f} hours elapsed."
         else:

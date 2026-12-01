@@ -1,0 +1,65 @@
+=== P11.9 completion test — 20261201T114445Z ===
+Static analysis + 60s/target Clang 18.1.3 libFuzzer (ASAN+UBSAN) across 5 parsers.
+Security defects fixed before re-run: unbounded sscanf %[^\n] in lrd-bluetoothd.c:167 & lrd-telephonyd.c:225; snprintf bounds clamping (lrd_appendf in lrd_sock.h) in lrd-bluetoothd/lrd-telephonyd/lrd-wifid/lrd-firewalld; dead store in fuzz_telephony_ril.c:111. Rebuilt AArch64 daemons + provenance updated (P5.3-build-20261201T111509Z.log).
+
+=== [1/3] cppcheck (Cppcheck 2.13.0) ===
+Checking mobile/bluetooth/lrd-bluetooth.c ...
+1/16 files checked 2% done
+Checking mobile/bluetooth/lrd-bluetoothd.c ...
+2/16 files checked 14% done
+Checking mobile/firewall/lrd-firewall.c ...
+3/16 files checked 17% done
+Checking mobile/firewall/lrd-firewalld.c ...
+4/16 files checked 32% done
+Checking mobile/power/lrd-wakelockd.c ...
+5/16 files checked 37% done
+Checking mobile/sensors/lrd-sensord.c ...
+6/16 files checked 44% done
+Checking mobile/telephony/lrd-telephony.c ...
+7/16 files checked 47% done
+Checking mobile/telephony/lrd-telephonyd.c ...
+8/16 files checked 58% done
+Checking mobile/wifi/lrd-wifi.c ...
+9/16 files checked 60% done
+Checking mobile/wifi/lrd-wifid.c ...
+10/16 files checked 75% done
+Checking fuzz/fuzz_argf2.c ...
+11/16 files checked 77% done
+Checking fuzz/fuzz_battery_sysfs.c ...
+12/16 files checked 80% done
+Checking fuzz/fuzz_nft_policy.c ...
+13/16 files checked 84% done
+Checking fuzz/fuzz_pif_json.c ...
+14/16 files checked 90% done
+Checking fuzz/fuzz_telephony_ril.c ...
+15/16 files checked 95% done
+Checking fuzz/standalone_driver.c ...
+16/16 files checked 100% done
+
+=== [2/3] clang-tidy (Ubuntu LLVM version 18.1.3) ===
+clang-tidy passed: 0 critical/security analyzer findings across 16 source files.
+
+=== [3/3] dtc device-tree syntax check (captured reference DTS files) ===
+dtc compiled OK: master-plan/records/evidence/device-OP5DA6L1/dtree/device.dts -> /home/alpha/android/out/static/device-OP5DA6L1.dtb
+STATIC ANALYSIS PASSED.
+
+
+--- fuzz_telephony_ril (60s libFuzzer+ASAN+UBSAN) ---
+INFO: Seed: 2847032667
+Done 8225031 runs in 61 second(s)
+
+--- fuzz_nft_policy (60s libFuzzer+ASAN+UBSAN) ---
+INFO: Seed: 4001492582
+Done 3218482 runs in 61 second(s)
+
+--- fuzz_argf2 (60s libFuzzer+ASAN+UBSAN) ---
+INFO: Seed: 801792582
+Done 37405456 runs in 61 second(s)
+
+--- fuzz_pif_json (60s libFuzzer+ASAN+UBSAN) ---
+INFO: Seed: 1909707142
+Done 3720246 runs in 61 second(s)
+
+--- fuzz_battery_sysfs (60s libFuzzer+ASAN+UBSAN) ---
+INFO: Seed: 3042176638
+Done 2362583 runs in 61 second(s)

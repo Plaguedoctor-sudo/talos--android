@@ -1,0 +1,6 @@
+=== P4.8 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires a signed artifact, approved document or human sign-off that does not exist in the repository.
+PLAN TEST: `HARDWARE.md` lists PASS/FAIL/UNTESTED for boot, calls, SMS, data, Wi-Fi, BT, camera, audio, suspend, encryption, and verified boot; each has evidence. `[ART]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

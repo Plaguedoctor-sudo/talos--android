@@ -1,0 +1,6 @@
+=== P5.1 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No AArch64 cross-toolchain (clang/aarch64-linux-gnu-gcc) or sysroot is installed; no ARM hello-world build exists.
+PLAN TEST: Hello-world builds; `file` says ARM aarch64; toolchain hash recorded. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.
