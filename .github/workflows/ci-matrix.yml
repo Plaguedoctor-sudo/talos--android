@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 TALOS / LibreMobile OS Contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: CI matrix — x86 unit / ARM64 QEMU / device HIL
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-x86:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python test dependencies
+        run: python3 -m pip install --user pytest coverage pytest-cov hypothesis cbor2 blake3 pyyaml cryptography
+      - name: Unit and trust gates
+        run: make check
+
+  qemu-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install AArch64 emulator and firmware
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-aarch64 u-boot-qemu qemu-efi-aarch64
+      - name: QEMU firmware boot
+        run: ./scripts/qemu-smoke.sh
+
+  device-hil:
+    runs-on: [self-hosted, linux, talos-device]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify attached device
+        run: |
+          adb get-state
+          adb shell getprop ro.product.cpu.abilist | grep -q arm64
+      - name: 100-cycle device HIL runner
+        run: ./scripts/hil-device-test.sh

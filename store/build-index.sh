@@ -53,7 +53,7 @@ if [ "$FETCH_SUCCESS" -eq 0 ]; then
 fi
 
 # Step 2: Compute deterministic privacy scores
-echo "[*] Computing deterministic privacy scores (Version: 1.0.0)..."
+echo "[*] Computing deterministic privacy scores (Version: 2.0.0)..."
 python3 "$SCRIPT_DIR/privacy-score.py" \
     --index "$INPUT_INDEX" \
     --trackers "$TRACKERS_DB" \

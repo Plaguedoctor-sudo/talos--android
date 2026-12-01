@@ -1,0 +1,6 @@
+=== P22.6 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires a signed artifact, approved document or human sign-off that does not exist in the repository.
+PLAN TEST: Contributors; maintainers; elections; meeting minutes. `[ART]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

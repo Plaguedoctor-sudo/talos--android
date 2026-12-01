@@ -1,0 +1,12 @@
+=== P0.10 completion test — 20261201T063855Z ===
+--- plan-audit (required gate) ---
+WARNING: ... 215 more; rerun with --verbose to list all.
+OK: 0 errors, 225 warning(s).
+rc=0
+--- checks: test / owner / dependency ---
+steps: 234
+with completion test: 234
+with dependency: 234
+with assigned owner: 9
+--- make check ---
+make check rc=0

@@ -1,0 +1,6 @@
+=== P5.8 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No offline package rebuild from source with pinned versions exists.
+PLAN TEST: Package rebuilds from source offline; versions pinned; no floating dependencies. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

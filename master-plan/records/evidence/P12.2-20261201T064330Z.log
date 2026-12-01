@@ -1,0 +1,6 @@
+=== P12.2 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No network packet capture or device scan proving absence of telemetry/ads/unique IDs exists.
+PLAN TEST: Static and dynamic scan; network capture; no identifiers. `[CI/HW]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

@@ -1,0 +1,6 @@
+=== P5.7 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: check-arch.sh passes only because host-built ELFs were quarantined; no AArch64 cross-compiled daemons exist.
+PLAN TEST: `scripts/check-arch.sh` passes; every target ELF is AArch64; no host binary in release. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

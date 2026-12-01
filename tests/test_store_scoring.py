@@ -245,6 +245,7 @@ def test_unsigned_graceful_degradation(tmp_path):
 def test_server_store_endpoint():
     """Assert server.js GET /api/store/index enforces timingSafeEqual token authentication."""
     import os
+    import socket
     import subprocess
     import time
     import urllib.error
@@ -259,7 +260,17 @@ def test_server_store_endpoint():
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )
-    time.sleep(0.4)
+    deadline = time.monotonic() + 5
+    while True:
+        if proc.poll() is not None:
+            pytest.fail("server.js exited before accepting connections")
+        try:
+            with socket.create_connection(("127.0.0.1", int(test_port)), timeout=0.2):
+                break
+        except OSError:
+            if time.monotonic() >= deadline:
+                pytest.fail("server.js did not accept connections within 5s")
+            time.sleep(0.05)
     try:
         url = f"http://127.0.0.1:{test_port}/api/store/index"
 
@@ -282,8 +293,199 @@ def test_server_store_endpoint():
             payload = json.loads(resp.read().decode("utf-8"))
             assert "packages" in payload
             assert len(payload["packages"]) > 0
-            assert payload["score_metadata"]["score_version"] == "1.0.0"
+            assert payload["score_metadata"]["score_version"] == SCORE_VERSION
     finally:
         proc.terminate()
         proc.wait(timeout=3)
+
+
+def test_v2_explainability_and_permission_tiers(trackers_db):
+    """Privacy scoring v2 emits structured factor explanations, eligibility, and remediation advice."""
+    dirty_app = {
+        "id": "test.fixture.trackers",
+        "name": "Surveillance Commercial Ad App",
+        "reproducible": False,
+        "permissions": [
+            "INTERNET", "ACCESS_NETWORK_STATE", "ACCESS_FINE_LOCATION",
+            "READ_CONTACTS", "CAMERA", "RECORD_AUDIO", "READ_PHONE_STATE",
+        ],
+        "detected_trackers": ["1", "5", "6"],
+        "egress_policy": None,
+        "updated_date": "2026-08-01",
+    }
+    res = score_app(dirty_app, trackers_db, POLICY_DIR, ref_date_str="2026-11-25")
+    assert res["score_version"] == "2.0.0"
+    tiers = res["breakdown"]["permission_restraint"]["permission_tiers"]
+    assert tiers["standard"] == ["ACCESS_NETWORK_STATE", "INTERNET"]
+    assert len(tiers["intrusive"]) == 5
+
+    exp = res["explanation"]
+    assert exp["eligible"] is False
+    assert any("advertisement/profiling" in r for r in exp["eligibility_reasons"])
+    assert len(exp["factors"]) == 5
+    assert any("Google AdMob" in r for r in exp["remediations"])
+    assert any("reproducible build" in r for r in exp["remediations"])
+    assert any("egress policy" in r for r in exp["remediations"])
+
+    clean_app = {
+        "id": "test.fixture.clean",
+        "name": "Clean Sovereign Utility",
+        "reproducible": True,
+        "permissions": ["INTERNET", "ACCESS_NETWORK_STATE", "WAKE_LOCK", "VIBRATE"],
+        "detected_trackers": [],
+        "egress_policy": "com.talos.calculator.toml",
+        "updated_date": "2026-11-22",
+    }
+    clean_res = score_app(clean_app, trackers_db, POLICY_DIR, ref_date_str="2026-11-25")
+    assert clean_res["total_score"] == 100.0
+    assert clean_res["explanation"]["eligible"] is True
+    assert clean_res["explanation"]["remediations"] == []
+    assert clean_res["breakdown"]["permission_restraint"]["intrusive_permissions"] == []
+
+
+def test_signature_scanner_false_positive_immunity(trackers_db):
+    """Boundary-checked signature matching must detect real trackers and reject lookalike false positives."""
+    benign_lookalike = {
+        "id": "org.example.adsfree",
+        "name": "Benign Lookalike App",
+        "reproducible": True,
+        "permissions": ["INTERNET", "ACCESS_NETWORK_STATE", "WAKE_LOCK", "VIBRATE"],
+        "code_signatures": [
+            "com.example.adsfree",
+            "com.google.android.gms.adsfree.Banner",
+            "org.example.elementary.ui",
+            "com.myapp.sentry_safe.Helper",
+        ],
+        "network_domains": [
+            "f-droid.org",
+            "repo.f-droid.org",
+            "talos-project.org",
+            "not-app-measurement.com",
+            "app-measurement.com.example.org",
+            "my-sentry.io.local.org",
+        ],
+        "egress_policy": "com.talos.calculator.toml",
+        "updated_date": "2026-11-22",
+    }
+    benign_res = score_app(benign_lookalike, trackers_db, POLICY_DIR, ref_date_str="2026-11-25")
+    assert benign_res["breakdown"]["tracker_absence"]["detected_count"] == 0
+    assert benign_res["total_score"] == 100.0
+    assert benign_res["explanation"]["eligible"] is True
+
+    infected_app = {
+        "id": "com.example.infected",
+        "name": "Hidden Tracker App",
+        "reproducible": True,
+        "permissions": ["INTERNET"],
+        "code_signatures": ["com.google.android.gms.ads.AdView"],
+        "network_domains": ["sub.app-measurement.com"],
+        "egress_policy": "org.fdroid.fdroid.toml",
+        "updated_date": "2026-11-22",
+    }
+    infected_res = score_app(infected_app, trackers_db, POLICY_DIR, ref_date_str="2026-11-25")
+    ids = {d["id"] for d in infected_res["breakdown"]["tracker_absence"]["details"]}
+    assert ids == {"1", "2"}
+    assert infected_res["breakdown"]["tracker_absence"]["score"] == 0.0
+    assert infected_res["explanation"]["eligible"] is False
+
+
+def test_blocklist_build_update_and_false_positive_guard(trackers_db, tmp_path):
+    """Tracker blocklist exports deterministically, validates updates, and blocks protected-domain poisoning."""
+    from store.blocklist import (
+        PROTECTED_ALLOWLIST_DOMAINS,
+        build_blocklist,
+        is_protected_domain,
+        render_nftables_blocklist,
+        update_tracker_catalog,
+    )
+
+    bl_a = build_blocklist(trackers_db)
+    bl_b = build_blocklist(trackers_db)
+    assert bl_a == bl_b
+    assert bl_a["domain_count"] == 14
+    for safe_domain in PROTECTED_ALLOWLIST_DOMAINS:
+        assert safe_domain not in bl_a["domains"]
+        assert is_protected_domain(safe_domain) is True
+        assert is_protected_domain("mirror." + safe_domain) is True
+
+    nft_rules = render_nftables_blocklist(bl_a)
+    assert "table inet talos_tracker_guard" in nft_rules
+    assert "googleads.g.doubleclick.net" in nft_rules
+
+    # Valid monotonic catalog update succeeds
+    incoming_ok = {
+        "_meta": {"version": "2026.12.01"},
+        "trackers": {
+            "15": {
+                "id": 15,
+                "name": "Example Telemetry SDK",
+                "category": "analytics",
+                "code_signature": "com.example.telemetry",
+                "network_signature": "telemetry.example.net",
+            }
+        },
+    }
+    updated_db, summary = update_tracker_catalog(trackers_db, incoming_ok)
+    assert summary["previous_version"] == "2026.11.20"
+    assert summary["new_version"] == "2026.12.01"
+    assert summary["added"] == ["15"]
+    assert summary["total_trackers"] == 15
+
+    # Version downgrade must be rejected
+    downgrade = {"_meta": {"version": "2025.01.01"}, "trackers": {}}
+    with pytest.raises(ValueError, match="downgrade"):
+        update_tracker_catalog(trackers_db, downgrade)
+
+    # Poisoned update targeting protected domain must be rejected (false-positive protection)
+    poisoned_domain = {
+        "_meta": {"version": "2026.12.02"},
+        "trackers": {
+            "99": {
+                "id": 99,
+                "name": "Poisoned Entry",
+                "category": "profiling",
+                "code_signature": "org.fdroid.fdroid",
+                "network_signature": "f-droid.org",
+            }
+        },
+    }
+    with pytest.raises(ValueError, match="protected allowlist"):
+        update_tracker_catalog(trackers_db, poisoned_domain)
+
+    # Overly-broad single-segment code signature must be rejected
+    broad_sig = {
+        "_meta": {"version": "2026.12.02"},
+        "trackers": {
+            "100": {
+                "id": 100,
+                "name": "Overbroad Sig",
+                "category": "analytics",
+                "code_signature": "ads",
+                "network_signature": "tracker.invalid.test",
+            }
+        },
+    }
+    with pytest.raises(ValueError, match="code_signature"):
+        update_tracker_catalog(trackers_db, broad_sig)
+
+    # CLI dry-run and export test
+    from store.blocklist import main as blocklist_main
+
+    inc_file = tmp_path / "incoming.json"
+    inc_file.write_text(json.dumps(incoming_ok), encoding="utf-8")
+    out_db = tmp_path / "trackers-updated.json"
+    out_dom = tmp_path / "domains.txt"
+    out_nft = tmp_path / "tracker.nft"
+    rc = blocklist_main([
+        "--trackers", str(DATA_DIR / "trackers.json"),
+        "--update", str(inc_file),
+        "--output", str(out_db),
+        "--export-domains", str(out_dom),
+        "--export-nft", str(out_nft),
+    ])
+    assert rc == 0
+    assert out_db.is_file()
+    assert "telemetry.example.net" in out_dom.read_text(encoding="utf-8").splitlines()
+    assert "telemetry.example.net" in out_nft.read_text(encoding="utf-8")
+
 

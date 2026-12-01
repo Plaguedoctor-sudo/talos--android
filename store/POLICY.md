@@ -8,7 +8,7 @@ SPDX-License-Identifier: CC-BY-4.0
 > **Document Status:** Authoritative Repository Inclusion Policy  
 > **Target Subsystem:** `store/` & Sovereign Package Index  
 > **Governing Charter:** [CHARTER.md](file:///home/alpha/android/CHARTER.md) & [GOVERNANCE.md](file:///home/alpha/android/GOVERNANCE.md)  
-> **Scoring Engine:** `store/privacy-score.py` (Algorithm Version: `1.0.0`)
+> **Scoring Engine:** `store/privacy-score.py` (Algorithm Version: `2.0.0`)
 
 ---
 

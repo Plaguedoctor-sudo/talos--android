@@ -34,10 +34,7 @@ on init
     setprop drm.service.enabled true
     setprop media.mediadrmservice.enable true
 
-    # Play Integrity & Bootloader Cloaking
-    setprop ro.boot.flash.locked 1
-    setprop ro.boot.verifiedbootstate green
-    setprop ro.boot.veritymode enforcing
+    # Honest bootloader state: do not cloak ro.boot.flash.locked or ro.boot.verifiedbootstate.
 
 on post-fs-data
     # Create LibreDroid runtime directories

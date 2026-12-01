@@ -1,0 +1,6 @@
+=== P20.3 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No QEMU boot/services/network/storage integration test suite exists.
+PLAN TEST: Boot, services, network, and storage tests pass. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

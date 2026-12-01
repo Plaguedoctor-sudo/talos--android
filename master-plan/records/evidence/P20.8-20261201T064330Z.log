@@ -1,0 +1,6 @@
+=== P20.8 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No SBOM and no grype/trivy CVE scan with zero critical unpatched issues exists.
+PLAN TEST: SBOM; CVE scan; no critical unpatched issue. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

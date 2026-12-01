@@ -1,0 +1,6 @@
+=== P21.5 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No pinned cross-toolchain hash and no offline toolchain build exist.
+PLAN TEST: Pinned toolchain; hash; offline build. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

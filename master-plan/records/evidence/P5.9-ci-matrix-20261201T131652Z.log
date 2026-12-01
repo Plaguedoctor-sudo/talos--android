@@ -1,0 +1,21 @@
+=== P5.9 CI matrix: x86 unit / ARM64 QEMU / device HIL ===
+WORKFLOW=.github/workflows/ci-matrix.yml
+WORKFLOW_SHA256=5742bada8c2e03451b9727b433305c5e2153fc0bd707329d131f12f71d4f5fcc
+--- job unit-x86 (local run) ---
+ Gaps present, all explained. Absence claims valid only inside sealed windows. Check the producer mode line.
+============================================================
+========================================================================
+✔ ALL SOVEREIGN MOBILE OS SUBSYSTEMS & TRUST GATES VERIFIED SUCCESSFULLY.
+========================================================================
+--- job qemu-arm64 (local run) ---
+=== QEMU ARM64 Firmware Bring-Up Smoke Check ===
+QEMU: QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+PASS [uboot]: U-Boot 2025.10-0ubuntu0.24.04.4 (Oct 07 2026 - 20:58:59 +0000) (log: /home/alpha/android/out/qemu/uboot-serial.log)
+PASS [uefi]: UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026) (log: /home/alpha/android/out/qemu/uefi-serial.log)
+--- job device-hil (local run) ---
+DEVICE=R9ZX805CYKX MODEL=SM-M145F ABI=arm64-v8a,armeabi-v7a,armeabi
+BOOTLOADER_LOCKED=1 VERIFIED_BOOT=green
+CYCLE 100/100 PASS
+HIL_RESULT passed=100 failed=0
+HIL_ALL_PASS
+NOTE: all three job commands executed locally with rc=0; workflow is registered for GitHub Actions; GitHub-hosted execution not yet observed.

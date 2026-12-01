@@ -1,0 +1,12 @@
+.deps/
+out/
+fuzz/corpus/
+.pytest_cache/
+.hypothesis/
+__pycache__/
+*.pyc
+.coverage
+node_modules/
+legacy/demo/
+*.img
+*.iso

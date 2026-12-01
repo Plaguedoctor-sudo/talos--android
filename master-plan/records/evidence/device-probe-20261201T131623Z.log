@@ -1,0 +1,195 @@
+=== Stock Android hardware probe (non-root adb shell) ===
+DEVICE=R9ZX805CYKX
+UTC=2026-12-01T13:16:10Z
+--- identity ---
+[ro.board.platform]: [bengal]
+[ro.boot.flash.locked]: [1]
+[ro.boot.vbmeta.device_state]: [locked]
+[ro.boot.verifiedbootstate]: [green]
+[ro.build.version.release]: [15]
+[ro.build.version.release_or_codename]: [15]
+[ro.build.version.release_or_preview_display]: [15]
+[ro.build.version.sdk]: [35]
+[ro.crypto.state]: [encrypted]
+[ro.crypto.type]: [file]
+[ro.product.brand]: [samsung]
+[ro.product.cpu.abilist]: [arm64-v8a,armeabi-v7a,armeabi]
+[ro.product.cpu.abilist32]: [armeabi-v7a,armeabi]
+[ro.product.cpu.abilist64]: [arm64-v8a]
+[ro.product.device]: [a05s]
+[ro.product.device_for_attestation]: [a05s]
+[ro.product.model]: [SM-M145F]
+[ro.treble.enabled]: [true]
+[ro.vndk.version]: [33]
+--- kernel ---
+Linux localhost 5.15.180-android13-8-31192385-abM145FXXSDDZH1 #1 SMP PREEMPT Mon Aug 17 13:25:47 UTC 2026 aarch64 Toybox
+--- memory ---
+MemTotal:        3688056 kB
+MemFree:           78124 kB
+MemAvailable:     949712 kB
+Buffers:            1336 kB
+--- battery ---
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 0
+  Max charging voltage: 0
+  Charge counter: 2222000
+  status: 2
+  health: 2
+  present: true
+  level: 54
+  scale: 100
+  voltage: 3970
+  temperature: 270
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  batteryMiscEvent: 0
+  batteryCurrentEvent: 0
+  mSecPlugTypeSummary: 2
+  LED Charging: true
+  LED Low Battery: true
+  current now: 475000
+  charge counter: 2222000
+  Adaptive Fast Charging Settings: true
+  Super Fast Charging Settings: false
+FEATURE_WIRELESS_FAST_CHARGER_CONTROL: false
+  mWasUsedWirelessFastChargerPreviously: false
+  mWirelessFastChargingSettingsEnable: true
+--- sensors ---
+Captured at: 18:46:10.997
+Sensor Device:
+Total 16 h/w sensors, 16 running 0 disabled clients:
+sns_smd  Wakeup                    (handle=0x000000ac)  active-count = 1; sampling_period(ms) = {1.0}, selected = 1.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+pedometer  Non-wakeup              (handle=0x000000bf)  active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+SX933x Grip sensor                 (handle=0x0100000b)  active-count = 2; sampling_period(ms) = {200.0, 200.0}, selected = 200.00 ms; batching_period(ms) = {0.0, 0.0}, selected = 0.00 ms
+SX933x Grip sensor for wifi        (handle=0x0100000c)  active-count = 2; sampling_period(ms) = {200.0, 200.0}, selected = 200.00 ms; batching_period(ms) = {0.0, 0.0}, selected = 0.00 ms
+Sensor List:
+0x0000000b) sc7a20 Accelerometer Non-wakeup | SLCompany       | ver: 942 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=1.00Hz | maxRate=400.00Hz | FIFO (max,reserved) = (10000, 3000) events | non-wakeUp | 
+0x00000033) sip3510 Ambient Light Sensor Non-wakeup | SI IN           | ver: 256 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | non-wakeUp | 
+0x00000034) sip3510 Ambient Light Sensor Wakeup | SI IN           | ver: 256 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 0) events | wakeUp | 
+0x00000053) sip3510 Proximity Sensor Non-wakeup | SI-IN           | ver: 256 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x00000054) sip3510 Proximity Sensor Wakeup | SI-IN           | ver: 256 | type: android.sensor.proximity(8) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | wakeUp | 
+0x000000ac) sns_smd  Wakeup           | qualcomm        | ver: 1 | type: android.sensor.significant_motion(17) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x000000b5) step_detect  Non-wakeup   | qualcomm        | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000bf) pedometer  Non-wakeup     | qualcomm        | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000002
+	on-change | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (10000, 300) events | non-wakeUp | 
+0x000000de) sns_tilt  Wakeup          | qualcomm        | ver: 1 | type: android.sensor.tilt_detector(22) | perm: n/a | flags: 0x00000007
+Failed to write while dumping service sensorservice: Broken pipe
+--- wifi ---
+request send failed: Permission denied
+--- bluetooth ---
+Bluetooth Status
+  enabled: true
+  state: ON
+  address: XX:XX:XX:XX:8E:69
+  name: small snail
+  time since enabled: 23:44:35.053
+
+Enable log:
+  11-30 19:01:36.182 	Package [android] requested to [Enable]. 	Reason is SYSTEM_BOOT
+
+Bluetooth crashed 0 times
+
+1 BLE app registered
+  com.samsung.android.mdx.kit
+
+BluetoothManagerService:
+  mEnable:true
+  mQuietEnable:false
+Failed to write while dumping service bluetooth_manager: Broken pipe
+--- telephony ---
+    mServiceState={mVoiceRegState=0(IN_SERVICE), mDataRegState=0(IN_SERVICE), mChannelNumber=265, duplexMode()=1, mCellBandwidths=[2147483647], mOperatorAlphaLong=Vi India, mOperatorAlphaShort=Vi India, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=14(LTE), getRilDataRadioTechnology=14(LTE), mCssIndicator=unsupported, mNetworkId=*1, mSystemId=*1, mCdmaRoamingIndicator=-1, mCdmaDefaultRoamingIndicator=-1, NonCellular=false, Snap=0, PsOnly=false, SprDisplayRoam=false, OptRadioTech=0, MsimSubmode=0, IsVoiceCallAvailable=true, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mArfcnRsrpBoost=0, mNetworkRegistrationInfos=[NetworkRegistrationInfo{ domain=PS transportType=WLAN registrationState=UNKNOWN networkRegistrationState=UNKNOWN roamingType=NOT_ROAMING accessNetworkTechnology=IWLAN rejectCause=0 emergencyEnabled=false availableServices=[] cellIdentity=null voiceSpecificInfo=null dataSpecificInfo=null nrState=**** rRplmn= isUsingCarrierAggregation=false isNonTerrestrialNetwork=TERRESTRIAL}, NetworkRegistrationInfo{ domain=CS transportType=WWAN registrationState=HOME networkRegistrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=LTE rejectCause=0 emergencyEnabled=false availableServices=[VOICE,SMS,VIDEO] cellIdentity=CellIdentityLte:{ mCi=1*****79 mPci=198 mTac=5***6 mEarfcn=265 mBands=[1] mBandwidth=2147483647 mMcc=404 mMnc=22 mAlphaLong=Vi India mAlphaShort=Vi India mAdditionalPlmns={} mCsgInfo=null} voiceSpecificInfo=VoiceSpecificRegistrationInfo { mCssSupported=false mRoamingIndicator=0 mSystemIsInPrl=0 mDefaultRoamingIndicator=0} dataSpecificInfo=null nrState=**** rRplmn=40422 isUsingCarrierAggregation=false isNonTerrestrialNetwork=TERRESTRIAL}, NetworkRegistrationInfo{ domain=PS transportType=WWAN registrationState=HOME networkRegistrationState=HOME roamingType=NOT_ROAMING accessNetworkTechnology=LTE rejectCause=0 emergencyEnabled=false availableServices=[DATA,MMS] cellIdentity=CellIdentityLte:{ mCi=1*****79 mPci=198 mTac=5***6 mEarfcn=265 mBands=[1] mBandwidth=2147483647 mMcc=404 mMnc=22 mAlphaLong=Vi India mAlphaShort=Vi India mAdditionalPlmns={} mCsgInfo=null} voiceSpecificInfo=null dataSpecificInfo=android.telephony.DataSpecificRegistrationInfo :{ maxDataCalls = 16 isDcNrRestricted = false isNrAvailable = false isEnDcAvailable = false mLteAttachResultType = 0 mLteAttachExtraInfo = 0 LteVopsSupportInfo :  mVopsSupport = 2 mEmcBearerSupport = 3 } nrState=**** rRplmn=40422 isUsingCarrierAggregation=false isNonTerrestrialNetwork=TERRESTRIAL}], mNrFrequencyRange=0, mOperatorAlphaLongRaw=Vi India, mOperatorAlphaShortRaw=Vi India, mIsDataRoamingFromRegistration=false, mIsIwlanPreferred=false, mIsUsingNonTerrestrialNetwork=false}
+    mSignalStrength=SignalStrength:{mCdma=Invalid,mGsm=Invalid,mWcdma=Invalid,mTdscdma=Invalid,mLte=CellSignalStrengthLte: rssi=-75 rsrp=-102 rsrq=-9 rssnr=7 cqiTableIndex=2147483647 cqi=2147483647 ta=2147483647 level=3 parametersUseForLevel=0,mNr=Invalid,SignalBarInfo{ lteLevel=3 },rat=14,primary=CellSignalStrengthLte}
+    mDataConnectionState=0
+    mServiceState={mVoiceRegState=1(OUT_OF_SERVICE), mDataRegState=1(OUT_OF_SERVICE), mChannelNumber=0, duplexMode()=0, mCellBandwidths=[], mOperatorAlphaLong=null, mOperatorAlphaShort=null, isManualNetworkSelection=false(automatic), getRilVoiceRadioTechnology=0(Unknown), getRilDataRadioTechnology=0(Unknown), mCssIndicator=unsupported, mNetworkId=0, mSystemId=0, mCdmaRoamingIndicator=0, mCdmaDefaultRoamingIndicator=0, NonCellular=false, Snap=0, PsOnly=false, SprDisplayRoam=false, OptRadioTech=0, MsimSubmode=0, IsVoiceCallAvailable=false, mIsEmergencyOnly=false, isUsingCarrierAggregation=false, mArfcnRsrpBoost=0, mNetworkRegistrationInfos=[], mNrFrequencyRange=0, mOperatorAlphaLongRaw=null, mOperatorAlphaShortRaw=null, mIsDataRoamingFromRegistration=false, mIsIwlanPreferred=false, mIsUsingNonTerrestrialNetwork=false}
+    mSignalStrength=SignalStrength:{mCdma=Invalid,mGsm=Invalid,mWcdma=Invalid,mTdscdma=Invalid,mLte=Invalid,mNr=Invalid,SignalBarInfo{ no level },rat=14,primary=CellSignalStrengthLte}
+    mDataConnectionState=0
+--- camera ---
+
+== Service global info: ==
+
+Number of camera devices: 2
+Number of normal camera devices: 2
+Number of public camera devices visible to API1: 2
+    Device 0 maps to "0"
+    Device 1 maps to "1"
+Active Camera Clients:
+[]
+Allowed user IDs: 0
+
+== Camera service events log (most recent at top): ==
+  12-01 18:10:41 : DISCONNECT device 0 client for package com.sec.android.app.camera (PID 21539)
+  12-01 18:10:38 : CONNECT device 0 client for package com.sec.android.app.camera (PID 21539, priority 0)
+  12-01 18:02:12 : DISCONNECT device 0 client for package com.sec.android.app.camera (PID 21539)
+  12-01 18:01:36 : CONNECT device 0 client for package com.sec.android.app.camera (PID 21539, priority 0)
+  12-01 18:01:33 : DISCONNECT device 1 client for package client.pid<1175> (PID 1175)
+Failed to write while dumping service media.camera: Broken pipe
+--- audio ---
+device:2
+device = 0
+device = 2
+Stream volumes (device: index)
+   streamVolume:7
+   streamVolume:0
+   streamVolume:15
+   streamVolume:6
+   streamVolume:14
+   streamVolume:0
+   streamVolume:7
+   streamVolume:14
+Failed to write while dumping service audio: Broken pipe
+--- usb ---
+USB MANAGER STATE (dumpsys usb):
+USB Host Restrictor State:
+  All SIM Count:4
+  Disable Sys Node Value :OFF
+  Disable Sys Node Writable :true
+  mCurrentSysNodeValue :OFF
+  SIM BLOCK ON/OFF :false
+  MDM BLOCK ON/OFF :false
+  LckScr BLOCK ON/OFF :false
+  CurrentScrLckStateValue :RAINY_RESTRICT_MODE
+  ScreenLockStateValue :1
+  IsHostConnected :false
+  IsDeviceConnected :true
+  SettingBlockUsbLock :1
+  IsTKInstalled :false
+  MDM bRestrictHostAPI :false
+  MDM mStrAllowList :
+Current USB Stats: none
+UsbUI:
+  mSystemReady=true
+Failed to write while dumping service usb: Broken pipe
+--- devicetree ---
+#address-cells
+#size-cells
+__symbols__
+aliases
+chosen
+compatible
+cpus
+ddr-regions
+firmware
+idle-states
+interrupt-parent
+memory
+model
+name
+psci
+--- selinux ---
+Enforcing
+--- connectivity_privacy ---
+null
+e5a8f6d6
+=== PROBE_DONE ===

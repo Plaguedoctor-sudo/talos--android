@@ -1,0 +1,15 @@
+=== P0.4 completion test (resolved) — 20261201T063518Z ===
+--- negative test: inject x86-64 ELF into target dir ---
+guard rc with probe=1 (expected 1)
+ARCH GATE FAIL: /home/alpha/android/mobile/release/guard-negative-probe.bin is x86-64 ELF (must be AArch64)
+--- guard on clean tree ---
+ARCH GATE: no x86-64 ELFs in target artifacts. All clear.
+guard rc=0
+--- quarantined host binaries ---
+23
+--- make check ---
+make check rc=0
+✔ ALL SOVEREIGN MOBILE OS SUBSYSTEMS & TRUST GATES VERIFIED SUCCESSFULLY.
+========================================================================
+--- plan-audit ---
+OK: 0 errors, 230 warning(s).

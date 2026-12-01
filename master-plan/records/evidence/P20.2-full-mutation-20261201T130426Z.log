@@ -1,0 +1,34 @@
+=== P20.2 full mutation + coverage gate ===
+TOOL: mutmut 3.9.0 (isolated venv, --system-site-packages)
+MODULES: argus/verify/record.py, argus/argf2/ledger.py, argus/argf2/writer.py, argus/duress.py, argus/deadman.py, argus/vault.py, argus/verify/verify.py
+--- coverage (make audit-prep) ---
+------------------------------------------------------------
+TOTAL                                     3105   1089    65%
+============================= 109 passed in 57.89s =============================
+=== ARGUS Audit Scope Coverage Audit ===
+PASS: argus/verify/record.py         91.0% (>= 70.0%)
+PASS: argus/argf2/ledger.py          93.0% (>= 70.0%)
+PASS: argus/argf2/writer.py          100.0% (>= 70.0%)
+PASS: argus/duress.py                88.0% (>= 70.0%)
+PASS: argus/deadman.py               99.0% (>= 70.0%)
+PASS: argus/vault.py                 95.0% (>= 70.0%)
+PASS: argus/verify/verify.py         85.0% (>= 70.0%)
+✔ All in-scope audit targets meet the >=70% line coverage floor.
+--- mutation CI/CD stats ---
+{
+    "killed": 1675,
+    "survived": 796,
+    "total": 2546,
+    "no_tests": 73,
+    "skipped": 0,
+    "suspicious": 0,
+    "timeout": 2,
+    "check_was_interrupted_by_user": 0,
+    "segfault": 0
+}
+--- non-killed mutants by module (mutmut results) ---
+argf2 {'survived': 279}
+deadman {'no tests': 12, 'survived': 167}
+duress {'survived': 53, 'no tests': 46}
+vault {'survived': 152}
+verify {'survived': 145, 'no tests': 15, 'timeout': 2}

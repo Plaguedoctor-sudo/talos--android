@@ -1,0 +1,14 @@
+=== P0.4 completion test — 20261201T063455Z ===
+--- guard negative test: place an x86-64 ELF in a target dir ---
+guard rc with probe=1
+1
+--- guard with current tree ---
+guard rc current=1
+x86 ELFs found: 23
+--- toolchain availability ---
+aarch64-linux-gnu-gcc: NOT FOUND
+clang: NOT FOUND
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 231 warning(s).

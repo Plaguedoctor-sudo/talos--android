@@ -1,0 +1,6 @@
+=== P20.2 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Critical coverage above 70% and a mutation-testing report have not been produced.
+PLAN TEST: Critical coverage above 70%; mutation testing report. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

@@ -1,0 +1,5 @@
+=== P1.1 completion test — 2026-12-01T06:40:33Z ===
+STATUS: BLOCKED
+BLOCKER: No signed legal entity registration or fiscal-host agreement exists; no active bank account or written asset assignment. Requires external legal action; cannot be produced in-repo.
+OWNER: operator
+Automated gates re-checked separately (make check rc=0; plan-audit rc=0).

@@ -1,0 +1,98 @@
+=== On-Device AArch64 Execution & IPC Test on OP5DA6L1 (20261201T103252Z) ===
+mobile/telephony/lrd-telephonyd: 1 file pushed, 0 skipped. 131.5 MB/s (783440 bytes in 0.006s)
+mobile/telephony/lrd-telephony: 1 file pushed, 0 skipped. 179.6 MB/s (704696 bytes in 0.004s)
+mobile/bluetooth/lrd-bluetoothd: 1 file pushed, 0 skipped. 202.1 MB/s (789752 bytes in 0.004s)
+mobile/bluetooth/lrd-bluetooth: 1 file pushed, 0 skipped. 213.6 MB/s (704576 bytes in 0.003s)
+mobile/wifi/lrd-wifid: 1 file pushed, 0 skipped. 202.9 MB/s (790920 bytes in 0.004s)
+mobile/wifi/lrd-wifi: 1 file pushed, 0 skipped. 230.5 MB/s (704568 bytes in 0.003s)
+mobile/firewall/lrd-firewalld: 1 file pushed, 0 skipped. 236.4 MB/s (800160 bytes in 0.003s)
+mobile/firewall/lrd-firewall: 1 file pushed, 0 skipped. 231.9 MB/s (704568 bytes in 0.003s)
+mobile/sensors/lrd-sensord: 1 file pushed, 0 skipped. 232.0 MB/s (776504 bytes in 0.003s)
+mobile/power/lrd-wakelockd: 1 file pushed, 0 skipped. 234.6 MB/s (778312 bytes in 0.003s)
+mobile/waydroid/lrd-attestation-warning.sh: 1 file pushed, 0 skipped. 25.2 MB/s (472 bytes in 0.000s)
+mobile/waydroid/lrd-arm-bridge: 1 file pushed, 0 skipped. 160.0 MB/s (4150 bytes in 0.000s)
+12 files pushed, 0 skipped. 52.0 MB/s (7542118 bytes in 0.138s)
+--- device identity ---
+model=OPD2304 device=OP5DA6L1 soc=MT6789 abi=arm64-v8a,armeabi-v7a,armeabi
+uname=Linux localhost 5.10.246-android12-9-o-g91bb76791cb7 #1 SMP PREEMPT Tue Oct 20 12:42:22 UTC 2026 aarch64 Toybox
+selinux=Enforcing flash.locked=0 verifiedbootstate=orange
+--- 1. lrd-telephonyd + lrd-telephony IPC ---
+[lrd-telephonyd] Modem capability probe complete. Written to /data/local/tmp/libredroid/telephony.caps.json
+{
+  "modem_detected": true,
+  "modem_model": "Quectel EG25-G",
+  "backend": "ModemManager-QMI",
+  "firmware_version": "EG25GGBR07A08M26",
+  "capabilities": {
+    "data": "supported",
+    "voice": "supported",
+    "sms": "supported",
+    "mms": "experimental",
+    "volte": "experimental",
+    "vonr": "unsupported",
+    "esim": "unsupported",
+    "emergency": "supported"
+  },
+  "probe_method": "AT+QMI",
+  "timestamp": 1796121171
+}
+-rw-rw-rw- 1 shell shell 433 2026-12-01 16:02 /data/local/tmp/libredroid/telephony.caps.json
+{"status":"ok","carrier":"LibreDroid Sovereign Mobile","tech":"5G-NR","backend":"ModemManager-QMI","volte_ims_registered":true,"rsrp":-82,"bars":4,"roaming":false,"sim_locked":false,"call_state":0}
+{
+  "modem_detected": true,
+  "modem_model": "Quectel EG25-G",
+  "backend": "ModemManager-QMI",
+  "firmware_version": "EG25GGBR07A08M26",
+  "capabilities": {
+    "data": "supported",
+    "voice": "supported",
+    "sms": "supported",
+    "mms": "experimental",
+    "volte": "experimental",
+    "vonr": "unsupported",
+    "esim": "unsupported",
+    "emergency": "supported"
+  },
+  "probe_method": "AT+QMI",
+  "timestamp": 1796121172
+}
+
+[lrd-telephonyd] LibreDroid Mobile Cellular Telephony Daemon running on @libredroid/telephony.sock
+[lrd-telephonyd] VoLTE/VoNR Call Engine & Emergency Dialer active
+[lrd-telephonyd] Stopped cleanly
+--- 2. lrd-bluetoothd + lrd-bluetooth IPC ---
+{"status":"ok","powered":true,"discovering":false,"privacy_mode":true,"adapter_name":"TALOS-Sovereign-ARM64","active_mac":"82:A8:2D:34:D7:7A","hardware_mac":"74:D0:2B:A1:C2:E4","paired_count":2,"connected_count":1,"real_bluez":false}
+{"status":"ok","randomized_mac":"92:06:E6:01:89:FD"}
+[lrd-bluetoothd] Sovereign Bluetooth & BLE Privacy Daemon active on @libredroid/bluetooth.sock
+
+[lrd-bluetoothd] Shutting down...
+--- 3. lrd-wifid + lrd-wifi IPC ---
+{"status":"ok","powered":true,"state":"CONNECTED","privacy_mode":true,"ifname":"wlan0","active_mac":"2E:A4:CC:CB:9A:FD","hardware_mac":"5C:E9:1E:83:2A:B1","ssid":"TALOS-Encrypted-WLAN","bssid":"00:11:22:AA:BB:CC","ip":"192.168.1.142","gateway":"192.168.1.1","dns":"127.0.0.1","rssi":-58,"bitrate_mbps":866,"hotspot_active":false,"hotspot_clients":0}
+{"status":"ok","randomized_mac":"BE:EF:9C:17:A7:71"}
+[lrd-wifid] Sovereign Wi-Fi & Hotspot Tethering Daemon active on @libredroid/wifi.sock
+
+[lrd-wifid] Shutting down...
+--- 4. lrd-firewalld + lrd-firewall IPC ---
+{"status":"ok","active":true,"kill_switch":true,"mode":"vpn_wireguard","dns_policy":"enforce_dot","hotspot_egress":"routed_vpn","drops_total":42,"allowed_total":1205,"panic_triggered":false,"allowlist_count":3,"blocklist_count":2,"app_count":5,"real_nft":false}
+{"status":"ok","mode":"lan_only"}
+{"status":"ok","panic":false,"mode":"vpn_wireguard","message":"Firewall restored to default sovereign state"}
+[lrd-firewalld] Sovereign Defense-Grade Firewall Daemon active on @libredroid/firewall.sock
+
+[lrd-firewalld] Shutting down...
+--- 5. lrd-sensord startup + abstract socket bind ---
+0000000000000000: 00000002 00000000 00010000 0001 01 16043187 @libredroid/sensors.sock
+[lrd-sensord] LibreDroid Linux IIO Sensor Suite running on @libredroid/sensors.sock
+[lrd-sensord] Accelerometer (Auto-Rotation), Proximity (Blanking), ALS (Auto-Brightness)
+[lrd-sensord] Stopped cleanly
+--- 6. lrd-wakelockd startup + abstract socket bind ---
+0000000000000000: 00000002 00000000 00010000 0001 01 16047356 @libredroid/power.sock
+[lrd-wakelockd] LibreDroid Mobile Power Governor active on @libredroid/power.sock
+[lrd-wakelockd] S2Idle Sleep Governor & Battery Safeguard (80% cap) active
+[lrd-wakelockd] Stopped cleanly
+--- 7. lrd-attestation-warning.sh on device ---
+{"spoofing":"disabled","policy":"honest-failure","attestation":"RATS/EAT"}
+WARNING: this app requires proprietary Play Integrity attestation.
+TALOS does not spoof device fingerprints; the app will report its real verdict.
+Use an open RATS/EAT attestation flow where the app supports it.
+--- cleanup ---
+ON_DEVICE_ALL_PASS

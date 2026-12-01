@@ -29,7 +29,7 @@
            remote="libredroid"
            revision="master" />
 
-  <!-- 2. MicroG Sovereign Play Integrity & Services Passthrough -->
+  <!-- 2. MicroG Compatibility Services (honest attestation; no Play Integrity spoofing) -->
   <project path="packages/apps/GmsCore"
            name="microg/GmsCore"
            remote="libredroid"

@@ -54,7 +54,7 @@ The following open items were pulled directly from current tracked files and loc
   - `L16`: `UNSIGNED SELF-CHECK` (`self (github-actions@ubuntu-24.04)`) for `cce901dfa964d9ffe3f1d85186c7cb4173c61570`.
   - `L17`: `SIGNED SELF-CHECK` (`project-signer@offline-workstation`) for `cce901dfa964d9ffe3f1d85186c7cb4173c61570`.
 - There are **zero `INDEPENDENT VERIFICATION` rows** in the table (`L14-18`).
-- `repro/THIRD-PARTY-VERIFICATIONS.md:25`: Narrative note is also stale — it still claims `there are zero SIGNED SELF-CHECKS` and `The store signing key is UNPINNED`, despite `L17` and `store/keys/fingerprint.txt:1` now being pinned and signed.
+- `repro/THIRD-PARTY-VERIFICATIONS.md:26`: The stale narrative note claiming `zero SIGNED SELF-CHECKS` and an `UNPINNED` store key has been corrected to report two signed self-checks against the pinned fingerprint, while retaining that zero `INDEPENDENT VERIFICATION` rows exist and that production signing custody is still gated on `C.0`.
 
 ### 2.5. Cellular Telephony Matrix Verification (`mobile/telephony/SUPPORT.md`, `mobile/telephony/support.yaml`)
 - `mobile/telephony/SUPPORT.md:16-24` (backed by `mobile/telephony/support.yaml:4-115`):
@@ -107,8 +107,8 @@ The six constitutional sovereign aims referenced below are defined in [`CHARTER.
 - **`C.3` — DONE: Resolve broken [`flake.nix`](../flake.nix) / [`flake.lock`](../flake.lock) (`2c32149` / `5a9ff03`):**
   [`flake.lock`](../flake.lock) referenced a nonexistent `nixpkgs` commit (`205a52458428d015e123c75d869a05ced640b8a5`) and a synthetic `narHash`. Both broken flake files were removed in PR #3 (`2c32149` / `5a9ff03`) with [`repro/README.md`](../repro/README.md) documenting Docker as the supported hermetic path.
 - **Candidate C Future Cleanup Items (Post-C.2, Out of C.2 Scope):**
-  - **Cleanup:** Remove pre-rewrite attestations from [`repro/`](../repro) (`2ae350f`, `36901f`, `cce901d`). They are unreachable and serve no purpose but clutter the attestation directory.
-  - **Cleanup:** Refine `find_release` ordering in [`.github/workflows/repro-independent.yml`](../.github/workflows/repro-independent.yml) before adding a second reachable attestation (currently stops at the first lexicographical reachable `repro/attestation-*.json` when no release tag exists).
+  - **Cleanup deferred:** Pre-rewrite attestations (`2ae350f`, `36901f`, `cce901d`) are unreachable but are referenced by the historical verification ledger and `repro/README.md`; they are retained as historical records rather than deleted.
+  - **Cleanup done:** `find_release` in [`.github/workflows/repro-independent.yml`](../.github/workflows/repro-independent.yml) now selects attestations whose commit is reachable, preferentially verifies their detached signature against the pinned key, and orders remaining candidates by signed status, commit timestamp, and SHA instead of stopping at the first lexicographical match.
 
 ---
 

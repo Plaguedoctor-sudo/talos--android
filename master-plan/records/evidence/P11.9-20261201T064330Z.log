@@ -1,0 +1,6 @@
+=== P11.9 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Fuzz harnesses exist but static analysis (clang-tidy/Coverity) was not run and no no-crash proof exists.
+PLAN TEST: Fuzz targets; static analysis; no crashes. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

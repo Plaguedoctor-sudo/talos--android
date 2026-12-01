@@ -1,0 +1,6 @@
+=== P21.1 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Only demo-artifact reproducibility exists; no full OS builds are byte-identical.
+PLAN TEST: Two independent builds byte-identical for all artifacts. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

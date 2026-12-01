@@ -55,6 +55,30 @@ TALOS / LibreMobile OS rejects overbroad marketing claims such as "fully open" o
 
 ---
 
+## 2.5 Honest Support Tiers for Tested Reference Devices
+
+Statuses are for the **TALOS software stack**, not for the stock vendor OS.
+`PASS` requires a TALOS-side test result; `FAIL` means a test was run and did not
+satisfy the feature; `UNTESTED` means no TALOS-side test exists. Every cell cites
+an evidence item from the list below.
+
+| Device | Boot | Calls | SMS | Data | Wi-Fi | BT | Camera | Audio | Suspend | Encryption | Verified boot |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| OnePlus OPD2304 (`OP5DA6L1`) | FAIL [E1] | UNTESTED [E2] | UNTESTED [E2] | UNTESTED [E2] | UNTESTED [E2] | UNTESTED [E2] | UNTESTED [E1] | UNTESTED [E1] | UNTESTED [E1] | UNTESTED [E1] | FAIL [E1] |
+| Samsung SM-M145F (`a05s`) | FAIL [E3] | UNTESTED [E4] | UNTESTED [E4] | UNTESTED [E4] | UNTESTED [E5] | UNTESTED [E5] | UNTESTED [E3] | UNTESTED [E3] | UNTESTED [E3] | UNTESTED [E3] | FAIL [E3] |
+
+Evidence items:
+
+- **E1** — `master-plan/records/evidence/device-OP5DA6L1/hardware-surface-audit-OP5DA6L1.md`
+- **E2** — `master-plan/records/evidence/device-OP5DA6L1/on-device-aarch64-test-20261201T103252Z.log`
+- **E3** — `master-plan/records/evidence/device-R9ZX805CYKX/surface-probe-R9ZX805CYKX.log`
+- **E4** — `master-plan/records/evidence/device-R9ZX805CYKX/on-device-aarch64-test-R9ZX805CYKX.log`
+- **E5** — `master-plan/records/evidence/P20.4-hil-device-100cycles-20261201T124720Z.log`
+
+TALOS itself currently boots only in QEMU (`master-plan/records/evidence/P20.3-qemu-os-20261201T120417Z.log`); no reference device boots a TALOS image. Stock bootloader state is recorded in E1/E3 and must not be confused with TALOS verified boot.
+
+---
+
 ## 3. Subsystem Firmware Provenance & Blob Inventories
 
 ### Tier B Devices

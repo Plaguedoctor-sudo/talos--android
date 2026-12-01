@@ -20,9 +20,9 @@
 #include <sys/stat.h>
 #include <signal.h>
 #include <time.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/firewall.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/firewall.sock"
+#define SOCK_NAME "firewall.sock"
 #define MAX_RULES 64
 #define MAX_APPS 32
 #define MAX_AUDIT_LOGS 16
@@ -331,19 +331,20 @@ static void handle_client(int cfd) {
     }
     else if (strcmp(cmd, "app-policies") == 0 || strcmp(cmd, "apps") == 0) {
         char list_buf[3500] = {0};
-        int offset = 0;
-        offset += snprintf(list_buf + offset, sizeof(list_buf) - offset, "[");
+        size_t offset = 0;
+        lrd_appendf(list_buf, sizeof(list_buf), &offset, 1, "[");
         for (int i = 0; i < g_fw.app_count; i++) {
-            offset += snprintf(list_buf + offset, sizeof(list_buf) - offset,
+            if (!lrd_appendf(list_buf, sizeof(list_buf), &offset, 1,
                 "%s{\"app_id\":\"%s\",\"name\":\"%s\",\"mode\":\"%s\",\"is_container\":%s,\"rx\":%llu,\"tx\":%llu}",
                 (i > 0) ? "," : "",
                 g_fw.apps[i].app_id, g_fw.apps[i].name,
                 g_fw.apps[i].mode,
                 g_fw.apps[i].is_container ? "true" : "false",
-                g_fw.apps[i].rx_bytes, g_fw.apps[i].tx_bytes);
-            if (offset >= (int)sizeof(list_buf) - 200) break;
+                g_fw.apps[i].rx_bytes, g_fw.apps[i].tx_bytes)) {
+                break;
+            }
         }
-        snprintf(list_buf + offset, sizeof(list_buf) - offset, "]");
+        lrd_appendf(list_buf, sizeof(list_buf), &offset, 0, "]");
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"count\":%d,\"policies\":%s}\n",
                  g_fw.app_count, list_buf);
     }
@@ -378,17 +379,19 @@ static void handle_client(int cfd) {
     }
     else if (strcmp(cmd, "audit") == 0) {
         char log_buf[3500] = {0};
-        int offset = 0;
-        offset += snprintf(log_buf + offset, sizeof(log_buf) - offset, "[");
+        size_t offset = 0;
+        lrd_appendf(log_buf, sizeof(log_buf), &offset, 1, "[");
         for (int i = 0; i < g_fw.audit_count; i++) {
-            offset += snprintf(log_buf + offset, sizeof(log_buf) - offset,
+            if (!lrd_appendf(log_buf, sizeof(log_buf), &offset, 1,
                 "%s{\"ts\":\"%s\",\"src\":\"%s\",\"dst\":\"%s\",\"dport\":%d,\"proto\":\"%s\",\"reason\":\"%s\"}",
                 (i > 0) ? "," : "",
                 g_fw.audit_log[i].timestamp, g_fw.audit_log[i].src,
                 g_fw.audit_log[i].dst, g_fw.audit_log[i].dport,
-                g_fw.audit_log[i].proto, g_fw.audit_log[i].reason);
+                g_fw.audit_log[i].proto, g_fw.audit_log[i].reason)) {
+                break;
+            }
         }
-        snprintf(log_buf + offset, sizeof(log_buf) - offset, "]");
+        lrd_appendf(log_buf, sizeof(log_buf), &offset, 0, "]");
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"drops_total\":%d,\"recent_drops\":%s}\n",
                  g_fw.drops_total, log_buf);
     }
@@ -409,37 +412,10 @@ int main(int argc, char **argv) {
     signal(SIGTERM, sig_handler);
     signal(SIGPIPE, SIG_IGN);
 
-    mkdir("/run/libredroid", 0755);
-    mkdir("/tmp/libredroid", 0755);
-
-    int sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+    int sfd = lrd_bind_unix_socket(SOCK_NAME, 0755, 0666, active_sock_path, sizeof(active_sock_path), NULL, 0);
     if (sfd < 0) {
-        perror("socket");
+        perror("bind firewall.sock");
         exit(1);
-    }
-
-    struct sockaddr_un addr;
-    memset(&addr, 0, sizeof(addr));
-    addr.sun_family = AF_UNIX;
-    strncpy(addr.sun_path, SOCK_PATH, sizeof(addr.sun_path) - 1);
-
-    unlink(SOCK_PATH);
-    if (bind(sfd, (struct sockaddr *)&addr, sizeof(addr)) == 0) {
-        strncpy(active_sock_path, SOCK_PATH, sizeof(active_sock_path) - 1);
-        chmod(SOCK_PATH, 0666);
-    } else {
-        // Fallback to /tmp
-        memset(&addr, 0, sizeof(addr));
-        addr.sun_family = AF_UNIX;
-        strncpy(addr.sun_path, FALLBACK_SOCK, sizeof(addr.sun_path) - 1);
-        unlink(FALLBACK_SOCK);
-        if (bind(sfd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-            perror("bind fallback");
-            close(sfd);
-            exit(1);
-        }
-        strncpy(active_sock_path, FALLBACK_SOCK, sizeof(active_sock_path) - 1);
-        chmod(FALLBACK_SOCK, 0666);
     }
 
     if (listen(sfd, 16) < 0) {
@@ -472,6 +448,6 @@ int main(int argc, char **argv) {
 
     printf("\n[lrd-firewalld] Shutting down...\n");
     close(sfd);
-    unlink(active_sock_path);
+    lrd_unlink_unix_socket(active_sock_path);
     return 0;
 }
