@@ -7,6 +7,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 [![REUSE Status](https://img.shields.io/badge/REUSE-compliant-blue.svg)](REUSE.toml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-orange.svg)](LICENSES/GPL-3.0-or-later.txt)
+[![Open Source: GPL-3.0-or-later](https://img.shields.io/badge/open%20source-GPL-3.0-or-later-brightgreen.svg)](LICENSES/GPL-3.0-or-later.txt)
 [![Governance: Sovereign Commons](https://img.shields.io/badge/governance-antimonopoly%20commons-purple.svg)](GOVERNANCE.md)
 [![Target Platform](https://img.shields.io/badge/target-ARM64--v8a%20Treble%20A%2FB-red.svg)](HARDWARE.md)
 [![Hardware Matrix](https://img.shields.io/badge/hardware-tiered%20certification-blue.svg)](HARDWARE.md)
