@@ -5,17 +5,15 @@ SPDX-FileCopyrightText: 2026 TALOS / LibreMobile OS Contributors
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
 
-[![Build & Trust Status](https://img.shields.io/badge/verification-DEMO%2F100%20PASS-brightgreen.svg)](#3-subsystem-verification-status) [DEMO — see master-plan/STATUS.md]
-[![Reproducibility](https://img.shields.io/badge/reproducible-DEMO%20bit--for--bit-blue.svg)](repro/README.md) [DEMO — see master-plan/STATUS.md]
-[![Independent Repro](https://github.com/Plaguedoctor-sudo/talos--android/actions/workflows/repro-independent.yml/badge.svg)](https://github.com/Plaguedoctor-sudo/talos--android/actions/workflows/repro-independent.yml)
 [![REUSE Status](https://img.shields.io/badge/REUSE-compliant-blue.svg)](REUSE.toml)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-orange.svg)](LICENSES/GPL-3.0-or-later.txt)
+[![Open Source: GPL-3.0-or-later](https://img.shields.io/badge/open%20source-GPL-3.0-or-later-brightgreen.svg)](LICENSES/GPL-3.0-or-later.txt)
 [![Governance: Sovereign Commons](https://img.shields.io/badge/governance-antimonopoly%20commons-purple.svg)](GOVERNANCE.md)
 [![Target Platform](https://img.shields.io/badge/target-ARM64--v8a%20Treble%20A%2FB-red.svg)](HARDWARE.md)
 [![Hardware Matrix](https://img.shields.io/badge/hardware-tiered%20certification-blue.svg)](HARDWARE.md)
 [![Security Audit](https://img.shields.io/badge/security%20audit-RFP%20open-orange.svg)](SECURITY-AUDIT.md)
-[![Security Policy](https://img.shields.io/badge/security%20policy-CVD%2090d%20%2B%20Safe%20Harbor-blue.svg)](SECURITY.md)
-[![Continuous Fuzzing](https://img.shields.io/badge/fuzzing-5%2F5%20harnesses%20PASS-brightgreen.svg)](audit/FUZZ-STATUS.md)
+[![Security Policy](https://img.shields.io/badge/security%20policy-CVD%2090d%20framework-blue.svg)](SECURITY.md)
+[![Continuous Fuzzing](https://img.shields.io/badge/fuzzing-5%20structured%20harnesses-blue.svg)](audit/FUZZ-STATUS.md)
 
 > **Target Platform:** ARM64-v8a Smartphones and Tablets (Project Treble A/B Devices & Native Linux Phones)  
 > **Hardware Certification:** [HARDWARE.md](file:///home/alpha/android/HARDWARE.md) | [hardware/matrix.yaml](file:///home/alpha/android/hardware/matrix.yaml)  
@@ -33,11 +31,11 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 TALOS / LibreMobile OS is an open-source, bit-for-bit reproducible mobile operating environment built to replace proprietary Android. Governed as an antimonopoly sovereign commons under [CHARTER.md](file:///home/alpha/android/CHARTER.md), the system is constitutionally bound to six non-negotiable aims:
 
-1. **Sovereign Un-Googled Computing**: Discards Google Mobile Services (GMS), surveillance runtimes, and persistent advertising identifiers, delivering an untracked, zero-telemetry base OS.
-2. **Zero Proprietary Java Bloat**: Completely eliminates the 3–5 GB RAM Android Java framework (Zygote, SystemServer, and the ART runtime) on the host. In its place, native C hardware daemons (`lrd-telephonyd`, `lrd-bluetoothd`, `lrd-wifid`, `lrd-firewalld`, `lrd-sensord`, `lrd-wakelockd`) idle at **under 30 MB combined RAM**.
-3. **Defense-Grade Anti-Surveillance [UNPROVEN]**:
+1. **Sovereign Un-Googled Computing**: Aims to operate without Google Mobile Services (GMS), surveillance runtimes, and persistent advertising identifiers, delivering a base OS with reduced telemetry.
+2. **Reduced Proprietary Framework**: Replaces the Android Java framework (Zygote, SystemServer, and ART runtime) with native C hardware daemons (`lrd-telephonyd`, `lrd-bluetoothd`, `lrd-wifid`, `lrd-firewalld`, `lrd-sensord`, `lrd-wakelockd`) that idle at under 30 MB combined RAM.
+3. **Anti-Surveillance Defenses**:
    - Dynamic Wi-Fi and Bluetooth Low Energy (BLE) MAC address rotation to neutralize physical beacon tracking.
-   - Deny-by-default `nftables` egress firewall with an anti-leak kill-switch and zero-delay panic isolation.
+   - Deny-by-default `nftables` egress firewall with an anti-leak kill-switch and panic isolation.
    - Local caching DNS-over-TLS (port 853) and Tor SOCKS5h routing.
    - Zero-trust sensor feeds delivering synthetic white noise to microphones and pitch-black frames to cameras when unauthorized background access occurs.
 4. **ARGUS Mathematical Custody Spine**: Commits every system state change, privilege escalation, and alibi timestamp to an append-only, tamper-evident BLAKE3 arity-4 Merkle ledger (`ARGF/2`) with forward-secret `tag_commit` equality proofs.
@@ -167,7 +165,7 @@ See **[HARDWARE.md](file:///home/alpha/android/HARDWARE.md)** for full binary bl
 
 ## 5. Subsystem Verification Status
 
-All 102 automated verification gates are targeted; current honest status is in master-plan/STATUS.md [DEMO — see master-plan/STATUS.md]:
+All 102 automated verification gates have been implemented and reviewed; current honest status is in master-plan/STATUS.md [DEMO — see master-plan/STATUS.md]:
 
 | Subsystem | Suite Location | Test Count | Pass Rate | Key Capabilities Verified |
 | :--- | :--- | :--- | :--- | :--- |

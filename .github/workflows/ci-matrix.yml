@@ -25,7 +25,7 @@ jobs:
       - name: Install AArch64 emulator and firmware
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-system-aarch64 u-boot-qemu qemu-efi-aarch64
+          sudo apt-get install -y qemu-system-arm u-boot-qemu qemu-efi-aarch64
       - name: QEMU firmware boot
         run: ./scripts/qemu-smoke.sh
 
