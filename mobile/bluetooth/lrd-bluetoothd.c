@@ -192,8 +192,8 @@ static void handle_client(int cfd) {
         if (strcmp(arg1, "on") == 0) {
             g_bt.powered = 1;
             if (g_real_bluez_detected) {
-                int r = system("bluetoothctl power on >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"bluetoothctl", "power", "on", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"powered\":true}\n");
         } else if (strcmp(arg1, "off") == 0) {
@@ -203,8 +203,8 @@ static void handle_client(int cfd) {
                 g_bt.devices[i].connected = 0;
             }
             if (g_real_bluez_detected) {
-                int r = system("bluetoothctl power off >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"bluetoothctl", "power", "off", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"powered\":false}\n");
         } else {
@@ -217,15 +217,15 @@ static void handle_client(int cfd) {
         } else if (strcmp(arg1, "on") == 0 || strcmp(arg1, "start") == 0 || strlen(arg1) == 0) {
             g_bt.discovering = 1;
             if (g_real_bluez_detected) {
-                int r = system("bluetoothctl scan on >/dev/null 2>&1 &");
-                (void)r;
+                char *argv[] = {"bluetoothctl", "scan", "on", NULL};
+                (void)lrd_exec_quiet(argv, 1);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"discovering\":true,\"message\":\"Bluetooth discovery active\"}\n");
         } else if (strcmp(arg1, "off") == 0 || strcmp(arg1, "stop") == 0) {
             g_bt.discovering = 0;
             if (g_real_bluez_detected) {
-                int r = system("bluetoothctl scan off >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"bluetoothctl", "scan", "off", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"discovering\":false}\n");
         }
@@ -274,10 +274,8 @@ static void handle_client(int cfd) {
                 dev->paired = 1;
                 dev->trusted = 1;
                 if (g_real_bluez_detected) {
-                    char cmd_sys[256];
-                    snprintf(cmd_sys, sizeof(cmd_sys), "bluetoothctl pair %s >/dev/null 2>&1", arg1);
-                    int r = system(cmd_sys);
-                    (void)r;
+                    char *argv[] = {"bluetoothctl", "pair", arg1, NULL};
+                    (void)lrd_exec_quiet(argv, 0);
                 }
                 snprintf(resp, sizeof(resp),
                     "{\"status\":\"ok\",\"mac\":\"%s\",\"paired\":true,\"trusted\":true}\n", dev->mac);
@@ -294,10 +292,8 @@ static void handle_client(int cfd) {
             } else {
                 dev->connected = 1;
                 if (g_real_bluez_detected) {
-                    char cmd_sys[256];
-                    snprintf(cmd_sys, sizeof(cmd_sys), "bluetoothctl connect %s >/dev/null 2>&1", arg1);
-                    int r = system(cmd_sys);
-                    (void)r;
+                    char *argv[] = {"bluetoothctl", "connect", arg1, NULL};
+                    (void)lrd_exec_quiet(argv, 0);
                 }
                 snprintf(resp, sizeof(resp),
                     "{\"status\":\"ok\",\"mac\":\"%s\",\"connected\":true,\"profile\":\"%s\"}\n",
@@ -323,10 +319,8 @@ static void handle_client(int cfd) {
             } else {
                 dev->connected = 0;
                 if (g_real_bluez_detected) {
-                    char cmd_sys[256];
-                    snprintf(cmd_sys, sizeof(cmd_sys), "bluetoothctl disconnect %s >/dev/null 2>&1", arg1);
-                    int r = system(cmd_sys);
-                    (void)r;
+                    char *argv[] = {"bluetoothctl", "disconnect", arg1, NULL};
+                    (void)lrd_exec_quiet(argv, 0);
                 }
                 snprintf(resp, sizeof(resp),
                     "{\"status\":\"ok\",\"mac\":\"%s\",\"connected\":false}\n", dev->mac);

@@ -410,7 +410,12 @@ def test_blocklist_build_update_and_false_positive_guard(trackers_db, tmp_path):
 
     nft_rules = render_nftables_blocklist(bl_a)
     assert "table inet talos_tracker_guard" in nft_rules
-    assert "googleads.g.doubleclick.net" in nft_rules
+    nft_domains = [
+        ln.split()[1]
+        for ln in nft_rules.splitlines()
+        if ln.startswith("# ") and len(ln.split()) >= 2
+    ]
+    assert any(d == "googleads.g.doubleclick.net" for d in nft_domains)
 
     # Valid monotonic catalog update succeeds
     incoming_ok = {
@@ -485,7 +490,13 @@ def test_blocklist_build_update_and_false_positive_guard(trackers_db, tmp_path):
     ])
     assert rc == 0
     assert out_db.is_file()
-    assert "telemetry.example.net" in out_dom.read_text(encoding="utf-8").splitlines()
-    assert "telemetry.example.net" in out_nft.read_text(encoding="utf-8")
+    dom_lines = out_dom.read_text(encoding="utf-8").splitlines()
+    assert any(line == "telemetry.example.net" for line in dom_lines)
+    nft_lines = [
+        ln.split()[1]
+        for ln in out_nft.read_text(encoding="utf-8").splitlines()
+        if ln.startswith("# ") and len(ln.split()) >= 2
+    ]
+    assert any(d == "telemetry.example.net" for d in nft_lines)
 
 

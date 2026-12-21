@@ -264,10 +264,10 @@ static void handle_client(int cfd) {
                 g_state.is_emergency_call = emergency;
                 g_state.call_start_time = time(NULL);
                 if (g_real_modem_detected) {
-                    char mcmd[512];
-                    snprintf(mcmd, sizeof(mcmd), "mmcli -m %s --voice-create-call=\"number=%s\" >/dev/null 2>&1", g_modem_index, arg1);
-                    int ret = system(mcmd);
-                    (void)ret;
+                    char call_arg[128];
+                    snprintf(call_arg, sizeof(call_arg), "--voice-create-call=number=%s", arg1);
+                    char *argv[] = {"mmcli", "-m", g_modem_index, call_arg, NULL};
+                    (void)lrd_exec_quiet(argv, 0);
                 }
                 snprintf(resp, sizeof(resp),
                     "{\"status\":\"ok\",\"call\":\"active\",\"number\":\"%s\",\"emergency\":%s,\"audio_routing\":\"earpiece_voice\"}\n",
@@ -284,10 +284,8 @@ static void handle_client(int cfd) {
             g_state.active_call_number[0] = '\0';
             g_state.is_emergency_call = 0;
             if (g_real_modem_detected) {
-                char mcmd[256];
-                snprintf(mcmd, sizeof(mcmd), "mmcli -m %s --voice-hangup-all >/dev/null 2>&1", g_modem_index);
-                int ret = system(mcmd);
-                (void)ret;
+                char *argv[] = {"mmcli", "-m", g_modem_index, "--voice-hangup-all", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp),
                 "{\"status\":\"ok\",\"call\":\"terminated\",\"duration_sec\":%ld}\n", (long)duration);

@@ -15,6 +15,7 @@
 #define LRD_SOCK_H
 
 #include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <stdarg.h>
 #include <stddef.h>
@@ -24,6 +25,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/un.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 static inline size_t lrd_collect_run_dirs(const char *dirs[4]) {
@@ -287,6 +289,39 @@ static inline int lrd_appendf(
     }
     *pos += (size_t)n;
     return 1;
+}
+
+static inline int lrd_exec_quiet(char *const argv[], int detach) {
+    pid_t pid = fork();
+    if (pid < 0) {
+        return -1;
+    }
+    if (pid == 0) {
+        if (detach) {
+            pid_t grand = fork();
+            if (grand < 0) {
+                _exit(127);
+            }
+            if (grand > 0) {
+                _exit(0);
+            }
+        }
+        int devnull = open("/dev/null", O_RDWR);
+        if (devnull >= 0) {
+            dup2(devnull, STDIN_FILENO);
+            dup2(devnull, STDOUT_FILENO);
+            dup2(devnull, STDERR_FILENO);
+            if (devnull > STDERR_FILENO) {
+                close(devnull);
+            }
+        }
+        execvp(argv[0], argv);
+        _exit(127);
+    }
+    int status = 0;
+    while (waitpid(pid, &status, 0) < 0 && errno == EINTR) {
+    }
+    return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
 
 #endif /* LRD_SOCK_H */

@@ -243,16 +243,16 @@ static void handle_client(int cfd) {
         if (strcmp(arg1, "on") == 0) {
             g_wifi.powered = 1;
             if (g_real_wifi_detected) {
-                int r = system("nmcli radio wifi on >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"nmcli", "radio", "wifi", "on", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"powered\":true}\n");
         } else if (strcmp(arg1, "off") == 0) {
             g_wifi.powered = 0;
             g_wifi.state = 0; // DISCONNECTED
             if (g_real_wifi_detected) {
-                int r = system("nmcli radio wifi off >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"nmcli", "radio", "wifi", "off", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"powered\":false}\n");
         } else {
@@ -296,14 +296,13 @@ static void handle_client(int cfd) {
             snprintf(g_wifi.dns, sizeof(g_wifi.dns), "127.0.0.1");
 
             if (g_real_wifi_detected) {
-                char syscmd[256];
                 if (strlen(arg2) > 0) {
-                    snprintf(syscmd, sizeof(syscmd), "nmcli dev wifi connect \"%s\" password \"%s\" >/dev/null 2>&1 &", arg1, arg2);
+                    char *argv[] = {"nmcli", "dev", "wifi", "connect", arg1, "password", arg2, NULL};
+                    (void)lrd_exec_quiet(argv, 1);
                 } else {
-                    snprintf(syscmd, sizeof(syscmd), "nmcli dev wifi connect \"%s\" >/dev/null 2>&1 &", arg1);
+                    char *argv[] = {"nmcli", "dev", "wifi", "connect", arg1, NULL};
+                    (void)lrd_exec_quiet(argv, 1);
                 }
-                int r = system(syscmd);
-                (void)r;
             }
 
             snprintf(resp, sizeof(resp),
@@ -317,8 +316,8 @@ static void handle_client(int cfd) {
         g_wifi.connected_bssid[0] = '\0';
         g_wifi.ip_addr[0] = '\0';
         if (g_real_wifi_detected) {
-            int r = system("nmcli dev disconnect wlan0 >/dev/null 2>&1");
-            (void)r;
+            char *argv[] = {"nmcli", "dev", "disconnect", "wlan0", NULL};
+            (void)lrd_exec_quiet(argv, 0);
         }
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"state\":\"DISCONNECTED\"}\n");
     }
@@ -364,12 +363,14 @@ static void handle_client(int cfd) {
         init_mock_hotspot_clients();
 
         if (g_real_wifi_detected) {
-            char hcmd[512];
-            snprintf(hcmd, sizeof(hcmd),
-                "nmcli dev wifi hotspot ifname wlan0 ssid \"%s\" password \"%s\" >/dev/null 2>&1 &",
-                g_wifi.hotspot_ssid, g_wifi.hotspot_passphrase);
-            int r = system(hcmd);
-            (void)r;
+            char *argv[] = {
+                "nmcli", "dev", "wifi", "hotspot",
+                "ifname", "wlan0",
+                "ssid", g_wifi.hotspot_ssid,
+                "password", g_wifi.hotspot_passphrase,
+                NULL
+            };
+            (void)lrd_exec_quiet(argv, 1);
         }
 
         snprintf(resp, sizeof(resp),
@@ -384,8 +385,8 @@ static void handle_client(int cfd) {
         g_wifi.hotspot_active = 0;
         g_wifi.client_count = 0;
         if (g_real_wifi_detected) {
-            int r = system("nmcli connection down Hotspot >/dev/null 2>&1 || true");
-            (void)r;
+            char *argv[] = {"nmcli", "connection", "down", "Hotspot", NULL};
+            (void)lrd_exec_quiet(argv, 0);
         }
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"hotspot_active\":false,\"message\":\"Hotspot tethering stopped\"}\n");
     }
