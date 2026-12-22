@@ -1,0 +1,4 @@
+→ probing for a raw FDT (needs root)…
+→ no root — falling back to /proc/device-tree over toybox tar
+  ✓ 1 nodes/files extracted
+  ✓ reconstructed 1128 nodes into device.dts

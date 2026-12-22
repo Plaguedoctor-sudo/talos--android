@@ -1,0 +1,25 @@
+=== P5.7 cross-compile daemons — 20261201T065323Z ===
+--- make build-daemons-cross ---
+rc=0
+ARCH GATE: no x86-64 ELFs in target artifacts. All clear.
+✔ all shipped daemons are AArch64 ELFs
+--- all target ELFs ---
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=5781e368eb1efd42c9f1aae1e8778dda222e0c31, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=5faffd3f126140de90e66a49bba4634d76e410d7, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=733154e6c5842c18dfd9178923b945d31c30f7ba, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=84dab2059e77a8b333f8c459041d758054402286, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=ab7ac2a75c72be52cf4ae7827ac504722ef92dff, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=ac8524db6d91eabbff68f66989912d76251ff2c5, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=ccd9e75e0d1e2f95d4c1e7fab34f50f2bbf85352, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=d22b1bfac492e2a605c72ae0b43ee0de8228ecc7, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=e8aaa3cff4647c8466e687533450128a9a3520d0, for GNU/Linux 3.7.0, not stripped
+      1 ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked, BuildID[sha1]=fc9be103ffc543b1a191ab602cdad7f2184030a4, for GNU/Linux 3.7.0, not stripped
+--- x86 in release ---
+0
+--- arch gate ---
+ARCH GATE: no x86-64 ELFs in target artifacts. All clear.
+arch rc=0
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 0 warning(s).

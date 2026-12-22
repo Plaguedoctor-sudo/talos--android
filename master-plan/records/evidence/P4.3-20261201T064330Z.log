@@ -1,0 +1,6 @@
+=== P4.3 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: Requires a physical reference device, serial console and lab measurements; no device or lab is available in this environment.
+PLAN TEST: Each device bricked and recovered 3 times; procedure documented. `[HW]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

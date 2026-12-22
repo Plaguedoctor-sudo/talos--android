@@ -1,0 +1,34 @@
+# Pinned AArch64 cross-toolchain packages (Ubuntu noble).
+# Format: SHA-256  exact-deb-filename
+f545dc75df4b24ddc9bcd41e650d08fb6dd26bfbc08604cde3be2e7a04c3b8ef  binutils-aarch64-linux-gnu_2.42-4ubuntu2.11_amd64.deb
+8f1c43b47462f3afcf2d68fe444ecbe301272aac76139442204f5afd2ca48f54  binutils-common_2.42-4ubuntu2.11_amd64.deb
+6aafe2a7820e497263d871519326dc3e5bcecc0583cc49852c05abda8c1d2e55  cpp-13-aarch64-linux-gnu_13.3.0-6ubuntu2~24.04.1cross1_amd64.deb
+154d549389d13010bc0ef2e89c7870e22c4193afa69335f8e57c5fc891e75578  gcc-13-aarch64-linux-gnu_13.3.0-6ubuntu2~24.04.1cross1_amd64.deb
+2246058ef9d122c26c9ae9b2ab6843d2504806e68e45c7842dd30dda15e94723  gcc-13-aarch64-linux-gnu-base_13.3.0-6ubuntu2~24.04.1cross1_amd64.deb
+02676468c2f71d57be2fbd6e6f74462ab419a49db15a1b1f031b2460a2954cd3  gcc-13-cross-base_13.3.0-6ubuntu2~24.04.1cross1_all.deb
+4e6c8886c95e5dc4a96e092e5431bbd3c1a2a265cd388a65599fe8d15fbe712a  gcc-aarch64-linux-gnu_4%3a13.2.0-7ubuntu1_amd64.deb
+7e65c44cda6a9c3be17f5042fe1f0e403d9c959797f3d876345a9c66310724d3  libasan8-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+1c24a0d6dfcd52492797f8f534a5d696bc70a58e214d16796ec823b417c36ac3  libatomic1-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+d821b41fc59cb4978ecd53bc83e5c964ac15d305c8d2ac4c8a35aebe55010fb9  libc6_2.39-0ubuntu8.12_amd64.deb
+76547cb8a4d7f057e23dcade45a17fc0f3d5c2fa0d3ff125bca56f7c4ecd7a07  libc6-arm64-cross_2.39-0ubuntu8cross1_all.deb
+04c6956de42669a53e620ad04a32475ea0bd4325808c227bf5ba52498f0d3f90  libc6-dev-arm64-cross_2.39-0ubuntu8cross1_all.deb
+454456436ca767817a860557263d7cc2489f0a410f03efff4c0bb236d579ec09  libcc1-0_14.2.0-4ubuntu2~24.04.1_amd64.deb
+eda9d79e18170fd46ee0ed62aa391f52bfe8c1a336d53162f2e1c0a675af548f  libgcc-13-dev-arm64-cross_13.3.0-6ubuntu2~24.04.1cross1_all.deb
+aa7fadbe33b78bcf99885318040601c550c208929565b179891d9a3cc2aa68cd  libgcc-s1_14.2.0-4ubuntu2~24.04.1_amd64.deb
+be13b35e1c56c4158817e668f442a363db6f4e13b2ffed1ef6cf91df9961e35d  libgcc-s1-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+285f8a505dfa8e1b33f357a9d8d3477ad35bf18c0b34771a6df4c25923f3ae0d  libgmp10_2%3a6.3.0+dfsg-2ubuntu6.1_amd64.deb
+8186dd15e27cb872f1d4b963c5adc68094e31b20f60a72211492424e0d3512a1  libgomp1-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+6165c11d179029ae33e12770a6667202f4a6d504b978610c9b3da0b2d165f0d5  libhwasan0-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+4e040926e50fb961fae9bf95660189d468336a4a17bc321872c434fc8f777e7f  libisl23_0.26-3build1.1_amd64.deb
+b0b309433d79b119987c3c7b84bbbbbf26650206e1f48d20cd009c4750b67757  libitm1-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+0cf79113f5d193ce9af2be2ff4b2c3b30dd4e55a0b6c47f7d28f6c849ff3aa60  libjansson4_2.14-2build2_amd64.deb
+b5fd148de67b79fd8308b51270f5cc6eef893d47aaaace297bf4680eeae96e32  liblsan0-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+cebe6098bb3d66fdacac9dc6fe406a651216d9c00f27c3f9c159d15d96cdf864  libmpc3_1.3.1-1build1.1_amd64.deb
+aebc1c8b69a1f98bb43dfc268daecd181116dbf40b13ee4e822eb4bdd52b493a  libmpfr6_4.2.1-1build1.1_amd64.deb
+e0bde78ba820853f76a9a7a8748ba8442f35b7d777a6a37c1bf29cbf203fefc0  libsframe1_2.42-4ubuntu2.11_amd64.deb
+a51f8de7829211db961a31f02158058ad1a95f92ac6d0a5dff6350e2821c54c0  libstdc++6_14.2.0-4ubuntu2~24.04.1_amd64.deb
+9a67551170ab1305e6ed4797f90bd0af5a696b0799b43aeac09e4ff11bfced67  libtsan2-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+1a5b3c11901ba5a65b8cadec57ca1af1b567df5bbe7d88d36b2da774fb939a48  libubsan1-arm64-cross_14.2.0-4ubuntu2~24.04.1cross1_all.deb
+dfcf25061e07aad7efd3f4f880ba5ad4d4d09ebe7fc8cc77ab6b8a161d6d4727  libzstd1_1.5.5+dfsg2-2build1.1_amd64.deb
+6a5a00b8ba8de66862e05493def87a5cbbb23b949601e45a5e3cbde56505cb6b  linux-libc-dev-arm64-cross_6.8.0-25.25cross1_all.deb
+376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9  zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb

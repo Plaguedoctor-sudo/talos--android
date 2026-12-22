@@ -1,0 +1,11 @@
+binary,source,build_log,sha256
+mobile/telephony/lrd-telephonyd,mobile/telephony/lrd-telephonyd.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,09b12339b75838cf4aa78dccbbbf603a019be4992d2aa804bba1a95216132b59
+mobile/telephony/lrd-telephony,mobile/telephony/lrd-telephony.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,b954760856a047ce100982ec783fa90c9d4f8de4421839c2ca795387c29e382a
+mobile/sensors/lrd-sensord,mobile/sensors/lrd-sensord.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,12bd62d304e08f692261ca5859b3ce42ed895b9081778a0b8dd3e5731582ec3d
+mobile/power/lrd-wakelockd,mobile/power/lrd-wakelockd.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,9cd3c355c7217e2d5ae216abc96b0c157e754a442216f5fdff06a4499be39ecc
+mobile/bluetooth/lrd-bluetoothd,mobile/bluetooth/lrd-bluetoothd.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,392216697606f36a20d8a8cc3fe3de3f088c8cd8a4135c3fff5503e7dca3bd6e
+mobile/bluetooth/lrd-bluetooth,mobile/bluetooth/lrd-bluetooth.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,3f535170d2b7d00ffa4318756d78708f7ba21bc52f397e6353de8fd93672e386
+mobile/wifi/lrd-wifid,mobile/wifi/lrd-wifid.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,7165e0fc8d13651a853a28132eb91570fed7adc879905617c12c85ae9326b8cd
+mobile/wifi/lrd-wifi,mobile/wifi/lrd-wifi.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,2835846cd570836f752e73e9fe588b9167edfa38410c3f0d8b28a6267cc7ae93
+mobile/firewall/lrd-firewalld,mobile/firewall/lrd-firewalld.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,0210f5d796bb801847169080c900c3bb05a8d99c4e2b11aeb2c3152a339b7b0b
+mobile/firewall/lrd-firewall,mobile/firewall/lrd-firewall.c,master-plan/records/evidence/P5.3-build-20261201T111509Z.log,914e31cebcc8ca02b10905fcf355285b3a60f31f5370b42ab0c8eb9379de2943

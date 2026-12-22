@@ -42,11 +42,6 @@ drm.service.enabled=true
 media.mediadrmservice.enable=true
 vendor.media.vdec.av1.enable=true
 
-# Play Integrity Certified Identity (Pixel 8 Pro / Galaxy S24 Ultra)
-ro.product.model=Pixel 8 Pro
-ro.product.brand=google
-ro.product.manufacturer=Google
-ro.build.type=user
-ro.build.tags=release-keys
-ro.boot.flash.locked=1
-ro.boot.verifiedbootstate=green
+# Honest Device Identity (no Play Integrity or bootloader-state spoofing)
+ro.build.type=userdebug
+ro.build.tags=test-keys

@@ -14,7 +14,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ## 1. Vision & Architectural Principles
 
-TALOS / LibreMobile OS is an uncompromised, defense-grade mobile operating system and audit spine designed to provide sovereign, verifiable personal computing without surveillance capitalism, proprietary platform gatekeeping, or telemetry.
+TALOS / LibreMobile OS is an uncompromised, defense-grade [UNPROVEN] mobile operating system and audit spine designed to provide sovereign, verifiable personal computing without surveillance capitalism, proprietary platform gatekeeping, or telemetry.
 
 The project roadmap coordinates engineering across four sovereign pillars:
 1. **Auditability & Integrity:** Tamper-evident, forward-secure forensic ledger (ARGUS ARGF/2) provable by third-party auditors.
@@ -34,7 +34,7 @@ timeline
     2027 Q1 : Task 5 Sovereign Attestation : PIF Demoted to TRANSITIONAL : ARGUS Telemetry : RATS Verifier PoC
     2027 Q2 : TALOS_PIF_DISABLE=1 Default : App Developer Outreach (PWA + FIDO2) : External Security Audit Retest
     2027 Q3 : pif.json Purged from Install Images : Native RATS HAL Broker Standard : Librem 5 v2 RISC-V Port
-    2027 Q4 : December 31 2027 Hard Sunset : Complete Spoofing Code Purge : 100% Sovereign Attestation
+    2027 Q4 : December 31 2027 Hard Sunset : Complete Spoofing Code Purge : 100% [ASPIRATIONAL] Sovereign Attestation
     2028+ : Post-Quantum ARGF/2 (ML-DSA) : OpenTitan Hardware Silicon Integration : Federated Ledger Verification
 ```
 
@@ -51,7 +51,7 @@ timeline
   - Binary translation bridge (`lrd-arm-bridge`) and container runtime.
   - BLE anti-tracking privacy shield and radio kill-switches (`lrd-bluetoothd`).
   - Wi-Fi MAC rotation and isolated hotspot gateway (`lrd-wifid`).
-  - Strict defense-grade nftables mobile firewall with Tor DNS and emergency zero-egress panic lockdown (`lrd-firewalld`).
+  - Strict defense-grade [UNPROVEN] nftables mobile firewall with Tor DNS and emergency zero-egress panic lockdown (`lrd-firewalld`).
 - **Acceptance Gate:** 100/100 automated mobile and trust verification tests passing (`make check`).
 
 ### Phase 2: Hermetic Reproducibility & Supply Chain Security (Status: COMPLETED)
@@ -67,7 +67,7 @@ timeline
   - **Surveillance-Free Funding Policy:** Explicit ban on adtech, data brokerage, and telemetry revenue.
   - **3-of-5 Multisig Releases:** Foundation key consensus required for release signatures.
 - **Project Structure:** Subsystem owner directory [MAINTAINERS.md](file:///home/alpha/android/MAINTAINERS.md), Contributor Covenant 2.1 [CODE_OF_CONDUCT.md](file:///home/alpha/android/CODE_OF_CONDUCT.md), DCO contributor workflows [CONTRIBUTING.md](file:///home/alpha/android/CONTRIBUTING.md), and trademark fork defense [TRADEMARK.md](file:///home/alpha/android/TRADEMARK.md).
-- **Compliance:** 100% REUSE-compliant SPDX attribution across all 349 files (`make reuse-lint`).
+- **Compliance:** 100% [CI — see REUSE.toml] REUSE-compliant SPDX attribution across all 349 files (`make reuse-lint`).
 
 ### Phase 4: Honest Hardware Certification (Status: COMPLETED)
 - **Tiered Provenance Matrix:** [HARDWARE.md](file:///home/alpha/android/HARDWARE.md) eliminating overbroad claims:

@@ -1,0 +1,6 @@
+=== P17.5 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No malware scanning harness or documented manual review process exists.
+PLAN TEST: Malware samples detected; review process documented. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

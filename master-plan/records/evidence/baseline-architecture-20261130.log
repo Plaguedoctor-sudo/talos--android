@@ -1,0 +1,41 @@
+UTC=2026-11-30T13:58:35Z
+COMMIT=6980cb5ff220ba435e71e1ec26151e46c67f2573
+--- file daemons ---
+mobile/telephony/lrd-telephonyd: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=a6cf98ab3b232ca30a94da72557d98038efb2984, for GNU/Linux 3.2.0, not stripped
+mobile/firewall/lrd-firewalld:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=cb74ee1d739c0d49f26ad960f532f4255c9d70f7, for GNU/Linux 3.2.0, not stripped
+mobile/sensors/lrd-sensord:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=fbe28c1c23bb61d76fe8e16b8a09a2c57d01d3bb, for GNU/Linux 3.2.0, not stripped
+--- image ---
+mobile/treble/output/libredroid-arm64-treble-system.img: Linux rev 1.0 ext4 filesystem data, UUID=6a2659b4-f389-edff-e907-35ebf5f96cef, volume name "system" (extents) (64bit) (large files) (huge files)
+mobile/release/boot-vidofnir-libremobile.img:            Android bootimg, kernel (0x1000), cmdline (=64S3,32N2,64N2 androidboot.verifiedbootstate=orange)
+mobile/release/vendor_boot-vidofnir-libremobile.img:     data
+--- image root ---
+      2   40755 (2)      0      0    4096 14-Nov-2023 18:13 .
+      2   40755 (2)      0      0    4096 14-Nov-2023 18:13 ..
+     11   40700 (2)      0      0   16384 14-Nov-2023 18:13 lost+found
+     12  120777 (7)   1000   1000      11 14-Nov-2023 18:13 bin
+     13  120777 (7)   1000   1000      11 14-Nov-2023 18:13 etc
+     14   40777 (2)   1000   1000    4096 14-Nov-2023 18:13 system
+
+--- image /system/bin ---
+     19   40777 (2)   1000   1000    4096 14-Nov-2023 18:13 .
+     14   40777 (2)   1000   1000    4096 14-Nov-2023 18:13 ..
+     20  100755 (1)   1000   1000    1466 14-Nov-2023 18:13 libredroid-bridge
+     21  100755 (1)   1000   1000     517 14-Nov-2023 18:13 lrd-actuator
+     22  100755 (1)   1000   1000    4150 14-Nov-2023 18:13 lrd-arm-bridge
+     23  100755 (1)   1000   1000   16696 14-Nov-2023 18:13 lrd-bluetooth
+     24  100755 (1)   1000   1000   27312 14-Nov-2023 18:13 lrd-bluetoothd
+     25  100755 (1)   1000   1000    3309 14-Nov-2023 18:13 lrd-cam
+     26  100755 (1)   1000   1000   16696 14-Nov-2023 18:13 lrd-firewall
+     27  100755 (1)   1000   1000   49744 14-Nov-2023 18:13 lrd-firewalld
+     28  100755 (1)   1000   1000    2818 14-Nov-2023 18:13 lrd-haptics
+     29  100755 (1)   1000   1000    5718 14-Nov-2023 18:13 lrd-osk
+     30  100755 (1)   1000   1000    2833 14-Nov-2023 18:13 lrd-pif-apply
+     31  100755 (1)   1000   1000    1961 14-Nov-2023 18:13 lrd-power
+     32  100755 (1)   1000   1000    2068 14-Nov-2023 18:13 lrd-sensor
+     33  100755 (1)   1000   1000   21840 14-Nov-2023 18:13 lrd-sensord
+     34  100755 (1)   1000   1000   16744 14-Nov-2023 18:13 lrd-telephony
+     35  100755 (1)   1000   1000   22248 14-Nov-2023 18:13 lrd-telephonyd
+     36  100755 (1)   1000   1000   23960 14-Nov-2023 18:13 lrd-wakelockd
+     37  100755 (1)   1000   1000   16696 14-Nov-2023 18:13 lrd-wifi
+     38  100755 (1)   1000   1000   32752 14-Nov-2023 18:13 lrd-wifid
+

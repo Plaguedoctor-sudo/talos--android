@@ -1,0 +1,10 @@
+=== Telemetry / unique-ID static and dynamic scan ===
+STATIC_SCAN PASS: zero analytics endpoints in production sources
+DYNAMIC_SCAN PASS: lrd-telephonyd binds no AF_INET socket
+DYNAMIC_SCAN PASS: lrd-bluetoothd binds no AF_INET socket
+DYNAMIC_SCAN PASS: lrd-wifid binds no AF_INET socket
+DYNAMIC_SCAN PASS: lrd-firewalld binds no AF_INET socket
+DYNAMIC_SCAN PASS: lrd-sensord binds no AF_INET socket
+DYNAMIC_SCAN PASS: lrd-wakelockd binds no AF_INET socket
+ID_SCAN PASS: no IMEI/Android ID/advertising ID in status output
+TELEMETRY_SCAN_PASS (partial: static + AF_UNIX-only dynamic; no packet capture)

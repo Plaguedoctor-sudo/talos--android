@@ -1,0 +1,10 @@
+=== Pinned toolchain ===
+aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a  /home/alpha/android/.deps/cross-root/usr/bin/aarch64-linux-gnu-gcc
+6c5478925062f999489196715f998d0bdab77b3f24b1d14474f0e72f71b3a2ea  scripts/cross-toolchain.manifest
+Pinned packages: 32
+=== Offline rebuild comparison ===
+lrd-telephonyd: 09b12339b75838cf4aa78dccbbbf603a019be4992d2aa804bba1a95216132b59
+lrd-wifid: 7165e0fc8d13651a853a28132eb91570fed7adc879905617c12c85ae9326b8cd
+lrd-firewalld: 0210f5d796bb801847169080c900c3bb05a8d99c4e2b11aeb2c3152a339b7b0b
+TOOLCHAIN_REPRO_PASS

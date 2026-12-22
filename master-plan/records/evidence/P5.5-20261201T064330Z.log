@@ -1,0 +1,6 @@
+=== P5.5 completion test — 2026-12-01T06:43:30Z ===
+STATUS: BLOCKED
+BLOCKER: No SPDX/CycloneDX SBOM and no grype/trivy scan with zero critical unpatched CVEs exists.
+PLAN TEST: SPDX/CycloneDX SBOM generated; `grype` or `trivy` shows no critical unpatched CVE. `[CI]`
+OWNER: operator / external prerequisite
+No evidence artifact exists that satisfies this test.

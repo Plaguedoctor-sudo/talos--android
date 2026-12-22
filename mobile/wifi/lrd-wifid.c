@@ -20,9 +20,9 @@
 #include <sys/stat.h>
 #include <signal.h>
 #include <time.h>
+#include "../common/lrd_sock.h"
 
-#define SOCK_PATH "/run/libredroid/wifi.sock"
-#define FALLBACK_SOCK "/tmp/libredroid/wifi.sock"
+#define SOCK_NAME "wifi.sock"
 #define MAX_APS 32
 #define MAX_HOTSPOT_CLIENTS 16
 
@@ -243,16 +243,16 @@ static void handle_client(int cfd) {
         if (strcmp(arg1, "on") == 0) {
             g_wifi.powered = 1;
             if (g_real_wifi_detected) {
-                int r = system("nmcli radio wifi on >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"nmcli", "radio", "wifi", "on", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"powered\":true}\n");
         } else if (strcmp(arg1, "off") == 0) {
             g_wifi.powered = 0;
             g_wifi.state = 0; // DISCONNECTED
             if (g_real_wifi_detected) {
-                int r = system("nmcli radio wifi off >/dev/null 2>&1");
-                (void)r;
+                char *argv[] = {"nmcli", "radio", "wifi", "off", NULL};
+                (void)lrd_exec_quiet(argv, 0);
             }
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"powered\":false}\n");
         } else {
@@ -265,18 +265,19 @@ static void handle_client(int cfd) {
         } else {
             init_mock_aps();
             char list_buf[3500] = {0};
-            int offset = 0;
-            offset += snprintf(list_buf + offset, sizeof(list_buf) - offset, "[");
+            size_t offset = 0;
+            lrd_appendf(list_buf, sizeof(list_buf), &offset, 1, "[");
             for (int i = 0; i < g_wifi.ap_count; i++) {
-                offset += snprintf(list_buf + offset, sizeof(list_buf) - offset,
+                if (!lrd_appendf(list_buf, sizeof(list_buf), &offset, 1,
                     "%s{\"ssid\":\"%s\",\"bssid\":\"%s\",\"rssi\":%d,\"channel\":%d,\"band\":\"%s\",\"security\":\"%s\"}",
                     (i > 0) ? "," : "",
                     g_wifi.aps[i].ssid, g_wifi.aps[i].bssid,
                     g_wifi.aps[i].rssi, g_wifi.aps[i].channel,
-                    g_wifi.aps[i].band, g_wifi.aps[i].security);
-                if (offset >= (int)sizeof(list_buf) - 200) break;
+                    g_wifi.aps[i].band, g_wifi.aps[i].security)) {
+                    break;
+                }
             }
-            snprintf(list_buf + offset, sizeof(list_buf) - offset, "]");
+            lrd_appendf(list_buf, sizeof(list_buf), &offset, 0, "]");
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"count\":%d,\"networks\":%s}\n",
                      g_wifi.ap_count, list_buf);
         }
@@ -295,14 +296,13 @@ static void handle_client(int cfd) {
             snprintf(g_wifi.dns, sizeof(g_wifi.dns), "127.0.0.1");
 
             if (g_real_wifi_detected) {
-                char syscmd[256];
                 if (strlen(arg2) > 0) {
-                    snprintf(syscmd, sizeof(syscmd), "nmcli dev wifi connect \"%s\" password \"%s\" >/dev/null 2>&1 &", arg1, arg2);
+                    char *argv[] = {"nmcli", "dev", "wifi", "connect", arg1, "password", arg2, NULL};
+                    (void)lrd_exec_quiet(argv, 1);
                 } else {
-                    snprintf(syscmd, sizeof(syscmd), "nmcli dev wifi connect \"%s\" >/dev/null 2>&1 &", arg1);
+                    char *argv[] = {"nmcli", "dev", "wifi", "connect", arg1, NULL};
+                    (void)lrd_exec_quiet(argv, 1);
                 }
-                int r = system(syscmd);
-                (void)r;
             }
 
             snprintf(resp, sizeof(resp),
@@ -316,8 +316,8 @@ static void handle_client(int cfd) {
         g_wifi.connected_bssid[0] = '\0';
         g_wifi.ip_addr[0] = '\0';
         if (g_real_wifi_detected) {
-            int r = system("nmcli dev disconnect wlan0 >/dev/null 2>&1");
-            (void)r;
+            char *argv[] = {"nmcli", "dev", "disconnect", "wlan0", NULL};
+            (void)lrd_exec_quiet(argv, 0);
         }
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"state\":\"DISCONNECTED\"}\n");
     }
@@ -363,12 +363,14 @@ static void handle_client(int cfd) {
         init_mock_hotspot_clients();
 
         if (g_real_wifi_detected) {
-            char hcmd[512];
-            snprintf(hcmd, sizeof(hcmd),
-                "nmcli dev wifi hotspot ifname wlan0 ssid \"%s\" password \"%s\" >/dev/null 2>&1 &",
-                g_wifi.hotspot_ssid, g_wifi.hotspot_passphrase);
-            int r = system(hcmd);
-            (void)r;
+            char *argv[] = {
+                "nmcli", "dev", "wifi", "hotspot",
+                "ifname", "wlan0",
+                "ssid", g_wifi.hotspot_ssid,
+                "password", g_wifi.hotspot_passphrase,
+                NULL
+            };
+            (void)lrd_exec_quiet(argv, 1);
         }
 
         snprintf(resp, sizeof(resp),
@@ -383,8 +385,8 @@ static void handle_client(int cfd) {
         g_wifi.hotspot_active = 0;
         g_wifi.client_count = 0;
         if (g_real_wifi_detected) {
-            int r = system("nmcli connection down Hotspot >/dev/null 2>&1 || true");
-            (void)r;
+            char *argv[] = {"nmcli", "connection", "down", "Hotspot", NULL};
+            (void)lrd_exec_quiet(argv, 0);
         }
         snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"hotspot_active\":false,\"message\":\"Hotspot tethering stopped\"}\n");
     }
@@ -405,18 +407,19 @@ static void handle_client(int cfd) {
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"hotspot_active\":false,\"client_count\":0,\"clients\":[]}\n");
         } else {
             char list_buf[3500] = {0};
-            int offset = 0;
-            offset += snprintf(list_buf + offset, sizeof(list_buf) - offset, "[");
+            size_t offset = 0;
+            lrd_appendf(list_buf, sizeof(list_buf), &offset, 1, "[");
             for (int i = 0; i < g_wifi.client_count; i++) {
-                offset += snprintf(list_buf + offset, sizeof(list_buf) - offset,
+                if (!lrd_appendf(list_buf, sizeof(list_buf), &offset, 1,
                     "%s{\"mac\":\"%s\",\"ip\":\"%s\",\"hostname\":\"%s\",\"rx_bytes\":%llu,\"tx_bytes\":%llu}",
                     (i > 0) ? "," : "",
                     g_wifi.clients[i].mac, g_wifi.clients[i].ip,
                     g_wifi.clients[i].hostname,
-                    g_wifi.clients[i].rx_bytes, g_wifi.clients[i].tx_bytes);
-                if (offset >= (int)sizeof(list_buf) - 200) break;
+                    g_wifi.clients[i].rx_bytes, g_wifi.clients[i].tx_bytes)) {
+                    break;
+                }
             }
-            snprintf(list_buf + offset, sizeof(list_buf) - offset, "]");
+            lrd_appendf(list_buf, sizeof(list_buf), &offset, 0, "]");
             snprintf(resp, sizeof(resp), "{\"status\":\"ok\",\"client_count\":%d,\"clients\":%s}\n",
                      g_wifi.client_count, list_buf);
         }
@@ -439,37 +442,10 @@ int main(int argc, char **argv) {
     signal(SIGTERM, sig_handler);
     signal(SIGPIPE, SIG_IGN);
 
-    mkdir("/run/libredroid", 0755);
-    mkdir("/tmp/libredroid", 0755);
-
-    int sfd = socket(AF_UNIX, SOCK_STREAM, 0);
+    int sfd = lrd_bind_unix_socket(SOCK_NAME, 0755, 0666, active_sock_path, sizeof(active_sock_path), NULL, 0);
     if (sfd < 0) {
-        perror("socket");
+        perror("bind wifi.sock");
         exit(1);
-    }
-
-    struct sockaddr_un addr;
-    memset(&addr, 0, sizeof(addr));
-    addr.sun_family = AF_UNIX;
-    strncpy(addr.sun_path, SOCK_PATH, sizeof(addr.sun_path) - 1);
-
-    unlink(SOCK_PATH);
-    if (bind(sfd, (struct sockaddr *)&addr, sizeof(addr)) == 0) {
-        strncpy(active_sock_path, SOCK_PATH, sizeof(active_sock_path) - 1);
-        chmod(SOCK_PATH, 0666);
-    } else {
-        // Fallback to /tmp
-        memset(&addr, 0, sizeof(addr));
-        addr.sun_family = AF_UNIX;
-        strncpy(addr.sun_path, FALLBACK_SOCK, sizeof(addr.sun_path) - 1);
-        unlink(FALLBACK_SOCK);
-        if (bind(sfd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-            perror("bind fallback");
-            close(sfd);
-            exit(1);
-        }
-        strncpy(active_sock_path, FALLBACK_SOCK, sizeof(active_sock_path) - 1);
-        chmod(FALLBACK_SOCK, 0666);
     }
 
     if (listen(sfd, 16) < 0) {
@@ -503,6 +479,6 @@ int main(int argc, char **argv) {
 
     printf("\n[lrd-wifid] Shutting down...\n");
     close(sfd);
-    unlink(active_sock_path);
+    lrd_unlink_unix_socket(active_sock_path);
     return 0;
 }

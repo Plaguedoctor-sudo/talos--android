@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "generated_utc": "2026-12-01T06:37:09Z",
+  "resolution": {
+    "test_suite": "mobile/test/test-wifi.sh",
+    "test_name": "Hotspot tethering DHCP leasing & client station isolation telemetry",
+    "status": "fixed",
+    "owner": "opencode-agent",
+    "resolved_utc": "2026-12-01T06:37:09Z",
+    "detail": "Suite now reports 12 passed, 0 failed on three consecutive runs with the mock daemon restored; no test is quarantined or skipped due to this failure.",
+    "evidence": "master-plan/records/evidence/P0.6-20261201T063706Z.log"
+  },
+  "entries": []
+}

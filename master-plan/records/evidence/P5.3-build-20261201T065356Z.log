@@ -1,0 +1,7 @@
+aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a  /home/alpha/android/.deps/cross-root/usr/bin/aarch64-linux-gnu-gcc
+6c5478925062f999489196715f998d0bdab77b3f24b1d14474f0e72f71b3a2ea  /home/alpha/android/scripts/cross-toolchain.manifest
+CROSS_PREFIX=/home/alpha/android/.deps/cross-root
+CROSS_SYSROOT=/home/alpha/android/.deps/cross-root/usr/aarch64-linux-gnu
+ARCH GATE: no x86-64 ELFs in target artifacts. All clear.
+✔ all shipped daemons are AArch64 ELFs

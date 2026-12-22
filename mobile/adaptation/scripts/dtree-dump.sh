@@ -22,7 +22,7 @@ fi
 
 echo "→ no root — falling back to /proc/device-tree over toybox tar"
 rm -rf "$OUT/tree"; mkdir -p "$OUT/tree"
-if adb -s "$SERIAL" exec-out 'tar -cf - -C /proc/device-tree .' 2>/dev/null | tar -xf - -C "$OUT/tree"; then
+if adb -s "$SERIAL" exec-out 'tar -cf - -C /proc/device-tree . 2>/dev/null' | tar -xf - -C "$OUT/tree"; then
   N=$(find "$OUT/tree" -type f | wc -l)
   echo "  ✓ ${N} nodes/files extracted"
   command -v python3 >/dev/null || { echo "  ! python3 needed to rebuild the DTS"; exit 0; }

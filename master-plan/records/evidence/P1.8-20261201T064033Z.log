@@ -1,0 +1,5 @@
+=== P1.8 completion test — 2026-12-01T06:40:33Z ===
+STATUS: BLOCKED
+BLOCKER: DCO bot is not active and MAINTAINERS.md critical subsystems still carry TODO(operator) primary-maintainer placeholders; only one named maintainer per area at most.
+OWNER: operator
+Automated gates re-checked separately (make check rc=0; plan-audit rc=0).

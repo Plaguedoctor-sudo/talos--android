@@ -1,0 +1,7 @@
+=== P4.8 honest support tiers ===
+OK: 2 devices x 11 features, all statuses and evidence valid
+HARDWARE_MD_SHA256=eaab2605f281d1fad8b34202b186cddf4272b5cfc2913e3c5fca2d1a68380de5
+REUSE_LINT:
+------------------------------------------------------------------------
+✔ REUSE LINT PASSED: 100% of files have valid licensing attribution.
+========================================================================

@@ -19,7 +19,7 @@
 
 ## 1. System Vision & Sovereign Mission
 
-TALOS / LibreMobile OS is a completely un-Googled, sovereign mobile operating environment designed as a bare-metal replacement for Google Android.
+TALOS / LibreMobile OS is a completely un-Googled, sovereign mobile operating environment designed as a bare-metal [DEMO — see master-plan/STATUS.md] replacement for Google Android.
 
 ### The Problem It Solves
 Standard Android is weighed down by:
@@ -32,7 +32,7 @@ Standard Android is weighed down by:
 - **Project Treble GSI Compliance**: Preserves device Board Support Packages (BSPs), vendor drivers (`/vendor`), and kernels (`/boot`), flashing solely the generic system partition (`system.img`).
 - **ARGUS Cryptographic Trust Spine**: Commits every system event, privilege escalation, session transition, and network packet to an immutable, BLAKE3-hashed, tamper-evident ledger (`ARGF/2`).
 - **Privacy by Default**: MAC address rotation for Wi-Fi and Bluetooth Low Energy (BLE), zero-trust mock feeds for unpermitted sensors/cameras, deny-by-default `nftables` firewall with an instant panic kill-switch.
-- **Isolated Android App Compatibility**: When needed, legacy Android apps run inside a sandboxed Waydroid (LXC) container with hardware GPU acceleration and certified Play Integrity spoofing (`pif.json`).
+- **Isolated Android App Compatibility**: When needed, legacy Android apps run inside a sandboxed Waydroid (LXC) container with hardware GPU acceleration and honest attestation notices (`lrd-attestation-warning.sh`, no Play Integrity spoofing).
 
 ---
 
@@ -61,7 +61,7 @@ Standard Android is weighed down by:
 │   │   ├── lrd-wifid.c               # C daemon (WPA3-SAE, MAC rotate, hostapd ap0 tethering)
 │   │   ├── lrd-wifi.c                # CLI client (status, scan, connect, hotspot-start, clients)
 │   │   └── lrd-wifi.service          # Systemd sandboxed service unit
-│   ├── firewall/                     # Defense-Grade Mobile Firewall & Panic Cut
+│   ├── firewall/                     # Defense-Grade [UNPROVEN] Mobile Firewall & Panic Cut
 │   │   ├── lrd-firewalld.c           # C daemon (deny-by-default, nftables sync, killswitch)
 │   │   ├── lrd-firewall.c            # CLI client (status, killswitch, mode, rules, panic)
 │   │   └── lrd-firewall.service      # Systemd sandboxed service unit
@@ -75,11 +75,11 @@ Standard Android is weighed down by:
 │   │   └── lrd-wakelockd.service     # Systemd sandboxed service unit
 │   ├── osk/                          # Wayland layer-shell touch virtual keyboard (lrd-osk)
 │   ├── camera/                       # Zero-trust dummy feed & MIPI-CSI2 ISP tuning
-│   ├── waydroid/                     # Sandboxed LXC Android container & Play Integrity (pif.json)
+│   ├── waydroid/                     # Sandboxed LXC Android container & honest attestation warning
 │   ├── treble/                       # Project Treble GSI assembler & init hooks
 │   │   ├── build-treble-gsi.sh       # Builds sparse ext4 system.img
 │   │   ├── init.libredroid.rc        # Android init boot sequence hooks & service bindings
-│   │   └── prop.default              # Certified build properties & identity cloaking
+│   │   └── prop.default              # Default build properties (honest device identity)
 │   ├── packages/                     # Debloated mobile package manifests (mobile-packages.list)
 │   ├── release/                      # Release packaging (flash-libremobile.sh, verity-table.json)
 │   └── test/                         # 85-test mobile subsystem automated verification harness
@@ -88,7 +88,7 @@ Standard Android is weighed down by:
 │       ├── test-sensors.sh           # Phase 8: IIO sensors, proximity, ALS tests (13/13)
 │       ├── test-power.sh             # Phase 9: Wakelocks, S2Idle sleep tests (10/10)
 │       ├── test-osk.sh               # Phase 10: Touch OSK layer-shell tests (7/7)
-│       ├── test-arm-translation.sh   # Phase 12: ARM bridge, PIF spoofing tests (8/8)
+│       ├── test-arm-translation.sh   # Phase 12: ARM bridge & honest attestation tests (7/7)
 │       ├── test-bluetooth.sh         # Phase 13: Bluetooth, BLE privacy tests (11/11)
 │       ├── test-wifi.sh              # Phase 14: Wi-Fi station, hotspot AP tests (12/12)
 │       └── test-firewall.sh          # Phase 15: Firewall, killswitch, panic tests (14/14)
@@ -131,7 +131,7 @@ Every daemon and CLI tool adheres to the standard path hierarchy:
 2. Fallback (unprivileged / test sandbox): `/tmp/libredroid/<subsystem>.sock`
 
 ### Telemetry / Hardware Simulation Rule
-When real kernel hardware nodes (e.g. `mmcli`, `/sys/bus/iio`, `bluetoothctl`, `wpa_supplicant`, `nft`) are not present or lack kernel permissions in unprivileged containers, daemons transparently switch to deterministic simulated state. This guarantees that 100% of test suites run reproducibly on any Linux workstation or CI runner without physical hardware.
+When real kernel hardware nodes (e.g. `mmcli`, `/sys/bus/iio`, `bluetoothctl`, `wpa_supplicant`, `nft`) are not present or lack kernel permissions in unprivileged containers, daemons transparently switch to deterministic simulated state. This guarantees that 100% [MOCK — simulated fallback] of test suites run reproducibly on any Linux workstation or CI runner without physical hardware.
 
 ---
 
@@ -180,7 +180,7 @@ When real kernel hardware nodes (e.g. `mmcli`, `/sys/bus/iio`, `bluetoothctl`, `
   - `HOTSPOT_CLIENTS` -> Returns list of connected DHCP tethering clients.
   - `PRIVACY <on|off|rotate>` -> Toggles station MAC address randomization.
 
-### 3.4. Defense-Grade Firewall Subsystem (`lrd-firewalld`)
+### 3.4. Defense-Grade [UNPROVEN] Firewall Subsystem (`lrd-firewalld`)
 - **Binary**: `/system/bin/lrd-firewalld` | CLI: `/system/bin/lrd-firewall`
 - **Socket**: `/run/libredroid/firewall.sock`
 - **Responsibilities**: Enforces a strict **deny-by-default** egress policy. Synchronizes kernel `nftables` tables, prevents DNS/WebRTC telemetry leaks, controls per-app network sandboxes, and triggers instant network cutoff in panic scenarios.
@@ -189,7 +189,7 @@ When real kernel hardware nodes (e.g. `mmcli`, `/sys/bus/iio`, `bluetoothctl`, `
   - `vpn_wireguard`: Enforces strict killswitch — all outbound traffic must traverse `wg0`. Unencrypted traffic drops immediately.
   - `tor_strict`: Routes all TCP traffic through local Tor SOCKS5h (`127.0.0.1:9050`) / TransProxy (`9053`); all clearnet traffic is dropped.
   - `lan_only`: Drops all WAN traffic, permitting only local subnet communication (`192.168.0.0/16`, `10.0.0.0/8`, `172.16.0.0/12`).
-  - `panic_cut`: Hard emergency cutoff; immediately drops 100% of packets across all interfaces (`wlan0`, `rmnet_data0`, `ap0`, `wg0`).
+  - `panic_cut`: Hard emergency cutoff; immediately drops 100% [DESIGN] of packets across all interfaces (`wlan0`, `rmnet_data0`, `ap0`, `wg0`).
 - **IPC Protocol**:
   - `STATUS` -> Returns active mode, killswitch status, rule counts, blocked attempts.
   - `KILLSWITCH <on|off>` -> Toggles strict anti-leak killswitch.
@@ -276,7 +276,7 @@ LibreMobile targets generic ARM64 smartphones using Google's Project Treble modu
 [ Treble Init (`/init`) ] ─────────────> Parses `init.libredroid.rc`
         │                                 ├── Mounts `/dev/binderfs` (/dev/binder, hwbinder, vndbinder)
         │                                 ├── Mounts `/vendor` (hardware HALs)
-        │                                 └── Sets certified properties (`prop.default`, `pif.json`)
+        │                                 └── Sets honest default properties (`prop.default`, no PIF spoofing)
         │
         ▼
 [ Native Core Daemons Started ]
@@ -316,7 +316,7 @@ Always use `make` targets from `/home/alpha/android`:
 
 | Command | Action |
 | :--- | :--- |
-| `make check` | Runs the master verification gate: `test-trust`, `test-mobile`, and `verify-strict`. **Must pass 100%**. |
+| `make check` | Runs the master verification gate: `test-trust`, `test-mobile`, and `verify-strict`. **Must pass 100% [TARGET]**. |
 | `make test-mobile` | Runs all 8 native mobile subsystem test suites (85 tests total). |
 | `make test-trust` | Runs all pytest cryptographic trust and tamper verification suites (44 tests total). |
 | `make build-daemons`| Compiles all 10 C binaries for telephony, bluetooth, wifi, firewall, sensors, and power. |
@@ -389,7 +389,7 @@ mobile/osk                     6         7.4 KB      266  Touch layer-shell OSK 
 mobile/treble                  5   524,310.8 KB    2,914  Project Treble GSI builder & init.rc hooks
 mobile/camera                  3         5.5 KB      170  Zero-trust dummy feed & MIPI-CSI2 tuning
 mobile/fastboot                2        10.7 KB      271  Non-destructive A/B slot switching & flash
-mobile/waydroid                8        28.0 KB      812  LXC Android sandbox & Play Integrity fix
+mobile/waydroid                8        28.0 KB      812  LXC Android sandbox & honest attestation notice
 mobile/adaptation             44        75.8 KB    1,418  Device trees, Droidian/Halium, & pmaports
 mobile/packages                1         1.2 KB       32  Debian sovereign ARM64 package manifest
 mobile/release                12   528,719.3 KB    4,308  Release installer, verity tables, SHA256SUMS
@@ -476,7 +476,7 @@ dist/                          4         9.0 KB      333  Bundled Wayland touch 
 
 #### 1.6. Antimonopoly App Distribution & Privacy Scoring (`store/` & `tests/test_store_scoring.py`)
 - **[store/POLICY.md](file:///home/alpha/android/store/POLICY.md)**: Repository inclusion criteria enforcing FOSS licenses (OSI/FSF), reproducible builds (or signed time-limited waivers), absolute prohibition of commercial advertising/profiling SDKs, and mandatory declared egress policies matching `security/egress/policy/*.toml`.
-- **[store/privacy-score.py](file:///home/alpha/android/store/privacy-score.py)**: Deterministic 0–100 privacy scoring algorithm (`SCORE_VERSION = "1.0.0"`) computing weighted metrics across tracker absence (35%), permission restraint (20%), build reproducibility (20%), egress policy alignment (15%), and maintenance recency (10%).
+- **[store/privacy-score.py](file:///home/alpha/android/store/privacy-score.py)**: Deterministic 0–100 privacy scoring algorithm v2 (`SCORE_VERSION = "2.0.0"`) computing weighted metrics across tracker absence (35%), permission restraint (20%), build reproducibility (20%), egress policy alignment (15%), and maintenance recency (10%), with structured explainability and boundary-checked signature matching (`store/blocklist.py`).
 - **[store/data/trackers.json](file:///home/alpha/android/store/data/trackers.json)**: Vendored Exodus Privacy signature catalog attributing 14 prominent tracker signatures across advertising, analytics, profiling, and crash reporting.
 - **[store/data/upstream-index.json](file:///home/alpha/android/store/data/upstream-index.json)**: Pinned hermetic upstream mirror index snapshot containing curated sovereign utilities, browsers, and fixture test apps.
 - **[store/sign-index.py](file:///home/alpha/android/store/sign-index.py)**: Ed25519 signing and verification utility generating detached signatures (`index.json.sig`) bound to pinned keys in `store/keys/`.
@@ -520,9 +520,9 @@ dist/                          4         9.0 KB      333  Bundled Wayland touch 
 - **`lrd-wifid` & `lrd-wifi` (ELF Binaries)** (32,752 B & 16,696 B)
   - *Aim:* Compiled native Wi-Fi stack binaries.
 
-#### 5. Defense-Grade Mobile Firewall (`mobile/firewall/`)
+#### 5. Defense-Grade [UNPROVEN] Mobile Firewall (`mobile/firewall/`)
 - **[lrd-firewalld.c](file:///home/alpha/android/mobile/firewall/lrd-firewalld.c)** (20,487 B | 477 lines)
-  - *Aim:* Native C defense-grade firewall daemon (`< 2 MB` RSS). Enforces deny-by-default filtering via `nftables`, anti-leak killswitch, multi-mode routing (`default`, `vpn_wireguard`, `tor_strict`, `lan_only`, `panic_cut`), per-app network sandboxing, and emergency zero-leak panic shutdown.
+  - *Aim:* Native C defense-grade [UNPROVEN] firewall daemon (`< 2 MB` RSS). Enforces deny-by-default filtering via `nftables`, anti-leak killswitch, multi-mode routing (`default`, `vpn_wireguard`, `tor_strict`, `lan_only`, `panic_cut`), per-app network sandboxing, and emergency zero-leak panic shutdown.
 - **[lrd-firewall.c](file:///home/alpha/android/mobile/firewall/lrd-firewall.c)** (5,074 B | 123 lines)
   - *Aim:* CLI controller for querying firewall status, changing modes, whitelisting/blacklisting IPs, managing app jails, and initiating panic network lockdown.
 - **[lrd-firewall.service](file:///home/alpha/android/mobile/firewall/lrd-firewall.service)** (585 B | 25 lines)
@@ -562,7 +562,7 @@ dist/                          4         9.0 KB      333  Bundled Wayland touch 
 - **[init.libredroid.rc](file:///home/alpha/android/mobile/treble/init.libredroid.rc)** (2,890 B | 90 lines)
   - *Aim:* Android init boot sequence hooks. Mounts `/dev/binderfs` (`binder`, `hwbinder`, `vndbinder`), links `/vendor`, and launches all native C daemons under capability bounding sets.
 - **[prop.default](file:///home/alpha/android/mobile/treble/prop.default)** (1,713 B | 52 lines)
-  - *Aim:* Certified system properties and bootloader cloaking flags (`ro.boot.verifiedbootstate=green`, `ro.boot.flash.locked=1`).
+  - *Aim:* Default Treble system properties (honest device identity; no bootloader-state or Play Integrity spoofing).
 - **[flash-mobile-os.sh](file:///home/alpha/android/mobile/fastboot/flash-mobile-os.sh)** (5,620 B | 135 lines)
   - *Aim:* Automated fastboot flashing script with slot validation and non-destructive wiping.
 - **[dualboot-slot-switcher.sh](file:///home/alpha/android/mobile/fastboot/dualboot-slot-switcher.sh)** (5,373 B | 136 lines)
@@ -573,10 +573,8 @@ dist/                          4         9.0 KB      333  Bundled Wayland touch 
 #### 10. Android App LXC Container (`mobile/waydroid/`)
 - **[lrd-arm-bridge](file:///home/alpha/android/mobile/waydroid/lrd-arm-bridge)** (4,150 B | 130 lines)
   - *Aim:* Manages `binfmt_misc` ARM-to-x86_64 translation bridge (Houdini/libndk) inside Waydroid.
-- **[pif.json](file:///home/alpha/android/mobile/waydroid/pif.json)**
-  - *Aim:* `TRANSITIONAL` legacy fingerprint profile for temporary Play Integrity spoofing. Carries top-level deprecation comment; slated for hard removal by Dec 31, 2027.
-- **[lrd-pif-apply](file:///home/alpha/android/mobile/waydroid/lrd-pif-apply)**
-  - *Aim:* Transitional shim that injects `pif.json` into container system properties on boot. Outputs deprecation warning to `stderr`, emits append-only ARGUS audit event `pif_applied_transitional=true`, and respects `TALOS_PIF_DISABLE=1` to skip spoofing.
+- **[lrd-attestation-warning.sh](file:///home/alpha/android/mobile/waydroid/lrd-attestation-warning.sh)**
+  - *Aim:* Honest attestation notice for apps requiring proprietary Play Integrity attestation. Play Integrity spoofing (`pif.json`, `lrd-pif-apply`) has been removed from production paths and is blocked by `scripts/check-pif.sh`.
 - **[PIF_ROADMAP.md](file:///home/alpha/android/mobile/waydroid/PIF_ROADMAP.md)**
   - *Aim:* Authoritative Play Integrity sunset roadmap with measurable exit criteria and dated migration phases.
 - **[lrd-waydroid-freezer](file:///home/alpha/android/mobile/waydroid/lrd-waydroid-freezer)** (6,038 B | 156 lines)
@@ -647,7 +645,7 @@ dist/                          4         9.0 KB      333  Bundled Wayland touch 
   - `test-sensors.sh` (162 lines | 13 tests | IIO, orientation, ear blanking)
   - `test-power.sh` (145 lines | 10 tests | Wakelocks, S2Idle sleep, 80% cap)
   - `test-osk.sh` (114 lines | 7 tests | Wayland layer-shell touch OSK)
-  - `test-arm-translation.sh` (90 lines | 8 tests | ARM bridge, PIF spoofing)
+  - `test-arm-translation.sh` (73 lines | 7 tests | ARM bridge, honest attestation)
 - **ARGUS Cryptographic Test Suites (`tests/`)**:
   - `test_tamper.py` (5 tests | header corruption, tail truncation, scope omissions)
   - `test_tags.py` (10 tests | `tag_commit` epoch bridging, digest binding)

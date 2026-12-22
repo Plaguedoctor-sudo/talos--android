@@ -52,7 +52,7 @@ docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp \
 
 When auditing a published release commit `<release-sha>` rather than `HEAD`, check out `<release-sha>` cleanly first and pass `repro/attestation-<release-sha>.json` to `repro/verify-attestation.py` inside step 4.
 
-> **Historical attestation note:** [`attestation-cce901dfa964d9ffe3f1d85186c7cb4173c61570.json`](attestation-cce901dfa964d9ffe3f1d85186c7cb4173c61570.json) predates the container migration (`adcd4f8`) and was generated under an Ubuntu 24.04 host toolchain. Regenerating and signing a new release attestation from the pinned Docker build is tracked under gate `C.2` in [`docs/TASK9-SCOPE.md`](../docs/TASK9-SCOPE.md).
+> **Historical attestation note:** [`attestation-cce901dfa964d9ffe3f1d85186c7cb4173c61570.json`](attestation-cce901dfa964d9ffe3f1d85186c7cb4173c61570.json) predates the container migration (`adcd4f8`) and was generated under an Ubuntu 24.04 host toolchain. Its commit is unreachable; the file is retained only as a historical ledger record. The current signed attestation from the pinned Debian bookworm Docker build is [`attestation-62561843aa9e08c14415d0e0f0a963b269ae1a90.json`](attestation-62561843aa9e08c14415d0e0f0a963b269ae1a90.json) with detached signature [`attestation-62561843aa9e08c14415d0e0f0a963b269ae1a90.json.sig`](attestation-62561843aa9e08c14415d0e0f0a963b269ae1a90.json.sig). Gate `C.2` in [`docs/TASK9-SCOPE.md`](../docs/TASK9-SCOPE.md) records the regeneration and signing.
 
 ---
 
@@ -94,8 +94,8 @@ The attestation JSON follows this schema:
 ```json
 {
   "$schema": "https://talos.os/schemas/repro-attestation-v1.json",
-  "git_sha": "36901f9ccb24e6c10d29abeda70b780ea9cef782",
-  "source_date_epoch": 1795613038,
+  "git_sha": "62561843aa9e08c14415d0e0f0a963b269ae1a90",
+  "source_date_epoch": 1795753521,
   "build_env_hash": "2f6c8d7e0031ab9...",
   "build_environment": {
     "gcc": "gcc (Debian 12.2.0-14) 12.2.0",

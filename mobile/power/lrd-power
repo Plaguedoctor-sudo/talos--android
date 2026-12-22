@@ -6,10 +6,11 @@
 
 set -euo pipefail
 
-SOCK="/run/libredroid/power.sock"
-if [ ! -S "$SOCK" ]; then
-    SOCK="/tmp/libredroid/power.sock"
-fi
+SOCK=""
+for dir in "${LRD_RUN_DIR:-}" /run/libredroid /tmp/libredroid /data/local/tmp/libredroid; do
+    [ -n "$dir" ] && [ -S "$dir/power.sock" ] && { SOCK="$dir/power.sock"; break; }
+done
+SOCK="${SOCK:-/tmp/libredroid/power.sock}"
 
 cmd="${1:-status}"
 

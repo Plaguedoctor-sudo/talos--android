@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # LibreDroid Sovereign Defense-Grade Mobile Firewall Verification Suite
+# TEST_CLASS: MOCK
 # ==============================================================================
 
 set -euo pipefail

@@ -1,0 +1,5 @@
+=== P1.6 completion test — 2026-12-01T06:40:33Z ===
+STATUS: BLOCKED
+BLOCKER: SECURITY.md contains 90-day policy and safe harbor, but PGP key is TODO(operator) and no tabletop disclosure exercise record exists.
+OWNER: operator
+Automated gates re-checked separately (make check rc=0; plan-audit rc=0).

@@ -1,0 +1,39 @@
+=== P0.1 completion test — 20261201T063214Z ===
+--- git tag -l ---
+demo-0.1
+--- git rev-parse demo-0.1 ---
+6980cb5ff220ba435e71e1ec26151e46c67f2573
+--- test -f STATUS.md ---
+STATUS.md present
+--- legacy/demo contents ---
+boot-OP5DA6L1-libremobile.img
+boot-vidofnir-libremobile.img
+libredroid-arm64-treble-system.img
+libremobile-arm64-generic.img
+libremobile-arm64-generic.verity.img
+vendor_boot-OP5DA6L1-libremobile.img
+vendor_boot-vidofnir-libremobile.img
+--- make release (expected FAIL => gate active) ---
+BOOT GATE: No bootable artifact in mobile/release/. Release blocked.
+make: *** [Makefile:60: release] Error 1
+make release rc=2
+--- make check ---
+make check rc=0
+========================================================================
+✔ ALL SOVEREIGN MOBILE OS SUBSYSTEMS & TRUST GATES VERIFIED SUCCESSFULLY.
+========================================================================
+--- plan-audit ---
+Audited 24 phases, 234 steps + 146 substeps = 380 units, 234 tracker rows.
+WARNING: P0.1: no owner assigned yet
+WARNING: P0.2: no owner assigned yet
+WARNING: P0.3: no owner assigned yet
+WARNING: P0.4: no owner assigned yet
+WARNING: P0.5: no owner assigned yet
+WARNING: P0.6: no owner assigned yet
+WARNING: P0.7: no owner assigned yet
+WARNING: P0.8: no owner assigned yet
+WARNING: P0.9: no owner assigned yet
+WARNING: P0.10: no owner assigned yet
+WARNING: ... 224 more; rerun with --verbose to list all.
+OK: 0 errors, 234 warning(s).
+plan-audit rc=0

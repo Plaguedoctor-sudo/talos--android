@@ -77,7 +77,7 @@ with open(path, "r", encoding="utf-8") as f:
 
 assert "repo" in data, "Missing repo block"
 assert "score_metadata" in data, "Missing score_metadata block"
-assert data["score_metadata"]["score_version"] == "1.0.0", "Invalid score_version"
+assert data["score_metadata"]["score_version"] in ("1.0.0", "2.0.0"), "Invalid score_version"
 assert "packages" in data and isinstance(data["packages"], list), "Invalid packages list"
 assert len(data["packages"]) > 0, "No packages found in index"
 

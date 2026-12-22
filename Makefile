@@ -1,4 +1,4 @@
-.PHONY: all check test test-trust test-mobile test-attestation test-guards fixture verify verify-strict build-daemons clean reproducible reproducible-verify reproducible-docker reuse-lint key-guard hardware-matrix-check hardware-matrix-render telephony-matrix-check telephony-matrix-render audit-prep store-index store-verify store-score-test fuzz fuzz-run fuzz-smoke
+.PHONY: all check test test-trust test-mobile test-attestation test-guards fixture verify verify-strict build-daemons cross-setup cross-hello build-daemons-cross clean reproducible reproducible-verify reproducible-docker reuse-lint key-guard hardware-matrix-check hardware-matrix-render telephony-matrix-check telephony-matrix-render audit-prep store-index store-verify store-score-test fuzz fuzz-run fuzz-smoke
 
 PYTHON ?= python3
 PYTHONPATH := $(CURDIR)/.deps:$(CURDIR):$(PYTHONPATH)
@@ -19,6 +19,35 @@ test-mobile:
 test-attestation:
 	$(PYTHON) -m pytest tests/test_rats_verifier.py -v
 
+CROSS_ROOT ?= $(CURDIR)/.deps/cross-root
+CROSS_CC ?= $(CROSS_ROOT)/usr/bin/aarch64-linux-gnu-gcc
+CROSS_SYSROOT ?= $(CROSS_ROOT)
+CROSS_ENV = PATH=$(CROSS_ROOT)/usr/bin:$(PATH) LD_LIBRARY_PATH=$(CROSS_ROOT)/usr/lib/x86_64-linux-gnu:$(LD_LIBRARY_PATH)
+
+cross-setup:
+	@bash scripts/setup-cross-toolchain.sh
+
+cross-hello: cross-setup
+	@mkdir -p out/cross
+	@LD_LIBRARY_PATH="$(CROSS_ROOT)/usr/lib/x86_64-linux-gnu:$${LD_LIBRARY_PATH:-}" CROSS_CC="$(CROSS_CC)" CROSS_SYSROOT="$(CROSS_SYSROOT)" bash -c 'printf "#include <stdio.h>\nint main(void){puts(\"aarch64-hello\");return 0;}\n" | "$$CROSS_CC" -O2 -Wall -static --sysroot="$$CROSS_SYSROOT" -x c - -o out/cross/hello-aarch64'
+	@file out/cross/hello-aarch64 | grep -q 'ARM aarch64'
+	@echo "✔ cross-built hello: $$(file out/cross/hello-aarch64)"
+
+build-daemons-cross: cross-setup
+	@export LD_LIBRARY_PATH="$(CROSS_ROOT)/usr/lib/x86_64-linux-gnu:$${LD_LIBRARY_PATH:-}"; \
+	for spec in \
+	  "telephony/lrd-telephonyd.c:-lpthread" "telephony/lrd-telephony.c:" \
+	  "sensors/lrd-sensord.c:-lpthread -lm" "power/lrd-wakelockd.c:-lpthread" \
+	  "bluetooth/lrd-bluetoothd.c:" "bluetooth/lrd-bluetooth.c:" \
+	  "wifi/lrd-wifid.c:" "wifi/lrd-wifi.c:" \
+	  "firewall/lrd-firewalld.c:" "firewall/lrd-firewall.c:"; do \
+	    src="mobile/$${spec%%:*}"; libs="$${spec#*:}"; \
+	    out="$${src%.c}"; \
+	    "$(CROSS_CC)" -O2 -Wall -static --sysroot="$(CROSS_SYSROOT)" "$$src" -o "$$out" $$libs || exit 1; \
+	  done
+	@scripts/check-arch.sh
+	@echo "✔ all shipped daemons are AArch64 ELFs"
+
 build-daemons:
 	gcc -O2 -Wall mobile/telephony/lrd-telephonyd.c -o mobile/telephony/lrd-telephonyd -lpthread
 	gcc -O2 -Wall mobile/telephony/lrd-telephony.c -o mobile/telephony/lrd-telephony
@@ -33,6 +62,7 @@ build-daemons:
 
 test-guards:
 	$(PYTHON) -m pytest tests/test_key_guard_negative.py -v
+	@bash scripts/check-pif.sh
 
 test: test-trust test-mobile
 
@@ -55,6 +85,15 @@ check: test-trust test-mobile test-guards verify-strict
 	@echo "========================================================================"
 	@echo "✔ ALL SOVEREIGN MOBILE OS SUBSYSTEMS & TRUST GATES VERIFIED SUCCESSFULLY."
 	@echo "========================================================================"
+
+release:
+	@scripts/check-boot.sh || { echo "BOOT GATE: bootability checks failed. Release blocked." >&2; exit 1; }
+	@if ls mobile/release/*.img 1>/dev/null 2>&1; then \
+	  echo "Bootable artifact found in mobile/release/; proceeding with release."; \
+	else \
+	  echo "BOOT GATE: No bootable artifact in mobile/release/. Release blocked." >&2; \
+	  exit 1; \
+	fi
 
 clean:
 	rm -rf .pytest_cache tests/argx/__pycache__ tests/tag/__pycache__ argus/__pycache__ argus/*/__pycache__ out

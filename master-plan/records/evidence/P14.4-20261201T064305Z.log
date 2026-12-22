@@ -1,0 +1,9 @@
+=== P14.4 completion test (tamper-evidence verification) — 20261201T064305Z ===
+--- python3 -m pytest tests/argx/test_tamper.py -q ---
+.....                                                                    [100%]
+5 passed in 0.30s
+rc=0
+--- make check ---
+make check rc=0
+--- plan-audit ---
+OK: 0 errors, 216 warning(s).

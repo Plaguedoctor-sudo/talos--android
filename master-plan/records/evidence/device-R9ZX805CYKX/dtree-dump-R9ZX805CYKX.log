@@ -1,0 +1,6 @@
+→ probing for a raw FDT (needs root)…
+→ no root — falling back to /proc/device-tree over toybox tar
+error: device 'master-plan/records/evidence/device-R9ZX805CYKX/dtree' not found
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+✗ both paths failed

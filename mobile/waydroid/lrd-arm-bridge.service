@@ -1,5 +1,5 @@
 [Unit]
-Description=LibreDroid ARM Binary Translation Bridge & Play Integrity Setup
+Description=LibreDroid ARM Binary Translation Bridge & Honest Attestation Check
 After=waydroid-container.service
 Wants=waydroid-container.service
 
@@ -7,7 +7,7 @@ Wants=waydroid-container.service
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/usr/bin/lrd-arm-bridge setup
-ExecStartPost=/usr/bin/lrd-pif-apply apply
+ExecStartPost=/usr/bin/lrd-attestation-warning.sh --check
 ProtectSystem=strict
 ProtectHome=read-only
 ReadWritePaths=/run/libredroid /tmp/libredroid /proc/sys/fs/binfmt_misc
